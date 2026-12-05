@@ -3510,33 +3510,22 @@
             </div>
         </div>
 
-        <details class="mas-opciones" id="mas-opciones">
-            <summary>Más opciones <span class="mas-opciones-resumen" id="mas-opciones-resumen">(lo que has hecho y tienes previsto, notas, fotos)</span></summary>
-        <div class="card">
-            <div class="card-label">Cuéntale algo a la IA <span style="font-weight:400;color:#666;font-size:0.78rem">(opcional — sueño, dolor, cómo va la semana…)</span></div>
-            <textarea class="ctx-semana-textarea" id="ctx-semana-texto" oninput="actualizarResumenMasOpciones()"
-                placeholder="Ej: Esta semana he dormido mal, me duele un poco el hombro derecho, estoy en racha de motivación…"></textarea>
-            <label class="ctx-foto-btn" for="ctx-fotos-input">
-                📷 Subir fotos
-            </label>
+        <!-- Cuéntale a tu entrenador: lo hecho, lo previsto, dolores, cómo va la semana y fotos -->
+        <div class="card" id="semana-charla-card">
+            <div class="card-label">💬 Cuéntale a tu entrenador <span class="opcional">(opcional)</span></div>
+            <p class="semana-charla-ayuda">Qué has hecho estos días, qué tienes previsto, si te duele algo o cómo va la semana. Lo tendrá en cuenta para la rutina de hoy y lo guarda para conocerte mejor.</p>
+            <div class="semana-charla-msgs" id="semana-charla-msgs"></div>
+            <textarea class="ctx-semana-textarea" id="semana-charla-texto" rows="2"
+                placeholder="Ej: El miércoles CrossFit de pierna muy duro y el sábado tengo partido. Me molesta un poco el hombro…"></textarea>
+            <div class="semana-charla-botones">
+                <button type="button" class="semana-charla-enviar" id="semana-charla-enviar" onclick="enviarSemanaCharla()">Contárselo</button>
+                <label class="ctx-foto-btn" for="ctx-fotos-input">📷 Fotos</label>
+                <button type="button" class="semana-charla-borrar" id="semana-charla-borrar" onclick="borrarSemanaCharla()" style="display:none">Empezar de nuevo</button>
+            </div>
             <input type="file" id="ctx-fotos-input" accept="image/*" multiple style="display:none"
                 onchange="ctxAgregarFotos(this.files)">
             <div class="ctx-fotos-grid" id="ctx-fotos-grid"></div>
         </div>
-
-        <div class="card" id="semana-charla-card">
-            <div class="card-label">¿Qué has hecho y qué tienes previsto? <span style="font-weight:400;color:#666;font-size:0.78rem">(opcional)</span></div>
-            <p class="semana-charla-ayuda">Cuéntale a tu entrenador qué hiciste cada día (deporte, otros entrenos, descanso, cómo te sentiste…) y qué tienes pensado hacer los próximos días. Lo tendrá en cuenta, junto a tus rutinas anteriores, para la de hoy, y lo guarda en tu historial para conocerte mejor con el tiempo.</p>
-            <div class="semana-charla-msgs" id="semana-charla-msgs"></div>
-            <textarea class="ctx-semana-textarea" id="semana-charla-texto" rows="3"
-                placeholder="Ej: El lunes pádel hora y media, el miércoles CrossFit de pierna muy duro y el jueves corrí 8 km. El sábado tengo partido de fútbol…"></textarea>
-            <div class="semana-charla-botones">
-                <button type="button" class="semana-charla-enviar" id="semana-charla-enviar" onclick="enviarSemanaCharla()">Contárselo</button>
-                <button type="button" class="semana-charla-borrar" id="semana-charla-borrar" onclick="borrarSemanaCharla()" style="display:none">Empezar de nuevo</button>
-            </div>
-        </div>
-
-        </details>
 
         <button class="btn-generar" onclick="generarRutina()">Generar rutina →</button>
         <button class="btn-chat-entrenar" onclick="mostrarChat()">💬 Pregunta a tu entrenador</button>
@@ -4573,17 +4562,8 @@ function restaurarDeporteSemana() {
     actualizarResumenMasOpciones();
 }
 
-// Texto al lado de "Más opciones" con lo que ya hay marcado dentro
-function actualizarResumenMasOpciones() {
-    const el = document.getElementById('mas-opciones-resumen');
-    if (!el) return;
-    const partes = [];
-    if (_semanaCharla.mensajes.length) partes.push('tu semana contada');
-    const nota = document.getElementById('ctx-semana-texto');
-    if (nota && nota.value.trim()) partes.push('nota');
-    if (_ctxFotos.filter(Boolean).length) partes.push('fotos');
-    el.textContent = partes.length ? '· ' + partes.join(' · ') : '(lo que has hecho y tienes previsto, notas, fotos)';
-}
+// Antes ponía al lado de "Más opciones" lo marcado dentro; ya no hay acordeón
+function actualizarResumenMasOpciones() {}
 
 // ===================== ¿QUÉ HAS HECHO ESTOS DÍAS? =====================
 // Charla corta con la IA en "Más opciones": el usuario cuenta qué hizo cada día y la
@@ -4628,7 +4608,7 @@ function renderSemanaCharla(pensando = false) {
     const texto = document.getElementById('semana-charla-texto');
     if (texto) texto.placeholder = mensajes.length
         ? 'Responde o añade algo más…'
-        : 'Ej: El lunes pádel hora y media, el miércoles CrossFit de pierna muy duro y el jueves corrí 8 km. El sábado tengo partido de fútbol…';
+        : 'Ej: El miércoles CrossFit de pierna muy duro y el sábado tengo partido. Me molesta un poco el hombro…';
     actualizarResumenMasOpciones();
 }
 
@@ -4668,16 +4648,16 @@ async function enviarSemanaCharla() {
     try {
         const sesionesSemana = cargarSesiones().filter(s => diasDesde(s.fecha) <= DIAS_SEMANA_CHARLA);
         const perfil = cargarPerfil() || {};
-        const sistema = `Eres el entrenador personal de ${perfil.nombre || usuario || 'este usuario'}. Te está contando qué ha hecho estos últimos días fuera de sus rutinas (deporte, otros entrenos, descanso, cómo se encontró) y qué tiene pensado hacer los próximos días, para que la rutina de hoy lo tenga en cuenta.
+        const sistema = `Eres el entrenador personal de ${perfil.nombre || usuario || 'este usuario'}. Te está contando qué ha hecho estos últimos días fuera de sus rutinas (deporte, otros entrenos, descanso, cómo se encontró) y qué tiene pensado hacer los próximos días, y también cómo está (dolores o molestias, sueño, estrés, ánimo, cómo va la semana), para que la rutina de hoy lo tenga en cuenta.
 Hoy es ${diaHoy} ${fechaDeHoy()}. Convierte "ayer", "el lunes", etc. en el día y la fecha.
 
 RUTINAS HECHAS CON LA APP ESTOS ${DIAS_SEMANA_CHARLA} DÍAS:
 ${sesionesSemana.length ? sesionesSemana.map(lineaSesionIA).join('\n') : 'ninguna'}
 ${(perfil.deportesHabituales || []).length ? `Deportes que suele hacer: ${perfil.deportesHabituales.map(d => nombreDeporte(d).replace(/^\S+\s/, '')).join(', ')}\n` : ''}
 Responde SOLO con este JSON:
-{"respuesta": "1-3 frases cortas y cercanas en español: lo que has entendido, qué músculos o sistemas estarán cansados juntándolo con las rutinas de la app, qué cuidarás por lo que tiene previsto y, solo si falta algo importante (qué día fue o será, cuánto duró o lo duro que fue), UNA pregunta",
+{"respuesta": "1-3 frases cortas y cercanas en español: lo que has entendido, qué músculos o sistemas estarán cansados juntándolo con las rutinas de la app, qué cuidarás por lo que tiene previsto o por sus molestias y, solo si falta algo importante (qué día fue o será, cuánto duró, lo duro que fue o dónde le duele), UNA pregunta",
  "actividades": [{"fecha": "dd/mm/aaaa", "tipo": "categoría corta y siempre igual: Pádel, CrossFit, Running, Bici, Natación, Fútbol, Caminar, Gimnasio fuera de la app, Descanso, Otro…", "detalle": "qué hizo, cuánto y lo duro que fue, en pocas palabras"}] SOLO con lo que te ha CONTADO que YA HIZO (nunca lo previsto ni las rutinas de la app), una por actividad y día, con la fecha real,
- "resumen": "lista día a día de TODO lo hecho estos días (lo contado + las rutinas de la app), una línea por día con el formato 'Miércoles 03/12: CrossFit de pierna, muy duro (contado)'; al final una línea 'Cansado: ...' con los músculos más cargados y, si ha contado planes, una línea 'Previsto: ...' con lo que piensa hacer, con día y fecha"}
+ "resumen": "lista día a día de TODO lo hecho estos días (lo contado + las rutinas de la app), una línea por día con el formato 'Miércoles 03/12: CrossFit de pierna, muy duro (contado)'; al final una línea 'Cansado: ...' con los músculos más cargados ; si ha contado planes, una línea 'Previsto: ...' con lo que piensa hacer, con día y fecha; y si ha contado dolores, sueño, estrés o ánimo, una línea 'Cómo está: ...'"}
 El resumen se rehace entero cada vez con toda la conversación. No inventes nada que no te haya dicho.`;
         const mensajes = [{ role: 'system', content: sistema },
             ..._semanaCharla.mensajes.slice(-12).map(m => ({ role: m.rol === 'user' ? 'user' : 'assistant', content: m.texto }))];
@@ -4713,7 +4693,7 @@ function textoSemanaCharlaIA() {
     else if (_semanaCharla.mensajes.length) partes.push(_textoUsuarioSemana());
     if (pendiente) partes.push(`Hoy (${fechaDeHoy()}) añade: ${pendiente.slice(0, 600)}`);
     if (!partes.length) return '- Lo que ha hecho estos días fuera de la app y lo que tiene previsto: no lo ha contado\n';
-    return `- LO QUE HA HECHO ESTOS DÍAS Y LO QUE TIENE PREVISTO (contado por el usuario y resumido; hoy es ${fechaDeHoy()}; júntalo con el historial de sesiones):\n${partes.join('\n').split('\n').map(l => '  ' + l).join('\n')}\n`;
+    return `- LO QUE LE HA CONTADO A SU ENTRENADOR: LO HECHO ESTOS DÍAS, LO PREVISTO Y CÓMO ESTÁ (muy importante, adáptate a esto; resumido; hoy es ${fechaDeHoy()}; júntalo con el historial de sesiones):\n${partes.join('\n').split('\n').map(l => '  ' + l).join('\n')}\n`;
 }
 
 // ===================== FORMULARIO =====================
@@ -5778,10 +5758,12 @@ function ctxEliminarFoto(idx) {
 }
 
 async function ctxAnalizarConIA() {
-    const texto = (document.getElementById('ctx-semana-texto')?.value || '').trim();
+    // El texto ya llega a la rutina por la charla (textoSemanaCharlaIA); aquí solo se miran
+    // las fotos, con lo que haya escrito como contexto
+    const texto = (document.getElementById('semana-charla-texto')?.value || '').trim()
+        || _semanaCharla.mensajes.filter(m => m.rol === 'user').slice(-1).map(m => m.texto)[0] || '';
     const fotos = _ctxFotos.filter(Boolean).slice(0, MAX_FOTOS);
-    if (!texto && fotos.length === 0) return '';
-    if (fotos.length === 0) return texto;
+    if (fotos.length === 0) return '';
 
     const content = [
         { type: 'text', text: `Eres asistente de un entrenador personal. El usuario ha subido ${fotos.length} foto(s) de seguimiento (báscula, cuerpo, progreso físico, etc.) y/o escribe: "${texto || ''}". Describe brevemente en 2-3 frases qué observas en las imágenes en términos de fitness y resume el contexto del usuario para que el entrenador pueda adaptar la rutina de hoy.` },
@@ -5790,10 +5772,10 @@ async function ctxAnalizarConIA() {
 
     try {
         const resumen = await groqChat({ messages: [{ role: 'user', content }], temperature: 0.3, maxTokens: 600, vision: true });
-        return resumen || texto;
+        return resumen ? `Fotos que ha subido: ${resumen}` : '';
     } catch(e) {
         console.warn('Análisis de fotos falló:', e);
-        return texto;
+        return '';
     }
 }
 
@@ -5957,11 +5939,10 @@ async function generarRutina() {
 
         // Analizar texto + fotos del usuario antes de generar la rutina
         const tieneFotos = _ctxFotos.filter(Boolean).length > 0;
-        const tieneTexto = !!(document.getElementById('ctx-semana-texto')?.value?.trim());
         let contextoSemana = '';
-        if (tieneTexto || tieneFotos) {
+        if (tieneFotos) {
             const msgEl = document.getElementById('cargando-msg');
-            if (msgEl) msgEl.textContent = tieneFotos ? 'Analizando fotos…' : 'Procesando contexto…';
+            if (msgEl) msgEl.textContent = 'Analizando fotos…';
             contextoSemana = await ctxAnalizarConIA();
             if (msgEl) msgEl.textContent = 'Generando tu rutina…';
         }
