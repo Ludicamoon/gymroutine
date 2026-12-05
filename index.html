@@ -1867,6 +1867,13 @@
         .cal-punto.cp-medias { background: #f39c12; }
         .cal-punto.cp-no     { background: #e74c3c; }
         .cal-punto.cp-sin    { background: #3498db; }
+        .cal-punto.cp-fuera  { background: #8e44ad; }
+        /* Historial: lo hecho fuera de la app (running, bici...) */
+        .dd-fuera { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin: 10px 0; border-radius: 12px; background: #f6f0fa; }
+        .dd-fuera-icono { font-size: 1.6rem; }
+        .dd-fuera-tit { font-weight: 800; font-size: 0.95rem; color: #222; }
+        .dd-fuera-texto { font-size: 0.84rem; color: #555; margin-top: 2px; }
+        .dd-fuera-nota { font-size: 0.72rem; color: #8e44ad; margin-top: 4px; font-weight: 600; }
 
         /* Detalle sesión */
         .diario-detalle {
@@ -2805,6 +2812,10 @@
             :root:not([data-tema="claro"]) .dd-tag { background: #2a2a2e; color: #c4c4c4; }
             :root:not([data-tema="claro"]) .dd-feedback { color: #c4c4c4; }
             :root:not([data-tema="claro"]) .dd-sesion { border-bottom: 1px solid #2e2e33; }
+            :root:not([data-tema="claro"]) .dd-fuera { background: #2a2233; }
+            :root:not([data-tema="claro"]) .dd-fuera-tit { color: #ececec; }
+            :root:not([data-tema="claro"]) .dd-fuera-texto { color: #b0b0b0; }
+            :root:not([data-tema="claro"]) .dd-fuera-nota { color: #c39bd3; }
             :root:not([data-tema="claro"]) .dd-tipo { color: #cfcfcf; }
             :root:not([data-tema="claro"]) .dd-mensaje { color: #b0b0b0; }
             :root:not([data-tema="claro"]) .dd-seccion-tit { color: #b0b0b0; }
@@ -3044,6 +3055,10 @@
         :root[data-tema="oscuro"] .dd-tag { background: #2a2a2e; color: #c4c4c4; }
         :root[data-tema="oscuro"] .dd-feedback { color: #c4c4c4; }
         :root[data-tema="oscuro"] .dd-sesion { border-bottom: 1px solid #2e2e33; }
+        :root[data-tema="oscuro"] .dd-fuera { background: #2a2233; }
+        :root[data-tema="oscuro"] .dd-fuera-tit { color: #ececec; }
+        :root[data-tema="oscuro"] .dd-fuera-texto { color: #b0b0b0; }
+        :root[data-tema="oscuro"] .dd-fuera-nota { color: #c39bd3; }
         :root[data-tema="oscuro"] .dd-tipo { color: #cfcfcf; }
         :root[data-tema="oscuro"] .dd-mensaje { color: #b0b0b0; }
         :root[data-tema="oscuro"] .dd-seccion-tit { color: #b0b0b0; }
@@ -3839,6 +3854,12 @@ function guardarSesiones(sesiones) {
     scheduleSyncGym();
 }
 
+// Lo contado en "Cuéntale a tu entrenador" (running, bici, pádel...) para el historial y
+// la racha. Solo se muestra: no son sesiones (no cuentan para series, kilos ni la IA como sesión).
+function actividadesFuera() {
+    return cargarMemoria().actividades.filter(a => a.fecha && _sinAcentos(a.tipo || '') !== 'descanso');
+}
+
 function ultimaSesion() {
     const sesiones = cargarSesiones();
     return sesiones.length > 0 ? sesiones[sesiones.length - 1] : null;
@@ -3868,7 +3889,8 @@ function calcularStats() {
     // Racha: SEMANAS seguidas (de lunes a domingo) con al menos una sesión.
     // Antes eran días seguidos, y descansar un día (que es bueno) rompía la racha.
     // La semana en curso cuenta si ya has entrenado; si no, aún no se pierde.
-    const tiempos = sesiones.map(s => parseFechaES(s.fecha).getTime()).filter(t => !isNaN(t));
+    // También cuentan las carreras, la bici... contadas al entrenador
+    const tiempos = [...sesiones, ...actividadesFuera()].map(s => parseFechaES(s.fecha).getTime()).filter(t => !isNaN(t));
     const hayEnSemana = hace => {
         const ini = lunesDeSemana(hace).getTime(), fin = ini + 7 * _DIA_MS;
         return tiempos.some(t => t >= ini && t < fin);
@@ -8820,7 +8842,9 @@ function mostrarDiario() {
     renderizarCalendario(calMesActual, calAnioActual);
     // Se abre directamente la última sesión (antes había que buscarla en el calendario)
     const ultima = ultimaSesion();
-    if (ultima) mostrarDetalleDia(ultima.fecha, cargarSesiones().filter(s => s.fecha === ultima.fecha));
+    const fuera = actividadesFuera().slice().sort((a, b) => _fechaAOrden(a.fecha) - _fechaAOrden(b.fecha)).pop();
+    const fecha = ultima && (!fuera || _fechaAOrden(ultima.fecha) >= _fechaAOrden(fuera.fecha)) ? ultima.fecha : fuera ? fuera.fecha : null;
+    if (fecha) mostrarDetalleDia(fecha, cargarSesiones().filter(s => s.fecha === fecha));
     else document.getElementById('diario-detalle').innerHTML =
         '<div class="dd-vacio"><div>📅</div>Aún no hay sesiones. Cuando guardes la primera, aparecerá aquí.</div>';
     window.scrollTo(0, 0);
@@ -8850,6 +8874,10 @@ function renderizarCalendario(mes, anio) {
             mapaFechas[clave].push(s);
         }
     });
+
+    // Lo hecho fuera de la app (running, bici...) también sale en el calendario
+    const mapaFuera = {};
+    actividadesFuera().forEach(a => { (mapaFuera[a.fecha] = mapaFuera[a.fecha] || []).push(a); });
 
     const grid = document.getElementById('cal-grid');
     grid.innerHTML = '';
@@ -8894,6 +8922,10 @@ function renderizarCalendario(mes, anio) {
             cel.innerHTML = `${d}<div class="cal-punto ${colorClase}"></div>`;
             cel.classList.add('tiene-sesion');
             cel.onclick = () => mostrarDetalleDia(fechaClave, mapaFechas[fechaClave]);
+        } else if (mapaFuera[fechaClave]) {
+            cel.innerHTML = `${d}<div class="cal-punto cp-fuera"></div>`;
+            cel.classList.add('tiene-sesion');
+            cel.onclick = () => mostrarDetalleDia(fechaClave, []);
         }
 
         grid.appendChild(cel);
@@ -8995,6 +9027,19 @@ function mostrarDetalleDia(fechaStr, sesiones) {
         }
 
         html += `</div>`;
+    });
+
+    // Lo hecho fuera de la app ese día (running, bici...)
+    const icono = t => (_ICONOS_ACTIVIDAD.find(([re]) => re.test(_sinAcentos(t))) || [, '🏅'])[1];
+    actividadesFuera().filter(a => a.fecha === fechaStr).forEach(a => {
+        html += `<div class="dd-fuera">
+            <div class="dd-fuera-icono">${icono(a.tipo || '')}</div>
+            <div>
+                <div class="dd-fuera-tit">${escaparHTML(a.tipo || 'Actividad')}${a.minutos ? ` · ${a.minutos} min` : ''}</div>
+                <div class="dd-fuera-texto">${escaparHTML(a.texto || '')}</div>
+                <div class="dd-fuera-nota">Fuera de la app · se lo contaste a tu entrenador</div>
+            </div>
+        </div>`;
     });
 
     detalle.innerHTML = html;
