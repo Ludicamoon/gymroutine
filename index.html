@@ -2485,6 +2485,7 @@
         .sc-msg.user { align-self: flex-end; background: #ff5722; color: #fff; border-bottom-right-radius: 4px; }
         .sc-msg.ia { align-self: flex-start; background: #f1f1f3; color: #222; border-bottom-left-radius: 4px; }
         .sc-msg.pensando { color: #888; font-style: italic; }
+        .sc-banner { margin: 0; align-self: stretch; }
         .sc-resumen { font-size: 0.8rem; color: #555; background: #fff4ef; border-radius: 10px; padding: 8px 10px; white-space: pre-wrap; }
         .sc-resumen b { color: #e64a19; }
         .semana-charla-botones { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -4595,7 +4596,8 @@ function renderSemanaCharla(pensando = false) {
     const caja = document.getElementById('semana-charla-msgs');
     if (!caja) return;
     const { mensajes, resumen } = _semanaCharla;
-    caja.innerHTML = mensajes.map(m => `<div class="sc-msg ${m.rol === 'user' ? 'user' : 'ia'}">${escaparHTML(m.texto)}</div>`).join('')
+    caja.innerHTML = mensajes.map((m, i) => `<div class="sc-msg ${m.rol === 'user' ? 'user' : 'ia'}">${escaparHTML(m.texto)}</div>`
+            + (m.entrenos || []).map((e, j) => htmlBannerEntrenoSemana(e, i, j)).join('')).join('')
         + (pensando ? '<div class="sc-msg ia pensando">Tu entrenador está leyendo…</div>' : '')
         + (resumen && !pensando ? `<div class="sc-resumen"><b>Lo que tendrá en cuenta:</b>\n${escaparHTML(resumen)}</div>` : '');
     const borrar = document.getElementById('semana-charla-borrar');
@@ -4610,6 +4612,34 @@ function renderSemanaCharla(pensando = false) {
         ? 'Responde o añade algo más…'
         : 'Ej: El miércoles CrossFit de pierna muy duro y el sábado tengo partido. Me molesta un poco el hombro…';
     actualizarResumenMasOpciones();
+}
+
+// Botón "Apuntarlo en tu historial" para un entreno que ha contado en la charla
+function htmlBannerEntrenoSemana(e, i, j) {
+    const n = e.ejercicios.length;
+    const ya = actividadYaApuntada(e.fecha, e.tipo || e.tipo_entrenamiento);
+    return `<div class="chat-aplicar-banner sc-banner">
+        <strong>📒 ${escaparHTML(e.tipo_entrenamiento || 'Entreno')} · ${escaparHTML(e.fecha)} · ${n} ${n === 1 ? 'ejercicio' : 'ejercicios'}</strong>
+        <button type="button" class="btn-aplicar-cambios" onclick="apuntarEntrenoDeSemana(${i}, ${j})">${ya ? '✅ Ya apuntado · Apuntar otra vez' : '📋 Apuntarlo en tu historial →'}</button>
+    </div>`;
+}
+
+// Abre la pantalla de apuntar entreno ya rellena (la misma que usa el chat)
+function apuntarEntrenoDeSemana(i, j) {
+    const e = _semanaCharla.mensajes[i]?.entrenos?.[j];
+    if (!e) return;
+    mostrarFotoEntreno();
+    _fe.fecha = e.fecha;
+    _fe.origen = 'chat';
+    _fe.tipoActividad = e.tipo || e.tipo_entrenamiento || '';
+    _fe.items = itemsFeDesdeIA(e.ejercicios);
+    pintarDiasFe();
+    document.getElementById('fe-tipo').value = e.tipo_entrenamiento || '';
+    document.getElementById('fe-minutos').value = e.duracion_min || '';
+    pintarListaFe();
+    document.getElementById('fe-paso1').style.display = 'none';
+    document.getElementById('fe-paso2').style.display = '';
+    window.scrollTo(0, 0);
 }
 
 function borrarSemanaCharla() {
@@ -4656,17 +4686,21 @@ ${sesionesSemana.length ? sesionesSemana.map(lineaSesionIA).join('\n') : 'ningun
 ${(perfil.deportesHabituales || []).length ? `Deportes que suele hacer: ${perfil.deportesHabituales.map(d => nombreDeporte(d).replace(/^\S+\s/, '')).join(', ')}\n` : ''}
 Responde SOLO con este JSON:
 {"respuesta": "1-3 frases cortas y cercanas en español: lo que has entendido, qué músculos o sistemas estarán cansados juntándolo con las rutinas de la app, qué cuidarás por lo que tiene previsto o por sus molestias y, solo si falta algo importante (qué día fue o será, cuánto duró, lo duro que fue o dónde le duele), UNA pregunta",
- "actividades": [{"fecha": "dd/mm/aaaa", "tipo": "categoría corta y siempre igual: Pádel, CrossFit, Running, Bici, Natación, Fútbol, Caminar, Gimnasio fuera de la app, Descanso, Otro…", "detalle": "qué hizo, cuánto y lo duro que fue, en pocas palabras"}] SOLO con lo que te ha CONTADO que YA HIZO (nunca lo previsto ni las rutinas de la app), una por actividad y día, con la fecha real,
+ "actividades": [{"fecha": "dd/mm/aaaa", "tipo": "categoría corta y siempre igual: Pádel, CrossFit, Running, Bici, Natación, Fútbol, Caminar, Gimnasio fuera de la app, Descanso, Otro…", "minutos": número de minutos si lo dice o se deduce (null si no), "detalle": "qué hizo, cuánto y lo duro que fue, en pocas palabras"}] SOLO con lo que te ha CONTADO que YA HIZO (nunca lo previsto ni las rutinas de la app), una por actividad y día, con la fecha real. Si cuenta una COSTUMBRE ("voy en bici por la ciudad unos 30 min al día"), no la pongas en actividades: ya la apuntas como costumbre; solo los días que cuente algo distinto (una ruta larga),
+ "entrenos": [] salvo que te haya pegado o contado un entreno YA HECHO con EJERCICIOS CONCRETOS (una sesión de CrossFit, de gimnasio…): entonces uno por sesión, para apuntarlo en su historial, así: {"fecha": "dd/mm/aaaa", "tipo": "la misma categoría que en actividades", "tipo_entrenamiento": "ej: CrossFit", "duracion_min": null, "ejercicios": [{"seccion": "calentamiento|principal|estiramientos", "nombre": "", "grupo_muscular": "", "series": 1, "reps": "", "detalle": "", "kg": null}]}. Nombres en español, como se dicen en un gimnasio. Bloque de rondas ("3 rondas: 15 tríceps, 20 bíceps"): cada ejercicio por separado, "series" = número de rondas y "reps" sus repeticiones. AMRAP, EMOM, E2MOM, Tabata o "for time": UN solo elemento, "nombre" como "AMRAP 12 min", "series" 1, "reps" la duración y en "detalle" los ejercicios con sus repeticiones. Correr o la bici sin ejercicios NO son entrenos (van solo en actividades). No repitas un entreno que ya te pegó en un mensaje anterior de esta charla,
  "resumen": "lista día a día de TODO lo hecho estos días (lo contado + las rutinas de la app), una línea por día con el formato 'Miércoles 03/12: CrossFit de pierna, muy duro (contado)'; al final una línea 'Cansado: ...' con los músculos más cargados ; si ha contado planes, una línea 'Previsto: ...' con lo que piensa hacer, con día y fecha; y si ha contado dolores, sueño, estrés o ánimo, una línea 'Cómo está: ...'"}
 El resumen se rehace entero cada vez con toda la conversación. No inventes nada que no te haya dicho.`;
         const mensajes = [{ role: 'system', content: sistema },
             ..._semanaCharla.mensajes.slice(-12).map(m => ({ role: m.rol === 'user' ? 'user' : 'assistant', content: m.texto }))];
-        const resp = await groqChat({ messages: mensajes, temperature: 0.4, maxTokens: 700, json: true });
+        // Un entreno pegado (CrossFit...) necesita más espacio para la respuesta
+        const largo = texto.length > 300 || texto.split('\n').length > 6;
+        const resp = await groqChat({ messages: mensajes, temperature: 0.4, maxTokens: largo ? 3000 : 900, json: true });
         if (_currentGymUser !== usuario) return; // se cambió de usuario mientras tanto
         const obj = extraerObjetoJSON(resp) || {};
         const respuesta = String(obj.respuesta || '').trim().slice(0, 800);
         const resumen = String(obj.resumen || '').trim().slice(0, 1200);
-        if (respuesta) _semanaCharla.mensajes.push({ rol: 'ia', texto: respuesta, fecha: fechaDeHoy() });
+        const entrenos = (Array.isArray(obj.entrenos) ? obj.entrenos : []).map(limpiarEntrenoIA).filter(Boolean).slice(0, 3);
+        if (respuesta || entrenos.length) _semanaCharla.mensajes.push({ rol: 'ia', texto: respuesta || 'Te lo dejo listo para apuntar:', fecha: fechaDeHoy(), ...(entrenos.length ? { entrenos } : {}) });
         _semanaCharla.resumen = resumen || _textoUsuarioSemana();
         _semanaCharla.fechaResumen = fechaDeHoy();
         // Lo contado se queda para siempre en la libreta (no solo 7 días)
@@ -5688,6 +5722,12 @@ function feGuardar() {
         deporteHecho: [], deportePrevisto: [],
     };
     if (volumen) nueva.volumenTotal = volumen;
+    // Viene de "Cuéntale a tu entrenador": ya está en el historial, así que esa
+    // actividad sale de la libreta (y no vuelve a entrar: guardarActividades lo mira)
+    if (_fe.tipoActividad) {
+        nueva.tipoActividad = _fe.tipoActividad;
+        quitarActividadApuntada(nueva.fecha, _fe.tipoActividad);
+    }
 
     // Va en su sitio por fecha (puede ser de hace unos días)
     const sesiones = cargarSesiones();
@@ -9052,16 +9092,17 @@ function textoActividadesIA() {
     const porTipo = {};
     lista.forEach(a => {
         const t = a.tipo || 'Otro';
-        const x = porTipo[t] = porTipo[t] || { veces: 0, ultima: a.fecha, dias: 999 };
+        const x = porTipo[t] = porTipo[t] || { veces: 0, minutos: 0, ultima: a.fecha, dias: 999 };
         x.veces++;
+        x.minutos += a.minutos || 0;
         const d = diasDesde(a.fecha);
         if (d < x.dias) { x.dias = d; x.ultima = a.fecha; }
     });
     const recuento = Object.entries(porTipo).sort((a, b) => b[1].veces - a[1].veces)
-        .map(([t, x]) => `${t} ${x.veces} ${x.veces === 1 ? 'vez' : 'veces'} (último ${x.ultima})`).join(', ');
+        .map(([t, x]) => `${t} ${x.veces} ${x.veces === 1 ? 'vez' : 'veces'}${x.minutos ? `, ${x.minutos} min en total` : ''} (último ${x.ultima})`).join(', ');
     const detalle = lista.filter(a => { const d = diasDesde(a.fecha); return d > DIAS_SEMANA_CHARLA && d <= 21; })
         .sort((a, b) => diasDesde(b.fecha) - diasDesde(a.fecha)).slice(-14)
-        .map(a => `- ${a.fecha}: ${a.texto}`).join('\n');
+        .map(a => `- ${a.fecha}: ${a.texto}${a.minutos ? ` (${a.minutos} min)` : ''}`).join('\n');
     return `\nSU ACTIVIDAD FUERA DE LA APP LAS ÚLTIMAS ${SEMANAS_ACTIVIDAD_IA} SEMANAS (lo que te ha contado; úsalo para conocer su carga real y su rutina de deporte):\n${recuento}\n`
         + (detalle ? `Detalle de las semanas anteriores a esta:\n${detalle}\n` : '');
 }
@@ -9075,8 +9116,10 @@ function guardarActividades(lista, dueño) {
         fecha: String(a?.fecha || '').trim(),
         tipo: String(a?.tipo || '').trim().slice(0, 25),
         texto: String(a?.detalle || a?.texto || '').trim().slice(0, 160),
+        ...(parseInt(a?.minutos) > 0 ? { minutos: Math.min(600, parseInt(a.minutos)) } : {}),
     })).filter(a => /^\d{2}\/\d{2}\/\d{4}$/.test(a.fecha) && a.texto && diasDesde(a.fecha) >= 0 && diasDesde(a.fecha) <= DIAS_SEMANA_CHARLA + 1)
-      .map(a => ({ ...a, tipo: a.tipo ? a.tipo[0].toUpperCase() + a.tipo.slice(1) : 'Otro' }));
+      .map(a => ({ ...a, tipo: a.tipo ? a.tipo[0].toUpperCase() + a.tipo.slice(1) : 'Otro' }))
+      .filter(a => !actividadYaApuntada(a.fecha, a.tipo)); // ya está en el historial como entreno
     if (!limpias.length) return;
     const m = cargarMemoria();
     const fechas = new Set(limpias.map(a => a.fecha));
@@ -9085,6 +9128,18 @@ function guardarActividades(lista, dueño) {
     m.actividades.sort((a, b) => n(a.fecha) - n(b.fecha));
     guardarMemoria(m);
     if (document.getElementById('memoria-lista')) renderizarMemoria();
+}
+
+// ¿Hay en el historial un entreno apuntado desde la charla para ese día y tipo?
+const _mismoTipo = (a, b) => _sinAcentos(String(a || '')).trim() === _sinAcentos(String(b || '')).trim();
+function actividadYaApuntada(fecha, tipo) {
+    return cargarSesiones().some(s => s.fecha === fecha && s.tipoActividad && _mismoTipo(s.tipoActividad, tipo));
+}
+function quitarActividadApuntada(fecha, tipo) {
+    const m = cargarMemoria();
+    const antes = m.actividades.length;
+    m.actividades = m.actividades.filter(a => !(a.fecha === fecha && _mismoTipo(a.tipo, tipo)));
+    if (m.actividades.length !== antes) guardarMemoria(m);
 }
 
 function borrarActividad(i) {
@@ -9170,7 +9225,7 @@ REGLAS:
 - Si hay más de ${MAX_NOTAS - 5} notas, junta las parecidas.
 - Si no hay nada nuevo que merezca la pena, devuelve listas vacías. Es lo normal muchas veces.
 Responde SOLO con JSON: {"nuevas":[{"tema":"salud|gustos|funciona|vida|metas","texto":"..."}],"cambiar":[{"id":"n3","texto":"..."}],"quitar":["n5"]${tipo === 'chat' ? `,"resumen":"1-3 frases: de qué hablasteis, qué se decidió y lo que haya contado de su actividad (entrenos o deporte fuera de la app, cansancio, dolores, viajes, planes), con fechas concretas (hoy es ${fechaDeHoy()}: 'ayer' = el día anterior)"` : ''}}`;
-    const titulos = { chat: 'CONVERSACIÓN NUEVA CON EL ENTRENADOR', entreno: 'ENTRENO QUE ACABA DE GUARDAR (con su valoración)', semana: 'LO QUE HA CONTADO QUE HIZO ESTOS DÍAS FUERA DE LA APP (apunta solo lo duradero: qué deportes hace, qué días suele hacerlos, cómo le cansan; no cada día suelto)', entrevista: 'ENTREVISTA PARA CONOCERLE (sus respuestas: apunta todo lo útil, aquí sí pueden salir bastantes notas)' };
+    const titulos = { chat: 'CONVERSACIÓN NUEVA CON EL ENTRENADOR', entreno: 'ENTRENO QUE ACABA DE GUARDAR (con su valoración)', semana: 'LO QUE HA CONTADO QUE HIZO ESTOS DÍAS FUERA DE LA APP (apunta solo lo duradero: qué deportes hace, qué días suele hacerlos, cuántos minutos, cómo le cansan y sus costumbres, como ir en bici por la ciudad a diario; no cada día suelto)', entrevista: 'ENTREVISTA PARA CONOCERLE (sus respuestas: apunta todo lo útil, aquí sí pueden salir bastantes notas)' };
     const user = `LIBRETA ACTUAL:\n${notasTexto}\n\n${titulos[tipo]}:\n${contenido}`;
 
     const respuesta = await groqChat({ messages: [{ role: 'system', content: system }, { role: 'user', content: user }], temperature: 0.2, maxTokens: tipo === 'entrevista' ? 1200 : 700, json: true });
@@ -9206,7 +9261,7 @@ function renderizarMemoria() {
         `<div class="mem-mes"><b>${escaparHTML(nombreMes(x.mes))}</b>${x.entrenos ? ` · ${x.entrenos} entrenos` : ''}<br>${escaparHTML(x.texto)}</div>`).join('')}</details>` : '';
     const acts = m.actividades.map((a, i) => ({ a, i })).reverse();
     const actividades = acts.length ? `<details class="mem-meses"><summary>🏅 Lo que has hecho fuera de la app (${acts.length})</summary>${acts.slice(0, 60).map(({ a, i }) =>
-        `<div class="mem-nota"><span class="mem-texto"><b>${escaparHTML(a.tipo || '')}</b> · ${escaparHTML(a.texto)} <small>${escaparHTML(a.fecha)}</small></span><button class="mem-btn" onclick="borrarActividad(${i})" aria-label="Borrar">✕</button></div>`).join('')}</details>` : '';
+        `<div class="mem-nota"><span class="mem-texto"><b>${escaparHTML(a.tipo || '')}</b>${a.minutos ? ` · ${a.minutos} min` : ''} · ${escaparHTML(a.texto)} <small>${escaparHTML(a.fecha)}</small></span><button class="mem-btn" onclick="borrarActividad(${i})" aria-label="Borrar">✕</button></div>`).join('')}</details>` : '';
     if (!m.notas.length) {
         cont.innerHTML = `<p class="perfil-nota">Todavía no ha apuntado nada. Lo irá haciendo cuando guardes entrenos con tu valoración y cuando hables con él. Si quieres que te conozca ya:</p>${entrevista}${meses}${actividades}`;
         return;
@@ -9857,17 +9912,21 @@ function sacarEntrenoChat(texto) {
     const limpio = t.replace(m[0], '').trim();
     let d = null;
     try { d = extraerObjetoJSON(m[1]); } catch (e) { d = null; }
+    return { texto: limpio, entreno: limpiarEntrenoIA(d) };
+}
+
+// Un entreno que ha escrito la IA ({fecha, tipo_entrenamiento, duracion_min, ejercicios})
+// → el mismo objeto revisado, o null si no trae ejercicios
+function limpiarEntrenoIA(d) {
     const lista = d && Array.isArray(d.ejercicios) ? d.ejercicios.filter(e => e && String(e.nombre || '').trim()) : [];
-    if (!lista.length) return { texto: limpio, entreno: null };
+    if (!lista.length) return null;
     const fechaOk = /^\d{2}\/\d{2}\/\d{4}$/.test(String(d.fecha || '')) && _fechaAOrden(d.fecha) <= _fechaAOrden(_fechaES(new Date()));
     return {
-        texto: limpio,
-        entreno: {
-            fecha: fechaOk ? d.fecha : _fechaES(new Date()),
-            tipo_entrenamiento: String(d.tipo_entrenamiento || '').slice(0, 80),
-            duracion_min: parseInt(d.duracion_min) > 0 ? Math.min(240, parseInt(d.duracion_min)) : null,
-            ejercicios: lista.slice(0, 30),
-        },
+        fecha: fechaOk ? d.fecha : _fechaES(new Date()),
+        tipo_entrenamiento: String(d.tipo_entrenamiento || '').slice(0, 80),
+        duracion_min: parseInt(d.duracion_min) > 0 ? Math.min(240, parseInt(d.duracion_min)) : null,
+        ejercicios: lista.slice(0, 30),
+        ...(d.tipo ? { tipo: String(d.tipo).trim().slice(0, 25) } : {}),
     };
 }
 
@@ -10723,12 +10782,32 @@ function resumenSemana(hace = 0) {
             mejoras.push(`${e.nombre}: ${e.pesoUsado} kg, ${prev.repsHechas} → ${e.repsHechas} reps`);
     });
 
+    // Lo contado en "Cuéntale a tu entrenador" (running, bici, pádel...) esa semana
+    const fuera = {};
+    cargarMemoria().actividades.filter(enSemana).forEach(a => {
+        if (_sinAcentos(a.tipo || '') === 'descanso') return;
+        const x = fuera[a.tipo || 'Otro'] = fuera[a.tipo || 'Otro'] || { veces: 0, minutos: 0 };
+        x.veces++; x.minutos += a.minutos || 0;
+    });
+
     const principales = GRUPOS_MUSCULARES.filter(g => !['Cardio', 'Movilidad', 'Cuerpo completo'].includes(g));
     return {
-        ini: new Date(ini), sesiones: sesiones.length, series, minutos, mejoras,
+        ini: new Date(ini), sesiones: sesiones.length, series, minutos, mejoras, fuera,
         sinTrabajar: sesiones.length ? principales.filter(g => !porGrupo[g]) : [],
         descarga: sesiones.some(s => s.descarga),
     };
+}
+
+// "Fuera de la app: 🏃 Running 95 min · 🚴 Bici 140 min · 🎾 Pádel 2 veces"
+const _ICONOS_ACTIVIDAD = [[/run|corr/, '🏃'], [/bici|cicl/, '🚴'], [/padel|tenis/, '🎾'], [/crossfit|gimnasio|fuerza/, '🏋️'],
+    [/nata|nadar|piscina/, '🏊'], [/futbol/, '⚽'], [/camin|sender|andar/, '🥾'], [/yoga|pilates|estir/, '🧘'], [/baloncesto/, '🏀']];
+function htmlFueraSemana(fuera) {
+    const lista = Object.entries(fuera || {});
+    if (!lista.length) return '';
+    const icono = t => (_ICONOS_ACTIVIDAD.find(([re]) => re.test(_sinAcentos(t))) || [, '🏅'])[1];
+    const txt = lista.sort((a, b) => (b[1].minutos - a[1].minutos) || (b[1].veces - a[1].veces))
+        .map(([t, x]) => `${icono(t)} ${escaparHTML(t)} ${x.minutos ? `${x.minutos} min` : `${x.veces} ${x.veces === 1 ? 'vez' : 'veces'}`}`).join(' · ');
+    return `<div class="rs-linea">Fuera de la app: ${txt}</div>`;
 }
 
 function htmlResumenSemana(r, titulo, comparar = null) {
@@ -10741,6 +10820,7 @@ function htmlResumenSemana(r, titulo, comparar = null) {
             <div><b>${r.series}</b>${delta(r.series, comparar ? comparar.series : null)}<span>series</span></div>
             <div><b>${r.minutos}</b><span>minutos</span></div>
         </div>
+        ${htmlFueraSemana(r.fuera)}
         ${r.mejoras.length ? `<div class="rs-linea">📈 ${r.mejoras.slice(0, 4).map(escaparHTML).join(' · ')}</div>` : ''}
         ${r.sinTrabajar.length ? `<div class="rs-linea rs-gris">Sin trabajar: ${r.sinTrabajar.join(', ')}</div>` : ''}`;
 }
