@@ -463,6 +463,26 @@
         }
 
         /* ---- BOTONES PRINCIPALES ---- */
+        /* Perfil: barra fija para guardar los cambios */
+        .perfil-guardar-barra {
+            display: none; position: fixed; left: 50%; transform: translateX(-50%);
+            bottom: 16px; z-index: 900; width: calc(100% - 28px); max-width: 560px; box-sizing: border-box;
+            align-items: center; justify-content: space-between; gap: 10px;
+            background: #111; color: #fff; border-radius: 14px; padding: 10px 10px 10px 16px;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.25); font-size: 0.88rem; font-weight: 600;
+        }
+        .perfil-guardar-barra.visible { display: flex; }
+        .perfil-guardar-barra button {
+            background: #ff5722; color: #fff; border: none; border-radius: 10px;
+            padding: 11px 18px; font-size: 0.95rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+        }
+        @media (max-width: 767px) { .perfil-guardar-barra { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); } }
+        .aviso-guardado {
+            position: fixed; left: 50%; top: 18px; transform: translateX(-50%); z-index: 3000;
+            background: #2e7d32; color: #fff; padding: 10px 18px; border-radius: 12px;
+            font-weight: 700; font-size: 0.92rem; box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            transition: opacity 0.4s;
+        }
         .btn-generar {
             width: 100%;
             padding: 18px;
@@ -2876,6 +2896,7 @@
             :root:not([data-tema="claro"]) .empezar-rapido button { background: #2e1e18; border-color: #6b3a24; color: #ececec; }
             :root:not([data-tema="claro"]) .empezar-rapido button span, :root:not([data-tema="claro"]) .er-titulo span { color: #a6a6a6; }
             :root:not([data-tema="claro"]) .btn-generar { background: #ff5722; color: white; }
+            :root:not([data-tema="claro"]) .perfil-guardar-barra { background: #2a2a2e; border: 1px solid #3f3f44; }
             :root:not([data-tema="claro"]) .btn-generar:disabled { background: #5a2a18; color: #c9a99c; }
             :root:not([data-tema="claro"]) .btn-generar.btn-terminar { background: #2e7d32; }
             :root:not([data-tema="claro"]) .tabs-progreso { background: #1c1c1e; }
@@ -3114,6 +3135,7 @@
         :root[data-tema="oscuro"] .empezar-rapido button { background: #2e1e18; border-color: #6b3a24; color: #ececec; }
         :root[data-tema="oscuro"] .empezar-rapido button span, :root[data-tema="oscuro"] .er-titulo span { color: #a6a6a6; }
         :root[data-tema="oscuro"] .btn-generar { background: #ff5722; color: white; }
+        :root[data-tema="oscuro"] .perfil-guardar-barra { background: #2a2a2e; border: 1px solid #3f3f44; }
         :root[data-tema="oscuro"] .btn-generar:disabled { background: #5a2a18; color: #c9a99c; }
         :root[data-tema="oscuro"] .btn-generar.btn-terminar { background: #2e7d32; }
         :root[data-tema="oscuro"] .tabs-progreso { background: #1c1c1e; }
@@ -3324,7 +3346,7 @@
             <div id="material-zona" style="margin-top:16px"></div>
         </div>
 
-        <button class="btn-generar" onclick="guardarPerfil()">Guardar</button>
+        <button class="btn-generar" id="perfil-guardar-fin" onclick="guardarPerfil()">💾 Guardar cambios</button>
 
         <div class="card" style="margin-top:20px;">
             <div class="card-label">🧠 Lo que tu entrenador sabe de ti</div>
@@ -3405,6 +3427,11 @@
             <button class="btn-resetear-historial" onclick="resetearHistorial()">🗑 Borrar historial y empezar de cero</button>
         </div>
 
+        <!-- Barra fija para guardar: sale en cuanto se cambia algo de los datos de arriba -->
+        <div class="perfil-guardar-barra" id="perfil-guardar-barra">
+            <span>Tienes cambios sin guardar</span>
+            <button onclick="guardarPerfil()">💾 Guardar</button>
+        </div>
     </div>
 
     <!-- ===================== PANTALLA FORMULARIO ===================== -->
@@ -3879,6 +3906,34 @@ function resetearHistorial() {
     alert('Historial borrado. La IA empezará desde cero en la próxima sesión.');
 }
 
+// ── Cambios sin guardar en el Perfil ──
+// Cualquier toque o escritura en las tarjetas de datos (las de antes del botón
+// "Guardar cambios") muestra la barra fija de abajo.
+function marcarPerfilCambiado(sino = true) {
+    const barra = document.getElementById('perfil-guardar-barra');
+    if (barra) barra.classList.toggle('visible', !!sino);
+}
+function _esCambioDePerfil(e) {
+    const fin = document.getElementById('perfil-guardar-fin');
+    const card = e.target.closest && e.target.closest('#pantalla-perfil .card');
+    if (!fin || !card) return false;
+    // Solo las tarjetas que van antes del botón (las de después se guardan solas)
+    return !!(card.compareDocumentPosition(fin) & Node.DOCUMENT_POSITION_FOLLOWING);
+}
+document.addEventListener('input', e => { if (_esCambioDePerfil(e)) marcarPerfilCambiado(); });
+document.addEventListener('click', e => {
+    if (_esCambioDePerfil(e) && e.target.closest('button, .material-item, .btn-op, input, label')) marcarPerfilCambiado();
+}, true); // antes que el botón: algunos redibujan su tarjeta al pulsarlos
+
+function avisoGuardado(texto) {
+    const el = document.createElement('div');
+    el.className = 'aviso-guardado';
+    el.textContent = texto;
+    document.body.appendChild(el);
+    setTimeout(() => { el.style.opacity = '0'; }, 2000);
+    setTimeout(() => el.remove(), 2500);
+}
+
 function guardarPerfil() {
     const val = id => document.getElementById(id).value.trim();
     const anterior = cargarPerfil() || {};
@@ -3927,6 +3982,8 @@ function guardarPerfil() {
     localStorage.setItem('gym_material', JSON.stringify(material));
     scheduleSyncGym();
 
+    marcarPerfilCambiado(false);
+    avisoGuardado('✓ Perfil guardado');
     mostrarFormulario();
 }
 
@@ -4203,6 +4260,7 @@ function elegirPerfil(campo, btn) {
 
 function mostrarPerfil() {
     ocultarTodas();
+    marcarPerfilCambiado(false);
     activarNavItem('nav-perfil');
     document.getElementById('pantalla-perfil').style.display = 'block';
     document.getElementById('btn-header-perfil').style.display = 'none';
