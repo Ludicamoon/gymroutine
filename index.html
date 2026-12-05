@@ -3466,6 +3466,18 @@
                 <button class="btn-op" onclick="elegir('energia','normal',this)">👍 Normal</button>
                 <button class="btn-op" onclick="elegir('energia','cansado',this)">😴 Cansado</button>
             </div>
+            <div class="card-label" style="margin-top:16px">¿Cómo has dormido? <span class="opcional">(opcional)</span></div>
+            <div class="btn-group">
+                <button class="btn-op" onclick="elegir('sueno','bien',this)">😌 Bien</button>
+                <button class="btn-op" onclick="elegir('sueno','regular',this)">😐 Regular</button>
+                <button class="btn-op" onclick="elegir('sueno','mal',this)">🥱 Mal</button>
+            </div>
+            <div class="card-label" style="margin-top:16px">¿Estrés estos días? <span class="opcional">(opcional)</span></div>
+            <div class="btn-group">
+                <button class="btn-op" onclick="elegir('estres','poco',this)">🧘 Tranquilo</button>
+                <button class="btn-op" onclick="elegir('estres','normal',this)">🙂 Normal</button>
+                <button class="btn-op" onclick="elegir('estres','mucho',this)">🤯 Mucho</button>
+            </div>
         </div>
 
         <div class="card">
@@ -3809,7 +3821,7 @@
 <script>
 
 // ===================== ESTADO =====================
-const elegido = { nivel: null, objetivo: null, energia: null, zonas: [], deporteHecho: [], deportePrevisto: [] };
+const elegido = { nivel: null, objetivo: null, energia: null, sueno: null, estres: null, zonas: [], deporteHecho: [], deportePrevisto: [] };
 let deportesPerfilSeleccionados = [];
 const feedbackElegido = { completada: null, dificultad: null };
 let materialSeleccionado = [];
@@ -5429,18 +5441,18 @@ ${descargaActiva() ? `🧘 SEMANA DE DESCARGA ACTIVA: mismos tipos de ejercicio 
 ${duracionText}SOLICITUD DE HOY (${hoy}):
 - Tiempo disponible: ${tiempo} minutos${modoCircuito ? ' — MODO CIRCUITO: usa circuitos en lugar de series separadas, mantén intensidad' : ''}
 - Energía del usuario hoy: ${energiaTexto[energia]}
-- Nivel: ${nivel}
+${elegido.sueno ? `- Cómo ha dormido esta noche: ${{ bien: 'BIEN', regular: 'REGULAR', mal: 'MAL (recuperación baja)' }[elegido.sueno]}\n` : ''}${elegido.estres ? `- Estrés estos días: ${{ poco: 'POCO (tranquilo)', normal: 'NORMAL', mucho: 'MUCHO' }[elegido.estres]}\n` : ''}- Nivel: ${nivel}
 - Objetivo: ${textoObjetivoIA(objetivo)}
 - Zonas a trabajar: ${elegido.zonas.length === 0 || elegido.zonas.includes('fullbody') ? 'cuerpo completo (distribuye entre todos los grupos musculares)' : elegido.zonas.join(', ')}
 ${textoSemanaCharlaIA()}- Ejercicios en rutina principal: exactamente ${numEj}
-${textoMemoriaIA()}${textoCharlasRecientesIA()}${textoActividadesIA()}${contextoSemana ? `\nCONTEXTO ADICIONAL DEL USUARIO (muy importante, adáptate a esto):\n${contextoSemana}` : ''}
+${textoMemoriaIA()}${textoMesesIA()}${textoCharlasRecientesIA()}${textoActividadesIA()}${contextoSemana ? `\nCONTEXTO ADICIONAL DEL USUARIO (muy importante, adáptate a esto):\n${contextoSemana}` : ''}
 
 INSTRUCCIONES OBLIGATORIAS:
 1. ESTRUCTURA: calentamiento (3-4 ejercicios), rutina principal (exactamente ${numEj} ejercicios) y estiramientos (3-4 ejercicios).
 2. CAMPOS: cada ejercicio de las tres secciones lleva siempre todos los campos de la plantilla de abajo.
 3. NOMBRES: "nombre" en español; "nombre_en" en inglés, como se llama en las bases de datos de ejercicios (ej: "Barbell Bench Press - Medium Grip", "Pullups", "Dumbbell Lunges", "Arm Circles", "Cat Stretch", "Quad Stretch"), también en el calentamiento y los estiramientos (sirve para su foto). "grupo_muscular" es el músculo PRINCIPAL y debe ser EXACTAMENTE uno de: ${GRUPOS_MUSCULARES.join(', ')}.
 4. PESOS: sigue la sección PESOS de tus instrucciones. Los ejercicios con progresión calculada llevan ese peso; el calentamiento y los estiramientos van sin peso (null).
-5. INTENSIDAD SEGÚN EL HISTORIAL: si la última sesión fue "muy difícil" o no la completó, baja el volumen; si fue "fácil", súbelo un poco. Ten en cuenta la energía de hoy.
+5. INTENSIDAD SEGÚN EL HISTORIAL: si la última sesión fue "muy difícil" o no la completó, baja el volumen; si fue "fácil", súbelo un poco. Ten en cuenta la energía de hoy, cómo ha dormido y su estrés: si durmió mal o tiene mucho estrés, menos volumen, nada al fallo (2-3 repeticiones en reserva), sin bloques muy intensos y más descanso entre series, y díselo en "mensaje"; si todo está bien y la energía es alta, puede apretar un poco más.
 6. MOLESTIAS: evita las zonas con molestias recientes y propón alternativas. Si una molestia está marcada como REPETIDA, nada de carga directa en esa zona y menciónalo en "mensaje" recomendando fisioterapeuta o médico.
 7. VOLUMEN SEMANAL: da prioridad a los músculos con menos series o sin trabajar esta semana (si encajan con las zonas que pide hoy) y no sigas cargando los que ya llevan muchas más series que el resto.
 8. DESCANSO MUSCULAR: no repitas los músculos principales de las últimas 48 h, salvo como recuperación activa ligera.
@@ -5448,7 +5460,7 @@ INSTRUCCIONES OBLIGATORIAS:
 10. DEPORTE Y LO HECHO ESTOS DÍAS: el gimnasio complementa el deporte, no compite con él. Junta lo que el usuario te ha contado de estos días con las rutinas del historial: no sobrecargues los músculos ya cansados por lo que hizo (sobre todo ayer y anteayer), da prioridad a lo que lleva días sin trabajar y, si viene muy cargado, baja la intensidad. No agotes los que necesita para lo que tiene previsto (pádel → hombros y muñecas; running o fútbol → piernas), sobre todo si es mañana o pasado. 
 11. YOUTUBE: en "youtube" escribe los mejores términos de búsqueda en español para encontrar un tutorial del ejercicio.
 12. EXTRAS: un consejo de recuperación, una sugerencia de cardio para hoy y el nombre del usuario en "mensaje".
-13. EXPLICACIÓN: en "explicacion_rutina", 2-4 frases concretas sobre POR QUÉ esta rutina: qué has visto en el historial, el volumen semanal, las molestias, lo que te ha contado de estos días y de lo que tiene previsto, y la energía de hoy. Nada genérico.
+13. EXPLICACIÓN: en "explicacion_rutina", 2-4 frases concretas sobre POR QUÉ esta rutina: qué has visto en el historial (y en los últimos meses), el volumen semanal, las molestias, lo que te ha contado de estos días y de lo que tiene previsto, y la energía de hoy. Nada genérico.
 14. CAMBIOS: en "alternativas" de cada ejercicio de la rutina principal, ${MAX_ALTERNATIVAS} ejercicios parecidos para poder cambiarlo (máquina ocupada, no le gusta...): mismo músculo principal, mismo tipo de movimiento (empuje, tirón, sentadilla, bisagra de cadera, zancada, aislamiento) y dificultad parecida, que se puedan hacer con el material de hoy, del más parecido al menos. Solo el nombre en español. "alternativa" sigue siendo la opción si hay dolor.
 
 Responde ÚNICAMENTE con este JSON válido, sin texto antes ni después:
@@ -5795,6 +5807,8 @@ function empezarSesion(resultado, tiempo, nivel, objetivo) {
         nivel, objetivo, tiempo,
         inicio: Date.now(),   // para medir cuánto dura la sesión de verdad
         energia: elegido.energia || null,
+        sueno:   elegido.sueno   || undefined,
+        estres:  elegido.estres  || undefined,
         calentamiento: resultado.calentamiento || [],
         ejercicios:    resultado.ejercicios    || [],
         estiramientos: resultado.estiramientos || [],
@@ -8497,6 +8511,8 @@ function guardarFeedback() {
         tipo_entrenamiento: sesionActual.tipo_entrenamiento || '',
         mensaje: sesionActual.mensaje || '',
         energia: sesionActual.energia || null,
+        sueno:   sesionActual.sueno   || undefined,
+        estres:  sesionActual.estres  || undefined,
         lugar: sesionActual.lugar || undefined,
         descarga: descargaActiva() || undefined,
         duracionReal,
@@ -9036,6 +9052,16 @@ function textoMemoriaIA(conConversaciones = false) {
     return t;
 }
 
+// Los últimos meses del archivo (gym_memoria.meses) para la rutina y el plan:
+// su progreso a largo plazo. Solo MESES_RUTINA para no alargar el prompt (límite de Groq).
+const MESES_RUTINA = 3;
+function textoMesesIA() {
+    const meses = cargarMemoria().meses.slice(-MESES_RUTINA);
+    if (!meses.length) return '';
+    return `\nSU HISTORIA DE LOS ÚLTIMOS MESES (tu archivo; úsalo para ver su progreso a largo plazo: si se estanca en un ejercicio, cambia el estímulo o la variante; si progresa, sigue por ahí):\n`
+        + meses.map(x => `- ${nombreMes(x.mes)}${x.entrenos ? ` (${x.entrenos} entrenos)` : ''}: ${x.texto}`).join('\n') + '\n';
+}
+
 // Lo que contó en "¿Qué has hecho estos días?" más allá de esta semana: recuento por
 // tipo de las últimas SEMANAS_ACTIVIDAD_IA semanas y el detalle de los días 8 a 21
 // (lo de los últimos 7 días ya va en textoSemanaCharlaIA). Va en la rutina, el plan y el chat.
@@ -9114,6 +9140,8 @@ function lineaSesionIA(s) {
     if (s.completada)         linea += ` / completada: ${s.completada}`;
     if (s.dificultad)         linea += ` / dificultad: ${s.dificultad}`;
     if (s.energia)            linea += ` / energía: ${s.energia}`;
+    if (s.sueno)              linea += ` / durmió: ${s.sueno}`;
+    if (s.estres)             linea += ` / estrés: ${s.estres}`;
     if (s.ejercicio_mas_duro) linea += ` / lo más duro: "${s.ejercicio_mas_duro}"`;
     if (s.molestia)           linea += ` / molestia: "${s.molestia}"`;
     if (s.comentario)         linea += ` / nota: "${s.comentario}"`;
@@ -9959,6 +9987,8 @@ function resetear() {
     elegido.nivel           = null;
     elegido.objetivo        = null;
     elegido.energia         = null;
+    elegido.sueno           = null;
+    elegido.estres          = null;
     elegido.zonas           = [];
     elegido.deporteHecho    = [];
     elegido.deportePrevisto = [];
@@ -10160,7 +10190,7 @@ PERFIL:
 ${perfil.objetivo ? `- Objetivo a largo plazo (sus palabras): ${perfil.objetivo}\n` : ''}${perfil.lesiones ? `- Lesiones: ${perfil.lesiones}` : ''}
 ${textoPreferenciasIA(perfil)}
 - Deportes habituales: ${deportesHabituales.map(nombreDeporte).join(', ') || 'ninguno'}
-${textoMemoriaIA()}${textoCharlasRecientesIA()}${textoActividadesIA()}
+${textoMemoriaIA()}${textoMesesIA()}${textoCharlasRecientesIA()}${textoActividadesIA()}
 ÚLTIMAS SESIONES (más reciente primero):
 ${ultimasSes || 'Sin sesiones'}
 
@@ -10609,6 +10639,8 @@ function analizarFatiga() {
     if (incompletas >= 2) motivos.push(`${incompletas} sesiones sin terminar`);
     const cansado = recientes.filter(s => s.energia === 'cansado').length;
     if (cansado >= 2) motivos.push(`${cansado} días con poca energía`);
+    const malDormido = recientes.filter(s => s.sueno === 'mal').length;
+    if (malDormido >= 3) motivos.push(`${malDormido} días entrenando tras dormir mal`);
     const conRir = recientes.flatMap(s => s.ejercicios || []).filter(e => e.rir === 0 || e.rir > 0);
     const alLimite = conRir.filter(e => e.rir === 0).length;
     if (conRir.length >= 4 && alLimite / conRir.length >= 0.5) motivos.push('la mitad de las series al límite, sin reserva');
