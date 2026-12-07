@@ -1020,6 +1020,88 @@
         .empezar-rapido button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px; border-radius: 12px; border: 2px solid #ffccb3; background: #fff8f5; cursor: pointer; text-align: left; color: #222; }
         .empezar-rapido button b { font-size: 0.92rem; }
         .empezar-rapido button span { font-size: 0.78rem; color: #666; }
+        .ejercicio-card.en-super { border-left: 4px solid #7c4dff; }
+        .ejercicio-card.en-super:not(.super-ultimo) { margin-bottom: 0; }
+        .super-tag { display: inline-block; background: #ede7f6; color: #5e35b1; font-weight: 700; font-size: 0.72rem; padding: 1px 7px; border-radius: 8px; margin-right: 2px; }
+        .super-union { font-size: 0.75rem; color: #5e35b1; font-weight: 600; padding: 4px 0 4px 18px; border-left: 4px solid #7c4dff; margin-left: 0; }
+        .btn-super { display: block; width: 100%; margin-top: 10px; background: none; border: 1.5px dashed #b39ddb; color: #5e35b1; border-radius: 10px; padding: 9px; font-size: 0.85rem; cursor: pointer; }
+        .fav-item { display: flex; gap: 6px; align-items: stretch; }
+        .fav-item > button { flex: 1; }
+        .fav-item .fav-ejs { font-size: 0.74rem; color: #888; }
+        .empezar-rapido .fav-acciones button { border: none; background: none; padding: 6px; align-items: center; }
+        .fav-acciones { display: flex; flex-direction: column; gap: 4px; justify-content: center; }
+        .fav-vacia { font-size: 0.9rem; color: #555; line-height: 1.5; }
+        .btn-favorita:disabled { opacity: 0.7; cursor: default; }
+
+        /* ===================== ACORDEONES (Entrenar, Progreso, Perfil) =====================
+           Icono de color, título, una frase que dice qué hay dentro y un dato a la derecha. */
+        .acord { --ac: #e64a19; --ac-bg: #fff1ea; background: #fff; border: 1px solid #efefef; border-radius: 18px; margin-bottom: 12px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03), 0 6px 18px rgba(0,0,0,0.045); overflow: hidden; }
+        .acord > summary { display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 14px; cursor: pointer; list-style: none;
+            -webkit-tap-highlight-color: transparent; user-select: none; }
+        .acord > summary::-webkit-details-marker { display: none; }
+        .acord > summary:active { background: #fafafa; }
+        .acord-ico { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; font-size: 1.35rem; flex-shrink: 0;
+            background: var(--ac-bg); }
+        .acord-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; text-align: left; }
+        .acord-txt b { font-size: 0.98rem; font-weight: 800; color: #151515; letter-spacing: -0.01em; }
+        .acord-txt small { font-size: 0.79rem; color: #7a7a7a; line-height: 1.35; font-weight: 400; }
+        .acord-tit { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+        .acord-badge { font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 20px; background: var(--ac-bg); color: var(--ac);
+            white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+        .acord-badge:empty { display: none; }
+        .acord-flecha { width: 30px; height: 30px; border-radius: 50%; background: #f4f4f5; display: grid; place-items: center; flex-shrink: 0;
+            transition: transform 0.25s ease, background 0.2s; }
+        .acord-flecha::before { content: ''; width: 7px; height: 7px; border-right: 2px solid #777; border-bottom: 2px solid #777;
+            transform: translateY(-2px) rotate(45deg); }
+        .acord[open] > summary .acord-flecha { transform: rotate(180deg); background: var(--ac-bg); }
+        .acord[open] > summary .acord-flecha::before { border-color: var(--ac); }
+        .acord[open] > summary { border-bottom: 1px solid #f1f1f1; }
+        .acord-cuerpo { padding: 16px; animation: acordAbrir 0.25s ease; }
+        @keyframes acordAbrir { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+        /* Lo que va dentro pierde su propia tarjeta: se ve como una sola pieza */
+        .acord-cuerpo > .card, .acord-cuerpo .tira-semana, .acord-cuerpo .empezar-rapido, .acord-cuerpo .peso-corp-widget,
+        .acord-cuerpo .mapa-musc, .acord-cuerpo .grupo-card, .acord-cuerpo > .resumen-semana {
+            background: transparent; box-shadow: none; border: none; padding: 0; margin: 0 0 16px; border-radius: 0; }
+        .acord-cuerpo > .card + .card { border-top: 1px solid #f1f1f1; padding-top: 16px; }
+        .acord-cuerpo > :last-child, .acord-cuerpo > .card:last-of-type { margin-bottom: 0; }
+        .acord-cuerpo .grafica-wrap { background: #fafafa; box-shadow: none; }
+        .acord-cuerpo .gr-titulo, .acord-cuerpo .mm-titulo, .acord-cuerpo .ts-cab b { display: none; }
+        .acord-cuerpo .ts-cab { justify-content: flex-end; }
+        .acord-cuerpo .btn-chat-entrenar:first-child { margin-top: 0; }
+        /* Fila que lleva a otra pantalla, con el mismo aspecto que un acordeón */
+        button.acord.acord-ir { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px; font: inherit; cursor: pointer; text-align: left; }
+        button.acord.acord-ir:active { background: #fafafa; }
+        .acord-ir .acord-flecha::before { transform: translateX(-2px) rotate(-45deg); }
+        .ac-naranja { --ac: #e64a19; --ac-bg: #fff1ea; } .ac-morado { --ac: #5e35b1; --ac-bg: #f1ecfb; }
+        .ac-verde { --ac: #2e7d32; --ac-bg: #e8f5e9; } .ac-azul { --ac: #1565c0; --ac-bg: #e7f0fc; }
+        .ac-amarillo { --ac: #9a6400; --ac-bg: #fff4d6; } .ac-rosa { --ac: #c2185b; --ac-bg: #fdecf3; }
+        .ac-gris { --ac: #555; --ac-bg: #f0f0f2; } .ac-rojo { --ac: #c62828; --ac-bg: #fdecec; }
+        .acord-cuerpo > .card.card-peligro { background: #fff5f5; border: none; border-radius: 12px; padding: 14px; margin-top: 4px; }
+        .acord-vacio { font-size: 0.88rem; color: #777; line-height: 1.5; margin: 0; }
+        .acord-grupo-titulo { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: #999; margin: 22px 4px 10px; }
+
+        /* Entrenar: lo primero que se ve */
+        .saludo-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+        .saludo-stats span { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; padding: 4px 10px; font-size: 0.76rem; color: #eee; }
+        .saludo-stats b { color: #ff8a65; }
+        .hoy-card { background: #fff; border-radius: 20px; padding: 18px 16px 16px; margin-bottom: 16px; border: 1px solid #efefef;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03), 0 10px 28px rgba(255,87,34,0.08); }
+        .hoy-titulo { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+        .hoy-titulo .acord-ico { width: 40px; height: 40px; font-size: 1.25rem; }
+        .hoy-titulo b { display: block; font-size: 1.05rem; font-weight: 900; color: #111; }
+        .hoy-titulo small { font-size: 0.8rem; color: #7a7a7a; }
+        .hoy-card .card-label { margin-bottom: 8px; }
+        .hoy-card .btn-generar { margin: 16px 0 0; }
+        .hoy-card #card-lugar-hoy { margin-top: 14px; }
+        .chips-tiempo { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+        .chips-tiempo button { padding: 10px 0 8px; border-radius: 12px; border: 2px solid #ececec; background: #fff; cursor: pointer; font: inherit; color: #333;
+            display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+        .chips-tiempo button b { font-size: 1.05rem; font-weight: 900; }
+        .chips-tiempo button span { font-size: 0.66rem; color: #888; }
+        .chips-tiempo button.activo { border-color: #ff5722; background: #fff3ee; color: #e64a19; }
+        .chips-tiempo button.activo span { color: #e64a19; }
+        #tiempo.oculto { display: none; }
 
         /* ---- FASE B: pestañas, tu semana, primer día ---- */
         .tabs-progreso { display: flex; gap: 6px; background: #e9ebf0; padding: 4px; border-radius: 12px; margin-bottom: 14px; }
@@ -1038,6 +1120,14 @@
         .ts-dia.hecho .ts-marca { color: #2e7d32; }
         .ts-tipo { font-size: 0.62rem; color: #666; min-height: 0.8rem; text-align: center; line-height: 1.1; padding: 0 2px; }
         .ts-dia.descanso .ts-tipo { color: #999; }
+        .mas-ajustes > summary { cursor: pointer; font-weight: 800; font-size: 0.95rem; list-style: none; }
+        .mas-ajustes > summary::-webkit-details-marker { display: none; }
+        .mas-ajustes > summary::after { content: '›'; float: right; transition: transform 0.2s; font-size: 1.2rem; line-height: 1; }
+        .mas-ajustes[open] > summary::after { transform: rotate(90deg); }
+        #pantalla-form .btn-generar { margin-bottom: 16px; }
+        .entrenador-card { display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; margin-top: 6px; padding: 14px 16px; border-radius: 14px; border: 2px solid #ffccbc; background: #fff3ee; color: #333; font-size: 0.85rem; line-height: 1.4; cursor: pointer; }
+        .entrenador-card b { font-size: 1rem; }
+        .entrenador-ico { font-size: 1.6rem; line-height: 1; }
         .btn-chat-entrenar { display: block; width: 100%; margin-top: 10px; padding: 13px; border-radius: 12px; border: 2px solid #e0e0e0; background: white; font-weight: 800; font-size: 0.9rem; color: #333; cursor: pointer; }
         body.primer-dia .bottom-nav, body.primer-dia .sidebar { display: none !important; }
         body.primer-dia .main-content { margin-left: 0; }
@@ -1118,6 +1208,27 @@
         .gps-nota { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 10px; border: 1px solid #333; background: #1a1a1a; color: white; font-size: 0.9rem; }
         .gps-ultimas { margin-top: 16px; font-size: 0.85rem; line-height: 1.6; }
         .gps-ultimas-tit { font-weight: 800; margin-bottom: 4px; }
+        .gps-ultima { display: block; width: 100%; text-align: left; background: none; border: none; padding: 6px 0; font: inherit; color: inherit; cursor: pointer; border-bottom: 1px solid rgba(0,0,0,0.06); }
+        .gps-ultima span { color: #e64a19; font-weight: 700; white-space: nowrap; }
+        /* Mapa del recorrido */
+        .ruta-card { background: #fff; border-radius: 18px; overflow: hidden; margin: 12px 0; border: 1px solid #ececec; box-shadow: 0 6px 18px rgba(0,0,0,0.06); text-align: left; color: #111; }
+        .ruta-mapa { display: block; width: 100%; height: auto; background: #ebe7df; }
+        .ruta-mapa .ruta-halo { fill: none; stroke: #fff; stroke-width: 13; stroke-linejoin: round; stroke-linecap: round; opacity: 0.9; }
+        .ruta-mapa .ruta-linea { fill: none; stroke: #ff5722; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+        .ruta-mapa .ruta-ini { fill: #2e7d32; stroke: #fff; stroke-width: 4; }
+        .ruta-mapa .ruta-fin { fill: #111; stroke: #fff; stroke-width: 4; }
+        .ruta-mapa .ruta-osm { font-size: 17px; fill: #555; paint-order: stroke; stroke: rgba(255,255,255,0.85); stroke-width: 4px; }
+        .ruta-datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px 14px 4px; }
+        .ruta-datos div { background: #f6f6f7; border-radius: 12px; padding: 10px 4px; text-align: center; }
+        .ruta-datos b { display: block; font-size: 1.25rem; font-weight: 900; letter-spacing: -0.02em; }
+        .ruta-datos div:first-child b { color: #e64a19; }
+        .ruta-datos span { font-size: 0.7rem; color: #777; }
+        .ruta-extra { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 14px 0; }
+        .ruta-extra span { font-size: 0.78rem; background: #fff3ee; color: #a63a14; border-radius: 20px; padding: 4px 10px; font-weight: 600; }
+        .ruta-botones { display: flex; gap: 8px; padding: 12px 14px 14px; }
+        .ruta-botones > * { flex: 1; text-align: center; padding: 11px 8px; border-radius: 12px; font-weight: 800; font-size: 0.85rem; cursor: pointer; text-decoration: none; font-family: inherit; }
+        .ruta-botones button { background: #ff5722; color: #fff; border: none; }
+        .ruta-botones a { background: #fff; color: #1a73e8; border: 2px solid #d2e3fc; }
         .tz-vueltas div { display: flex; justify-content: space-between; padding: 4px 6px; border-bottom: 1px solid #222; font-variant-numeric: tabular-nums; }
 
         .tabata-panel {
@@ -1225,7 +1336,7 @@
         }
 
         /* ---- PLAN SEMANAL ---- */
-        #pantalla-plan { display: none; }
+        #pantalla-plan, #pantalla-favoritas { display: none; }
 
         .plan-dia-card {
             background: white;
@@ -2501,6 +2612,45 @@
             font-weight: 700; cursor: pointer;
         }
         .peso-corp-ultimo { font-size: 0.82rem; color: #666; margin-top: 8px; }
+        .mapa-musc { background: #fff; border-radius: 14px; padding: 14px 16px; border: 1.5px solid #eee; margin-bottom: 20px; }
+        .mm-titulo { font-weight: 800; font-size: 1rem; color: #111; }
+        .mm-titulo span { font-weight: 400; font-size: 0.8rem; color: #888; margin-left: 4px; }
+        .mm-figuras { display: flex; justify-content: center; gap: 18px; margin: 8px 0 2px; }
+        .mm-figuras figure { margin: 0; text-align: center; }
+        .mm-figuras svg { width: 110px; height: auto; display: block; }
+        .mm-figuras figcaption { font-size: 0.75rem; color: #888; }
+        .mapa-musc .mm-base { fill: #eceff1; }
+        .mapa-musc .mm-musc { cursor: pointer; stroke: #fff; stroke-width: 1; }
+        .mapa-musc .mm-musc.sel { stroke: #111; stroke-width: 1.5; }
+        .mapa-musc .mm-n0 { fill: #cfd8dc; background: #cfd8dc; }
+        .mapa-musc .mm-n1 { fill: #ffccbc; background: #ffccbc; }
+        .mapa-musc .mm-n2 { fill: #ff8a65; background: #ff8a65; }
+        .mapa-musc .mm-n3 { fill: #ff5722; background: #ff5722; }
+        .mapa-musc .mm-n4 { fill: #bf360c; background: #bf360c; }
+        .mm-info { text-align: center; font-size: 0.85rem; color: #444; min-height: 1.3em; margin: 4px 0 8px; }
+        .mm-leyenda { display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: center; font-size: 0.72rem; color: #666; }
+        .mm-leyenda i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+        .mm-faltan { font-size: 0.8rem; color: #666; margin-top: 10px; text-align: center; }
+        .medidas-widget > summary { list-style: none; cursor: pointer; }
+        .medidas-widget > summary::-webkit-details-marker { display: none; }
+        .medidas-widget > summary h3 { margin-bottom: 2px; }
+        .medidas-widget > summary h3::after { content: ' ›'; display: inline-block; transition: transform .2s; color: #999; }
+        .medidas-widget[open] > summary h3::after { transform: rotate(90deg); }
+        .med-sub { font-size: 0.8rem; color: #777; }
+        .med-tabla { margin: 12px 0 4px; display: flex; flex-direction: column; gap: 6px; }
+        .med-fila { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 0.9rem; }
+        .med-fila span { min-width: 70px; color: #555; }
+        .med-fila small { font-size: 0.75rem; color: #888; }
+        .med-fila small.baja { color: #2e7d32; } .med-fila small.sube { color: #e65100; }
+        .med-ayuda { font-size: 0.8rem; color: #777; margin: 10px 0; line-height: 1.4; }
+        .med-campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
+        .med-campos label { font-size: 0.8rem; font-weight: 600; color: #444; display: flex; flex-direction: column; gap: 3px; }
+        .med-campos small { font-weight: 400; color: #888; }
+        .med-campos input { padding: 9px; border-radius: 10px; border: 1.5px solid #e0e0e0; font-size: 0.95rem; text-align: center; width: 100%; box-sizing: border-box; }
+        .med-guardar { margin-top: 10px; padding: 10px 18px; border-radius: 10px; border: none; background: #ff5722; color: #fff; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+        .med-graficas .grafica-wrap { margin-top: 12px; }
+        .med-borrar { margin-top: 12px; font-size: 0.82rem; }
+        .med-borrar summary { cursor: pointer; color: #777; }
 
         /* ===================== PROGRESIÓN EN TARJETA ===================== */
         .prog-hint {
@@ -2909,6 +3059,13 @@
             :root:not([data-tema="claro"]) .peso-corp-widget h3 { color: #ececec; }
             :root:not([data-tema="claro"]) .peso-corp-row input { border: 1.5px solid #3a3a3e; }
             :root:not([data-tema="claro"]) .peso-corp-ultimo { color: #b0b0b0; }
+            :root:not([data-tema="claro"]) .mapa-musc { background: #1c1c1e; border-color: #34343a; } :root:not([data-tema="claro"]) .mm-titulo { color: #ececec; }
+            :root:not([data-tema="claro"]) .mapa-musc .mm-base { fill: #2c2c30; } :root:not([data-tema="claro"]) .mapa-musc .mm-musc { stroke: #1c1c1e; } :root:not([data-tema="claro"]) .mapa-musc .mm-musc.sel { stroke: #fff; }
+            :root:not([data-tema="claro"]) .mapa-musc .mm-n0 { fill: #45454b; background: #45454b; } :root:not([data-tema="claro"]) .mapa-musc .mm-n1 { fill: #5d3a2c; background: #5d3a2c; }
+            :root:not([data-tema="claro"]) .mm-info { color: #d0d0d0; } :root:not([data-tema="claro"]) .mm-leyenda, :root:not([data-tema="claro"]) .mm-faltan, :root:not([data-tema="claro"]) .mm-figuras figcaption { color: #a6a6a6; }
+            :root:not([data-tema="claro"]) .med-sub, :root:not([data-tema="claro"]) .med-ayuda, :root:not([data-tema="claro"]) .med-fila span, :root:not([data-tema="claro"]) .med-campos label, :root:not([data-tema="claro"]) .med-borrar summary { color: #b0b0b0; }
+            :root:not([data-tema="claro"]) .med-campos input { background: #26262a; color: #ececec; border-color: #3a3a3e; }
+            :root:not([data-tema="claro"]) .med-fila small.baja { color: #81c784; } :root:not([data-tema="claro"]) .med-fila small.sube { color: #ffb74d; }
             :root:not([data-tema="claro"]) .prog-hint { background: #3a2a14; }
             :root:not([data-tema="claro"]) .ctx-semana-textarea { border: 1.5px solid #34343a; color: #e6e6e6; background: #232326; }
             :root:not([data-tema="claro"]) .ctx-foto-btn { background: #3a2a14; }
@@ -2964,6 +3121,29 @@
             :root:not([data-tema="claro"]) .ej-foto { background: #26262a; }
             :root:not([data-tema="claro"]) .ej-dibujo svg { background: #26262a; color: #ececec; } :root:not([data-tema="claro"]) .ej-dibujo svg .dib-suelo, :root:not([data-tema="claro"]) .ej-dibujo svg .dib-banco { stroke: #55555c; fill: #55555c; } :root:not([data-tema="claro"]) .ej-dibujo-video { background: #3a1c1f; color: #ff8a80; }
             :root:not([data-tema="claro"]) .empezar-rapido { background: #1c1c1e; }
+            :root:not([data-tema="claro"]) .empezar-rapido .fav-acciones button { background: none; }
+            :root:not([data-tema="claro"]) .fav-vacia { color: #b0b0b0; }
+            :root:not([data-tema="claro"]) .acord, :root:not([data-tema="claro"]) .hoy-card { background: #1c1c1e; border-color: #2c2c30; box-shadow: none; }
+            :root:not([data-tema="claro"]) .acord > summary:active, :root:not([data-tema="claro"]) button.acord.acord-ir:active { background: #232326; }
+            :root:not([data-tema="claro"]) .acord-txt b, :root:not([data-tema="claro"]) .hoy-titulo b { color: #f0f0f0; } :root:not([data-tema="claro"]) .acord-txt small, :root:not([data-tema="claro"]) .hoy-titulo small { color: #9a9a9a; }
+            :root:not([data-tema="claro"]) .acord-flecha { background: #2c2c30; } :root:not([data-tema="claro"]) .acord-flecha::before { border-color: #aaa; }
+            :root:not([data-tema="claro"]) .acord[open] > summary, :root:not([data-tema="claro"]) .acord-cuerpo > .card + .card { border-color: #2c2c30; }
+            :root:not([data-tema="claro"]) .acord-cuerpo .grafica-wrap { background: #232326; }
+            :root:not([data-tema="claro"]) .acord-cuerpo > .card, :root:not([data-tema="claro"]) .acord-cuerpo .tira-semana, :root:not([data-tema="claro"]) .acord-cuerpo .empezar-rapido, :root:not([data-tema="claro"]) .acord-cuerpo .peso-corp-widget, :root:not([data-tema="claro"]) .acord-cuerpo .mapa-musc, :root:not([data-tema="claro"]) .acord-cuerpo .grupo-card, :root:not([data-tema="claro"]) .acord-cuerpo > .resumen-semana { background: transparent; border: none; }
+            :root:not([data-tema="claro"]) .ac-naranja { --ac: #ff8a65; --ac-bg: #3a2219; } :root:not([data-tema="claro"]) .ac-morado { --ac: #b39ddb; --ac-bg: #2a2140; }
+            :root:not([data-tema="claro"]) .ac-verde { --ac: #81c784; --ac-bg: #1b3020; } :root:not([data-tema="claro"]) .ac-azul { --ac: #90caf9; --ac-bg: #172a40; }
+            :root:not([data-tema="claro"]) .ac-amarillo { --ac: #ffd54f; --ac-bg: #3a3014; } :root:not([data-tema="claro"]) .ac-rosa { --ac: #f48fb1; --ac-bg: #3d1a29; }
+            :root:not([data-tema="claro"]) .ac-gris { --ac: #c0c0c0; --ac-bg: #2c2c30; } :root:not([data-tema="claro"]) .ac-rojo { --ac: #ef9a9a; --ac-bg: #3d1c1c; }
+            :root:not([data-tema="claro"]) .acord-grupo-titulo { color: #777; }
+            :root:not([data-tema="claro"]) .ruta-card { background: #1c1c1e; border-color: #2c2c30; color: #ececec; box-shadow: none; }
+            :root:not([data-tema="claro"]) .ruta-datos div { background: #26262a; } :root:not([data-tema="claro"]) .ruta-datos span { color: #a6a6a6; } :root:not([data-tema="claro"]) .ruta-datos div:first-child b { color: #ff8a65; }
+            :root:not([data-tema="claro"]) .ruta-extra span { background: #3a2219; color: #ffab91; } :root:not([data-tema="claro"]) .ruta-botones a { background: #1c1c1e; color: #8ab4f8; border-color: #2a3c5a; }
+            :root:not([data-tema="claro"]) .gps-ultima { border-color: rgba(255,255,255,0.08); } :root:not([data-tema="claro"]) .gps-ultima span { color: #ff8a65; }
+            :root:not([data-tema="claro"]) .acord-cuerpo > .card.card-peligro { background: #2a1717; } :root:not([data-tema="claro"]) .acord-vacio { color: #a6a6a6; }
+            :root:not([data-tema="claro"]) .chips-tiempo button { background: #232326; border-color: #34343a; color: #e0e0e0; } :root:not([data-tema="claro"]) .chips-tiempo button span { color: #999; }
+            :root:not([data-tema="claro"]) .chips-tiempo button.activo { background: #3a2219; border-color: #ff5722; color: #ff8a65; } :root:not([data-tema="claro"]) .chips-tiempo button.activo span { color: #ff8a65; }
+            :root:not([data-tema="claro"]) .super-tag { background: #2a2140; color: #b39ddb; }
+            :root:not([data-tema="claro"]) .super-union, :root:not([data-tema="claro"]) .btn-super { color: #b39ddb; }
             :root:not([data-tema="claro"]) .empezar-rapido button { background: #2e1e18; border-color: #6b3a24; color: #ececec; }
             :root:not([data-tema="claro"]) .empezar-rapido button span, :root:not([data-tema="claro"]) .er-titulo span { color: #a6a6a6; }
             :root:not([data-tema="claro"]) .btn-generar { background: #ff5722; color: white; }
@@ -2975,6 +3155,7 @@
             :root:not([data-tema="claro"]) .tabs-progreso button.activo { background: #2e2e33; color: #ececec; }
             :root:not([data-tema="claro"]) .ayuda-pantalla, :root:not([data-tema="claro"]) .ts-letra, :root:not([data-tema="claro"]) .ts-tipo, :root:not([data-tema="claro"]) .ob-progreso, :root:not([data-tema="claro"]) .ob-nota, :root:not([data-tema="claro"]) .ob-atras { color: #a6a6a6; }
             :root:not([data-tema="claro"]) .tira-semana, :root:not([data-tema="claro"]) .btn-chat-entrenar { background: #1c1c1e; color: #ececec; border-color: #3a3a3e; }
+            :root:not([data-tema="claro"]) .entrenador-card { background: #2e1e18; color: #ececec; border-color: #6b3a24; }
             :root:not([data-tema="claro"]) .ts-dia { background: #26262a; }
             :root:not([data-tema="claro"]) .ts-dia.hecho { background: #1b3320; }
             :root:not([data-tema="claro"]) .ts-marca { color: #ececec; }
@@ -3160,6 +3341,13 @@
         :root[data-tema="oscuro"] .peso-corp-widget h3 { color: #ececec; }
         :root[data-tema="oscuro"] .peso-corp-row input { border: 1.5px solid #3a3a3e; }
         :root[data-tema="oscuro"] .peso-corp-ultimo { color: #b0b0b0; }
+        :root[data-tema="oscuro"] .mapa-musc { background: #1c1c1e; border-color: #34343a; } :root[data-tema="oscuro"] .mm-titulo { color: #ececec; }
+        :root[data-tema="oscuro"] .mapa-musc .mm-base { fill: #2c2c30; } :root[data-tema="oscuro"] .mapa-musc .mm-musc { stroke: #1c1c1e; } :root[data-tema="oscuro"] .mapa-musc .mm-musc.sel { stroke: #fff; }
+        :root[data-tema="oscuro"] .mapa-musc .mm-n0 { fill: #45454b; background: #45454b; } :root[data-tema="oscuro"] .mapa-musc .mm-n1 { fill: #5d3a2c; background: #5d3a2c; }
+        :root[data-tema="oscuro"] .mm-info { color: #d0d0d0; } :root[data-tema="oscuro"] .mm-leyenda, :root[data-tema="oscuro"] .mm-faltan, :root[data-tema="oscuro"] .mm-figuras figcaption { color: #a6a6a6; }
+        :root[data-tema="oscuro"] .med-sub, :root[data-tema="oscuro"] .med-ayuda, :root[data-tema="oscuro"] .med-fila span, :root[data-tema="oscuro"] .med-campos label, :root[data-tema="oscuro"] .med-borrar summary { color: #b0b0b0; }
+        :root[data-tema="oscuro"] .med-campos input { background: #26262a; color: #ececec; border-color: #3a3a3e; }
+        :root[data-tema="oscuro"] .med-fila small.baja { color: #81c784; } :root[data-tema="oscuro"] .med-fila small.sube { color: #ffb74d; }
         :root[data-tema="oscuro"] .prog-hint { background: #3a2a14; }
         :root[data-tema="oscuro"] .ctx-semana-textarea { border: 1.5px solid #34343a; color: #e6e6e6; background: #232326; }
         :root[data-tema="oscuro"] .ctx-foto-btn { background: #3a2a14; }
@@ -3215,6 +3403,29 @@
         :root[data-tema="oscuro"] .ej-foto { background: #26262a; }
         :root[data-tema="oscuro"] .ej-dibujo svg { background: #26262a; color: #ececec; } :root[data-tema="oscuro"] .ej-dibujo svg .dib-suelo, :root[data-tema="oscuro"] .ej-dibujo svg .dib-banco { stroke: #55555c; fill: #55555c; } :root[data-tema="oscuro"] .ej-dibujo-video { background: #3a1c1f; color: #ff8a80; }
         :root[data-tema="oscuro"] .empezar-rapido { background: #1c1c1e; }
+        :root[data-tema="oscuro"] .empezar-rapido .fav-acciones button { background: none; }
+        :root[data-tema="oscuro"] .fav-vacia { color: #b0b0b0; }
+        :root[data-tema="oscuro"] .acord, :root[data-tema="oscuro"] .hoy-card { background: #1c1c1e; border-color: #2c2c30; box-shadow: none; }
+        :root[data-tema="oscuro"] .acord > summary:active, :root[data-tema="oscuro"] button.acord.acord-ir:active { background: #232326; }
+        :root[data-tema="oscuro"] .acord-txt b, :root[data-tema="oscuro"] .hoy-titulo b { color: #f0f0f0; } :root[data-tema="oscuro"] .acord-txt small, :root[data-tema="oscuro"] .hoy-titulo small { color: #9a9a9a; }
+        :root[data-tema="oscuro"] .acord-flecha { background: #2c2c30; } :root[data-tema="oscuro"] .acord-flecha::before { border-color: #aaa; }
+        :root[data-tema="oscuro"] .acord[open] > summary, :root[data-tema="oscuro"] .acord-cuerpo > .card + .card { border-color: #2c2c30; }
+        :root[data-tema="oscuro"] .acord-cuerpo .grafica-wrap { background: #232326; }
+        :root[data-tema="oscuro"] .acord-cuerpo > .card, :root[data-tema="oscuro"] .acord-cuerpo .tira-semana, :root[data-tema="oscuro"] .acord-cuerpo .empezar-rapido, :root[data-tema="oscuro"] .acord-cuerpo .peso-corp-widget, :root[data-tema="oscuro"] .acord-cuerpo .mapa-musc, :root[data-tema="oscuro"] .acord-cuerpo .grupo-card, :root[data-tema="oscuro"] .acord-cuerpo > .resumen-semana { background: transparent; border: none; }
+        :root[data-tema="oscuro"] .ac-naranja { --ac: #ff8a65; --ac-bg: #3a2219; } :root[data-tema="oscuro"] .ac-morado { --ac: #b39ddb; --ac-bg: #2a2140; }
+        :root[data-tema="oscuro"] .ac-verde { --ac: #81c784; --ac-bg: #1b3020; } :root[data-tema="oscuro"] .ac-azul { --ac: #90caf9; --ac-bg: #172a40; }
+        :root[data-tema="oscuro"] .ac-amarillo { --ac: #ffd54f; --ac-bg: #3a3014; } :root[data-tema="oscuro"] .ac-rosa { --ac: #f48fb1; --ac-bg: #3d1a29; }
+        :root[data-tema="oscuro"] .ac-gris { --ac: #c0c0c0; --ac-bg: #2c2c30; } :root[data-tema="oscuro"] .ac-rojo { --ac: #ef9a9a; --ac-bg: #3d1c1c; }
+        :root[data-tema="oscuro"] .acord-grupo-titulo { color: #777; }
+        :root[data-tema="oscuro"] .ruta-card { background: #1c1c1e; border-color: #2c2c30; color: #ececec; box-shadow: none; }
+        :root[data-tema="oscuro"] .ruta-datos div { background: #26262a; } :root[data-tema="oscuro"] .ruta-datos span { color: #a6a6a6; } :root[data-tema="oscuro"] .ruta-datos div:first-child b { color: #ff8a65; }
+        :root[data-tema="oscuro"] .ruta-extra span { background: #3a2219; color: #ffab91; } :root[data-tema="oscuro"] .ruta-botones a { background: #1c1c1e; color: #8ab4f8; border-color: #2a3c5a; }
+        :root[data-tema="oscuro"] .gps-ultima { border-color: rgba(255,255,255,0.08); } :root[data-tema="oscuro"] .gps-ultima span { color: #ff8a65; }
+        :root[data-tema="oscuro"] .acord-cuerpo > .card.card-peligro { background: #2a1717; } :root[data-tema="oscuro"] .acord-vacio { color: #a6a6a6; }
+        :root[data-tema="oscuro"] .chips-tiempo button { background: #232326; border-color: #34343a; color: #e0e0e0; } :root[data-tema="oscuro"] .chips-tiempo button span { color: #999; }
+        :root[data-tema="oscuro"] .chips-tiempo button.activo { background: #3a2219; border-color: #ff5722; color: #ff8a65; } :root[data-tema="oscuro"] .chips-tiempo button.activo span { color: #ff8a65; }
+        :root[data-tema="oscuro"] .super-tag { background: #2a2140; color: #b39ddb; }
+        :root[data-tema="oscuro"] .super-union, :root[data-tema="oscuro"] .btn-super { color: #b39ddb; }
         :root[data-tema="oscuro"] .empezar-rapido button { background: #2e1e18; border-color: #6b3a24; color: #ececec; }
         :root[data-tema="oscuro"] .empezar-rapido button span, :root[data-tema="oscuro"] .er-titulo span { color: #a6a6a6; }
         :root[data-tema="oscuro"] .btn-generar { background: #ff5722; color: white; }
@@ -3226,6 +3437,7 @@
         :root[data-tema="oscuro"] .tabs-progreso button.activo { background: #2e2e33; color: #ececec; }
         :root[data-tema="oscuro"] .ayuda-pantalla, :root[data-tema="oscuro"] .ts-letra, :root[data-tema="oscuro"] .ts-tipo, :root[data-tema="oscuro"] .ob-progreso, :root[data-tema="oscuro"] .ob-nota, :root[data-tema="oscuro"] .ob-atras { color: #a6a6a6; }
         :root[data-tema="oscuro"] .tira-semana, :root[data-tema="oscuro"] .btn-chat-entrenar { background: #1c1c1e; color: #ececec; border-color: #3a3a3e; }
+        :root[data-tema="oscuro"] .entrenador-card { background: #2e1e18; color: #ececec; border-color: #6b3a24; }
         :root[data-tema="oscuro"] .ts-dia { background: #26262a; }
         :root[data-tema="oscuro"] .ts-dia.hecho { background: #1b3320; }
         :root[data-tema="oscuro"] .ts-marca { color: #ececec; }
@@ -3349,6 +3561,10 @@
             <p>Cambia lo que quieras. Cuanto más completo, mejor se adapta tu entrenador a ti.</p>
         </div>
 
+        <div class="acord-grupo-titulo">Tus datos</div>
+        <details class="acord ac-azul" id="acord-p-datos">
+            <summary><span class="acord-ico">👤</span><span class="acord-txt"><span class="acord-tit"><b>Sobre ti</b><span class="acord-badge" id="badge-p-datos"></span></span><small>Nombre, año de nacimiento, altura y peso</small></span><span class="acord-flecha" aria-hidden="true"></span></summary>
+            <div class="acord-cuerpo">
         <!-- Datos personales -->
         <div class="card">
             <div class="card-label">Datos personales</div>
@@ -3373,6 +3589,12 @@
             </div>
         </div>
 
+            </div>
+        </details>
+
+        <details class="acord ac-naranja" id="acord-p-nivel">
+            <summary><span class="acord-ico">🎯</span><span class="acord-txt"><span class="acord-tit"><b>Tu nivel y lo que buscas</b><span class="acord-badge" id="badge-p-nivel"></span></span><small>Nivel, objetivos, días por semana y tu meta a largo plazo</small></span><span class="acord-flecha" aria-hidden="true"></span></summary>
+            <div class="acord-cuerpo">
         <!-- Nivel, objetivo y días (antes se preguntaban cada día) -->
         <div class="card">
             <div class="card-label">Tu nivel</div>
@@ -3401,6 +3623,12 @@
             <textarea id="perfil-objetivo" placeholder="Ej: Ganar músculo y perder grasa en 6 meses. Llegar a hacer dominadas con lastre..."></textarea>
         </div>
 
+            </div>
+        </details>
+
+        <details class="acord ac-rosa" id="acord-p-salud">
+            <summary><span class="acord-ico">🩹</span><span class="acord-txt"><span class="acord-tit"><b>Deportes, lesiones y lo que no quieres</b><span class="acord-badge" id="badge-p-salud"></span></span><small>Para que la rutina encaje con tu vida y no te haga daño</small></span><span class="acord-flecha" aria-hidden="true"></span></summary>
+            <div class="acord-cuerpo">
         <!-- Deportes habituales -->
         <div class="card">
             <div class="card-label">Deportes que practicas habitualmente <span style="font-weight:400;color:#666;font-size:0.78rem">(opcional)</span></div>
@@ -3422,6 +3650,12 @@
             <textarea id="perfil-evitar" placeholder="Ej: nada de burpees, no tengo sitio para zancadas..."></textarea>
         </div>
 
+            </div>
+        </details>
+
+        <details class="acord ac-verde" id="acord-p-lugar">
+            <summary><span class="acord-ico">🏠</span><span class="acord-txt"><span class="acord-tit"><b>Dónde entrenas y tu material</b><span class="acord-badge" id="badge-p-lugar"></span></span><small>Casa, gimnasio o parque, y lo que tienes en cada sitio</small></span><span class="acord-flecha" aria-hidden="true"></span></summary>
+            <div class="acord-cuerpo">
         <!-- Dónde entrenas y material -->
         <div class="card">
             <div class="card-label">¿Dónde entrenas? <span class="opcional">(marca todos los que uses)</span></div>
@@ -3429,9 +3663,16 @@
             <div id="material-zona" style="margin-top:16px"></div>
         </div>
 
+            </div>
+        </details>
+
         <button class="btn-generar" id="perfil-guardar-fin" onclick="guardarPerfil()">💾 Guardar cambios</button>
 
-        <div class="card" style="margin-top:20px;">
+        <div class="acord-grupo-titulo">Tu entrenador y la app</div>
+        <details class="acord ac-morado" id="acord-p-memoria">
+            <summary><span class="acord-ico">🧠</span><span class="acord-txt"><span class="acord-tit"><b>Lo que tu entrenador sabe de ti</b><span class="acord-badge" id="badge-p-memoria"></span></span><small>Lo que ha aprendido de ti al hablar y entrenar. Puedes corregirlo o añadir cosas</small></span><span class="acord-flecha" aria-hidden="true"></span></summary>
+            <div class="acord-cuerpo">
+        <div class="card">
             <div class="card-label">🧠 Lo que tu entrenador sabe de ti</div>
             <p class="perfil-nota" style="margin-top:0;margin-bottom:10px">Lo va apuntando él solo cuando guardas un entreno con tu valoración y cuando habláis. Si algo está mal, corrígelo (✏️) o bórralo (✕).</p>
             <div id="memoria-lista"></div>
@@ -3448,7 +3689,13 @@
             </div>
         </div>
 
-        <div class="card" style="margin-top:20px;">
+            </div>
+        </details>
+
+        <details class="acord ac-amarillo" id="acord-p-app">
+            <summary><span class="acord-ico">🎨</span><span class="acord-txt"><span class="acord-tit"><b>Apariencia, voz e instalar</b><span class="acord-badge"></span></span><small>Modo claro u oscuro, la voz que te guía y tener la app en tu pantalla de inicio</small></span><span class="acord-flecha" aria-hidden="true"></span></summary>
+            <div class="acord-cuerpo">
+        <div class="card">
             <div class="card-label">🎨 Apariencia</div>
             <div class="btn-group" id="tema-botones">
                 <button class="btn-op" data-tema="auto" onclick="elegirTema('auto')">📱 Automático</button>
@@ -3458,7 +3705,7 @@
             <p class="perfil-nota" style="font-size:0.8rem;margin-top:8px">"Automático" sigue el modo claro u oscuro de tu móvil.</p>
         </div>
 
-        <div class="card" style="margin-top:20px;">
+        <div class="card">
             <div class="card-label">🔊 Voz del entrenador</div>
             <div class="btn-group" id="voz-botones">
                 <button class="btn-op" data-voz="si" onclick="elegirVoz(true)">🔊 Encendida</button>
@@ -3468,31 +3715,37 @@
             <p class="perfil-nota" id="voz-nota" style="font-size:0.8rem;margin-top:8px">Te dice el ejercicio, las series y el peso, cuenta "tres, dos, uno" y te avisa al acabar el descanso. Usa la voz de tu móvil: sube el volumen o ponte los cascos.</p>
         </div>
 
-        <div class="card" id="card-instalar" style="margin-top:20px;display:none">
+        <div class="card" id="card-instalar" style="display:none">
             <div class="card-label">📲 Instalar la app</div>
             <div id="instalar-contenido"></div>
         </div>
 
-        <div class="card" style="margin-top:20px;">
+            </div>
+        </details>
+
+        <details class="acord ac-gris" id="acord-p-cuenta">
+            <summary><span class="acord-ico">🔐</span><span class="acord-txt"><span class="acord-tit"><b>Tu cuenta y tus datos</b><span class="acord-badge" id="badge-p-cuenta"></span></span><small>Usuario, clave de la IA, PIN, copia de seguridad y borrar el historial</small></span><span class="acord-flecha" aria-hidden="true"></span></summary>
+            <div class="acord-cuerpo">
+        <div class="card">
             <div class="card-label">👤 Usuario</div>
             <p style="font-size:0.83rem;color:#666;margin-bottom:14px">Has entrado como <b id="perfil-usuario-actual"></b>. Si otra persona usa este móvil, puede entrar con su nombre.</p>
             <button class="btn-copia" onclick="openGymUserModal()">Cambiar de usuario</button>
         </div>
 
-        <div class="card" style="margin-top:20px;">
+        <div class="card">
             <div class="card-label">🔑 Clave de la IA (Groq)</div>
             <p style="font-size:0.83rem;color:#666;margin-bottom:14px" id="groq-estado-perfil"></p>
             <button class="btn-copia" onclick="pedirClaveGroq(true)">Cambiar la clave</button>
         </div>
 
-        <div class="card" style="margin-top:20px;">
+        <div class="card">
             <div class="card-label">🔒 PIN de tu perfil</div>
             <p style="font-size:0.83rem;color:#666;margin-bottom:14px">Tus datos en la nube están protegidos con tu PIN de 6 cifras. Cada móvil lo pide una sola vez.</p>
             <button class="btn-copia" onclick="cambiarMiPin()">Cambiar mi PIN</button>
             <div id="pin-estado" style="display:none;font-size:0.82rem;margin-top:10px"></div>
         </div>
 
-        <div class="card" style="margin-top:20px;">
+        <div class="card">
             <div class="card-label">Copia de seguridad</div>
             <p style="font-size:0.83rem;color:#666;margin-bottom:14px">Guarda en un archivo tu perfil, sesiones, récords y planes. Si algo se pierde, lo recuperas desde aquí. Tu clave de Groq no se incluye.</p>
             <div class="copia-botones">
@@ -3504,11 +3757,14 @@
             <div id="copia-estado" style="display:none;font-size:0.82rem;margin-top:10px"></div>
         </div>
 
-        <div class="card" style="margin-top:20px;border:2px solid #ffebee;">
+        <div class="card card-peligro">
             <div class="card-label" style="color:#c62828">Zona peligrosa</div>
             <p style="font-size:0.83rem;color:#666;margin-bottom:14px">Borra el historial de sesiones para que la IA empiece desde cero. No se puede deshacer.</p>
             <button class="btn-resetear-historial" onclick="resetearHistorial()">🗑 Borrar historial y empezar de cero</button>
         </div>
+
+            </div>
+        </details>
 
         <!-- Barra fija para guardar: sale en cuanto se cambia algo de los datos de arriba -->
         <div class="perfil-guardar-barra" id="perfil-guardar-barra">
@@ -3529,6 +3785,7 @@
         <div class="saludo-banner" id="saludo-banner">
             <div class="saludo-nombre">Hola, <span id="saludo-nombre-texto">campeón</span></div>
             <div class="saludo-sub" id="saludo-sub">¿Listo para entrenar hoy?</div>
+            <div class="saludo-stats" id="saludo-stats"></div>
         </div>
 
         <!-- Instalar la app (solo en el navegador) -->
@@ -3538,46 +3795,21 @@
             <button class="ai-cerrar" onclick="ocultarAvisoInstalar()" aria-label="No mostrar">✕</button>
         </div>
 
-        <!-- Semana de descarga y resumen semanal -->
+        <!-- Semana de descarga: aviso importante, siempre a la vista -->
         <div id="aviso-descarga"></div>
-        <div id="resumen-semana-pasada"></div>
-        <div id="tira-semana"></div>
-        <div id="empezar-rapido"></div>
 
-        <!-- Banner perfil -->
-        <div class="perfil-banner" id="perfil-banner">
-            <div class="perfil-banner-info">
-                <strong id="banner-nombre">Mi perfil</strong>
-                <span id="banner-material">Material: cargando...</span>
-            </div>
-            <button class="perfil-banner-edit" onclick="mostrarPerfil()">Editar</button>
-        </div>
-
-        <!-- Energía del día -->
-        <div class="card">
+        <!-- LO PRIMERO: el entreno de hoy en dos toques -->
+        <div class="hoy-card">
+            <div class="hoy-titulo"><span class="acord-ico ac-naranja">🏋️</span><span><b>Tu entreno de hoy</b><small>Dime cómo estás y cuánto tiempo tienes. Yo me encargo del resto.</small></span></div>
             <div class="card-label">¿Cómo te sientes hoy?</div>
             <div class="btn-group">
                 <button class="btn-op" onclick="elegir('energia','cargado',this)">⚡ Cargado</button>
                 <button class="btn-op" onclick="elegir('energia','normal',this)">👍 Normal</button>
                 <button class="btn-op" onclick="elegir('energia','cansado',this)">😴 Cansado</button>
             </div>
-            <div class="card-label" style="margin-top:16px">¿Cómo has dormido? <span class="opcional">(opcional)</span></div>
-            <div class="btn-group">
-                <button class="btn-op" onclick="elegir('sueno','bien',this)">😌 Bien</button>
-                <button class="btn-op" onclick="elegir('sueno','regular',this)">😐 Regular</button>
-                <button class="btn-op" onclick="elegir('sueno','mal',this)">🥱 Mal</button>
-            </div>
-            <div class="card-label" style="margin-top:16px">¿Estrés estos días? <span class="opcional">(opcional)</span></div>
-            <div class="btn-group">
-                <button class="btn-op" onclick="elegir('estres','poco',this)">🧘 Tranquilo</button>
-                <button class="btn-op" onclick="elegir('estres','normal',this)">🙂 Normal</button>
-                <button class="btn-op" onclick="elegir('estres','mucho',this)">🤯 Mucho</button>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card-label">Tiempo disponible</div>
-            <select id="tiempo">
+            <div class="card-label" style="margin-top:16px">¿Cuánto tiempo tienes?</div>
+            <div class="chips-tiempo" id="chips-tiempo"><button type="button" data-min="10" onclick="elegirTiempo('10')"><b>10</b><span>min</span></button><button type="button" data-min="20" onclick="elegirTiempo('20')"><b>20</b><span>min</span></button><button type="button" data-min="30" onclick="elegirTiempo('30')"><b>30</b><span>min</span></button><button type="button" data-min="45" onclick="elegirTiempo('45')"><b>45</b><span>min</span></button><button type="button" data-min="60" onclick="elegirTiempo('60')"><b>60</b><span>min</span></button></div>
+            <select id="tiempo" class="oculto" aria-hidden="true" tabindex="-1">
                 <option value="">Selecciona el tiempo...</option>
                 <option value="10">10 minutos</option>
                 <option value="20">20 minutos</option>
@@ -3585,15 +3817,33 @@
                 <option value="45">45 minutos</option>
                 <option value="60">60 minutos</option>
             </select>
+            <div id="card-lugar-hoy" style="display:none">
+                <div class="card-label">¿Dónde entrenas hoy?</div>
+                <div class="btn-group" id="lugar-hoy-botones"></div>
+            </div>
+            <button class="btn-generar" onclick="generarRutina()">Crear mi rutina →</button>
         </div>
-        <div class="card" id="card-lugar-hoy" style="display:none">
-            <div class="card-label">¿Dónde entrenas hoy?</div>
-            <div class="btn-group" id="lugar-hoy-botones"></div>
-        </div>
+        <div class="error" id="error">Por favor, completa todas las opciones antes de continuar.</div>
+        <div class="error-ia" id="error-ia"></div>
 
-        <div class="card">
-            <div class="card-label">Zonas a trabajar <span style="font-weight:400;color:#666;font-size:0.78rem">(opcional — deja vacío para cuerpo completo)</span></div>
-            <div class="btn-group zonas-group" id="zonas-group">
+        <!-- Todo lo demás, plegado: cada uno dice qué tiene dentro -->
+        <details class="acord ac-morado" id="mas-ajustes">
+            <summary><span class="acord-ico">⚙️</span><span class="acord-txt"><span class="acord-tit"><b>Afinar la rutina de hoy</b><span class="acord-badge" id="badge-ajustes"></span></span><small>Opcional: cómo has dormido, tu estrés y qué zonas quieres trabajar</small></span><span class="acord-flecha" aria-hidden="true"></span></summary>
+            <div class="acord-cuerpo">
+                <div class="card-label">¿Cómo has dormido?</div>
+                <div class="btn-group">
+                    <button class="btn-op" onclick="elegir('sueno','bien',this)">😌 Bien</button>
+                    <button class="btn-op" onclick="elegir('sueno','regular',this)">😐 Regular</button>
+                    <button class="btn-op" onclick="elegir('sueno','mal',this)">🥱 Mal</button>
+                </div>
+                <div class="card-label" style="margin-top:16px">¿Estrés estos días?</div>
+                <div class="btn-group">
+                    <button class="btn-op" onclick="elegir('estres','poco',this)">🧘 Tranquilo</button>
+                    <button class="btn-op" onclick="elegir('estres','normal',this)">🙂 Normal</button>
+                    <button class="btn-op" onclick="elegir('estres','mucho',this)">🤯 Mucho</button>
+                </div>
+                <div class="card-label" style="margin-top:16px">Zonas a trabajar <span style="font-weight:400;color:#888;font-size:0.78rem">(nada marcado = cuerpo completo)</span></div>
+                <div class="btn-group zonas-group" id="zonas-group">
                 <button class="btn-op" onclick="toggleZona('fullbody', this)">Full body</button>
                 <button class="btn-op" onclick="toggleZona('pecho', this)">Pecho</button>
                 <button class="btn-op" onclick="toggleZona('espalda', this)">Espalda</button>
@@ -3603,31 +3853,41 @@
                 <button class="btn-op" onclick="toggleZona('piernas', this)">Piernas</button>
                 <button class="btn-op" onclick="toggleZona('gluteos', this)">Glúteos</button>
             </div>
-        </div>
-
-        <!-- Cuéntale a tu entrenador: lo hecho, lo previsto, dolores, cómo va la semana y fotos -->
-        <div class="card" id="semana-charla-card">
-            <div class="card-label">💬 Cuéntale a tu entrenador <span class="opcional">(opcional)</span></div>
-            <p class="semana-charla-ayuda">Qué has hecho estos días, qué tienes previsto, si te duele algo o cómo va la semana. Lo tendrá en cuenta para la rutina de hoy y lo guarda para conocerte mejor.</p>
-            <div class="semana-charla-msgs" id="semana-charla-msgs"></div>
-            <textarea class="ctx-semana-textarea" id="semana-charla-texto" rows="2"
-                placeholder="Ej: El miércoles CrossFit de pierna muy duro y el sábado tengo partido. Me molesta un poco el hombro…"></textarea>
-            <div class="semana-charla-botones">
-                <button type="button" class="semana-charla-enviar" id="semana-charla-enviar" onclick="enviarSemanaCharla()">Contárselo</button>
-                <label class="ctx-foto-btn" for="ctx-fotos-input">📷 Fotos</label>
-                <button type="button" class="semana-charla-borrar" id="semana-charla-borrar" onclick="borrarSemanaCharla()" style="display:none">Empezar de nuevo</button>
             </div>
-            <input type="file" id="ctx-fotos-input" accept="image/*" multiple style="display:none"
-                onchange="ctxAgregarFotos(this.files)">
-            <div class="ctx-fotos-grid" id="ctx-fotos-grid"></div>
-        </div>
+        </details>
 
-        <button class="btn-generar" onclick="generarRutina()">Generar rutina →</button>
-        <button class="btn-chat-entrenar" onclick="mostrarChat()">💬 Pregunta a tu entrenador</button>
-        <button class="btn-chat-entrenar" onclick="mostrarFotoEntreno()">📷 Apuntar un entreno que ya hiciste</button>
-        <button class="btn-chat-entrenar" onclick="mostrarGPS()">🏃 Correr, bici o caminar (GPS)</button>
-        <div class="error" id="error">Por favor, completa todas las opciones antes de continuar.</div>
-        <div class="error-ia" id="error-ia"></div>
+        <details class="acord ac-verde" id="acord-semana">
+            <summary><span class="acord-ico">📅</span><span class="acord-txt"><span class="acord-tit"><b>Tu semana</b><span class="acord-badge" id="badge-semana"></span></span><small>Los días que has entrenado, tu plan semanal y el resumen de la semana pasada</small></span><span class="acord-flecha" aria-hidden="true"></span></summary>
+            <div class="acord-cuerpo">
+                <div id="resumen-semana-pasada"></div>
+                <div id="tira-semana"></div>
+            </div>
+        </details>
+
+        <details class="acord ac-amarillo" id="acord-rapido">
+            <summary><span class="acord-ico">⚡</span><span class="acord-txt"><span class="acord-tit"><b>Empezar sin esperar</b><span class="acord-badge" id="badge-rapido"></span></span><small>Repite tu última rutina, la de tu plan o una de tus rutinas guardadas</small></span><span class="acord-flecha" aria-hidden="true"></span></summary>
+            <div class="acord-cuerpo">
+                <div id="empezar-rapido"></div>
+                <button class="btn-chat-entrenar" onclick="mostrarFavoritas()">⭐ Mis rutinas guardadas</button>
+            </div>
+        </details>
+
+        <!-- Un solo sitio para hablar con el entrenador (el chat) -->
+        <button class="acord acord-ir ac-naranja" onclick="mostrarChat()">
+            <span class="acord-ico">💬</span><span class="acord-txt"><b>Habla con tu entrenador</b><small>Cuéntale qué has hecho, qué tienes previsto o si te duele algo. O pregúntale lo que quieras.</small></span><span class="acord-flecha" aria-hidden="true"></span>
+        </button>
+
+        <details class="acord ac-azul" id="acord-mas">
+            <summary><span class="acord-ico">➕</span><span class="acord-txt"><span class="acord-tit"><b>Apuntar otros entrenos</b><span class="acord-badge"></span></span><small>Correr, bici o caminar con GPS, o apuntar con una foto un entreno que ya hiciste</small></span><span class="acord-flecha" aria-hidden="true"></span></summary>
+            <div class="acord-cuerpo">
+                <button class="btn-chat-entrenar" onclick="mostrarGPS()">🏃 Correr, bici o caminar (GPS)</button>
+                <button class="btn-chat-entrenar" onclick="mostrarFotoEntreno()">📷 Apuntar un entreno que ya hiciste</button>
+            </div>
+        </details>
+
+        <button class="acord acord-ir ac-gris" id="perfil-banner" onclick="mostrarPerfil()">
+            <span class="acord-ico">👤</span><span class="acord-txt"><b id="banner-nombre">Tu perfil</b><small id="banner-material">Material: cargando...</small></span><span class="acord-flecha" aria-hidden="true"></span>
+        </button>
 
     </div>
 
@@ -3696,6 +3956,7 @@
         <div id="lista-ejercicios"></div>
         <button class="btn-generar btn-terminar" onclick="irAFeedback()">✓ Terminar entreno</button>
         <button class="btn-secundario btn-modificar-ia" onclick="abrirChatModificar()" style="margin-top:6px;">💬 Modificar rutina con IA</button>
+        <button class="btn-secundario btn-favorita" onclick="guardarFavorita()" style="margin-top:6px;">⭐ Guardar en mis rutinas</button>
         <button class="btn-secundario" style="margin-top:6px; color:#666; border-color:#eee;" onclick="crearOtraRutina()">🗑 Borrar rutina y crear otra</button>
     </div>
 
@@ -3716,6 +3977,7 @@
 
         <!-- Resumen del entreno (duración, series, kg, récords) -->
         <div class="resumen-final" id="resumen-final"></div>
+        <button class="btn-secundario btn-favorita" id="fb-favorita" onclick="guardarFavorita()" style="margin-bottom:12px">⭐ ¿Te ha gustado? Guárdala en tus rutinas</button>
 
         <!-- Solo si no se marcó ninguna serie -->
         <div class="card" id="fb-sin-series" style="display:none">
@@ -3775,6 +4037,16 @@
         <button class="btn-generar" onclick="guardarFeedback()">Guardar entreno</button>
         <span class="btn-saltar" onclick="resetear()">Saltar sin guardar</span>
 
+    </div>
+
+    <!-- ===================== MIS RUTINAS GUARDADAS ===================== -->
+    <div id="pantalla-favoritas">
+        <div class="rutina-header">
+            <h2>⭐ Mis rutinas guardadas</h2>
+            <p>Empieza una ya, sin esperar a la IA. Los pesos se ajustan solos según cómo te fue la última vez.</p>
+        </div>
+        <div id="favoritas-lista"></div>
+        <button class="btn-secundario" style="margin-top:10px" onclick="mostrarFormulario()">← Volver a Entrenar</button>
     </div>
 
     <!-- ===================== PANTALLA CHAT ===================== -->
@@ -4269,7 +4541,7 @@ function ocultarTodas() {
     guardarRutinaEnCurso(); // la rutina de hoy no se pierde al cambiar de pantalla
     ['pantalla-perfil','pantalla-form','pantalla-rutina',
      'pantalla-feedback','pantalla-historial','pantalla-cargando','pantalla-diario','pantalla-chat','pantalla-plan',
-     'pantalla-temporizadores', 'pantalla-gps', 'pantalla-inicio', 'pantalla-foto-entreno']
+     'pantalla-temporizadores', 'pantalla-gps', 'pantalla-inicio', 'pantalla-foto-entreno', 'pantalla-favoritas']
         .forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
     document.body.classList.remove('en-rutina');
     if (!_ob) document.body.classList.remove('primer-dia');
@@ -4412,8 +4684,25 @@ function mostrarPerfil() {
     if (document.getElementById('perfil-pesas-kg')) document.getElementById('perfil-pesas-kg').remove();
     if (document.getElementById('perfil-material-otro')) document.getElementById('perfil-material-otro').remove();
     renderizarMaterialPerfil();
+    actualizarBadgesPerfil();
 
     window.scrollTo(0, 0);
+}
+
+// El dato pequeño de cada acordeón del Perfil (lo guardado, no lo que se está escribiendo)
+function actualizarBadgesPerfil() {
+    const perfil = cargarPerfil() || {};
+    const pon = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t || ''; };
+    const edad = typeof edadPerfil === 'function' ? edadPerfil(perfil) : null;
+    pon('badge-p-datos', [edad ? `${edad} años` : '', pesoActual() ? `${String(pesoActual()).replace('.', ',')} kg` : ''].filter(Boolean).join(' · '));
+    const { nivel, objetivoTipo } = nivelYObjetivo(perfil);
+    pon('badge-p-nivel', [{ principiante: 'Principiante', medio: 'Medio', avanzado: 'Avanzado' }[nivel], perfil.diasSemana ? `${perfil.diasSemana} días` : ''].filter(Boolean).join(' · ') || nombreObjetivo(objetivoTipo));
+    const nDep = (perfil.deportesHabituales || []).filter(d => d !== 'gimnasio').length + String(perfil.deportesOtros || '').split(',').filter(x => x.trim()).length;
+    pon('badge-p-salud', [nDep ? `${nDep} ${nDep === 1 ? 'deporte' : 'deportes'}` : '', perfil.lesiones ? '⚠️ lesión' : ''].filter(Boolean).join(' · '));
+    pon('badge-p-lugar', lugaresPerfil(perfil).map(l => (LUGARES[l] || '').split(' ').slice(1).join(' ')).filter(Boolean).join(' · '));
+    const nNotas = (cargarMemoria().notas || []).length;
+    pon('badge-p-memoria', nNotas ? `${nNotas} ${nNotas === 1 ? 'nota' : 'notas'}` : '');
+    pon('badge-p-cuenta', _currentGymUser || '');
 }
 
 function mostrarFormulario() {
@@ -4451,8 +4740,8 @@ function mostrarFormulario() {
         const { nivel, objetivoTipo } = nivelYObjetivo(perfil);
         const txtNivel = { principiante: 'Principiante', medio: 'Nivel medio', avanzado: 'Avanzado' }[nivel];
         const txtObj   = nombreObjetivo(objetivoTipo);
-        document.getElementById('banner-nombre').textContent = `${txtNivel} · ${txtObj}`;
-        document.getElementById('banner-material').textContent = 'Material: ' + nombresMaterial(material);
+        document.getElementById('banner-nombre').textContent = 'Tu perfil';
+        document.getElementById('banner-material').textContent = `${txtNivel} · ${txtObj} · Material: ${nombresMaterial(material)}`;
     }
 
     // Recordar el último tiempo elegido
@@ -4462,6 +4751,8 @@ function mostrarFormulario() {
     try { tiempoPrevio = localStorage.getItem(claveLocal('gym_ultimo_tiempo')) || ''; } catch {}
     tiempoPrevio = tiempoPrevio || (ultima ? String(ultima.tiempo) : '');
     if (!selTiempo.value && [...selTiempo.options].some(o => o.value === tiempoPrevio)) selTiempo.value = tiempoPrevio;
+    marcarChipsTiempo();
+    renderizarSaludoStats(perfil);
     document.getElementById('error').style.display = 'none';
 
     // Deporte de la semana: se recuerda hasta el domingo (si no, los habituales del perfil)
@@ -4635,6 +4926,12 @@ function renderizarTiraSemana() {
     const delPlan = k => plan && Array.isArray(plan.semana) ? plan.semana.find(d => d && _sinAcentos(d.dia) === nombres[k]) : null;
     const hoy = _fechaHoy();
     const corto = t => { const x = String(t || '').split(/[\s—–(,]/)[0]; return x.length > 8 ? x.slice(0, 7) + '.' : x; };
+    const badge = document.getElementById('badge-semana');
+    if (badge) {
+        const nHechos = fechas.filter(d => hechas.has(d.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' }))).length;
+        const nuevo = (document.getElementById('resumen-semana-pasada') || {}).innerHTML;
+        badge.textContent = nuevo && nuevo.trim() ? '✨ Resumen nuevo' : `${nHechos} ${nHechos === 1 ? 'día' : 'días'}${plan ? ' · con plan' : ''}`;
+    }
     cont.innerHTML = `<div class="tira-semana">
         <div class="ts-cab"><b>Tu semana</b><button onclick="mostrarPlan()">${plan ? 'Ver plan →' : '＋ Crear plan semanal'}</button></div>
         <div class="ts-dias">${fechas.map((d, k) => {
@@ -4673,8 +4970,47 @@ function restaurarDeporteSemana() {
     actualizarResumenMasOpciones();
 }
 
-// Antes ponía al lado de "Más opciones" lo marcado dentro; ya no hay acordeón
-function actualizarResumenMasOpciones() {}
+// Pone en el acordeón "Afinar la rutina de hoy" lo que se ha marcado dentro
+function actualizarResumenMasOpciones() {
+    const b = document.getElementById('badge-ajustes');
+    if (!b) return;
+    const partes = [];
+    const sueno = { bien: '😌', regular: '😐', mal: '🥱' }[elegido.sueno];
+    const estres = { poco: '🧘', normal: '🙂', mucho: '🤯' }[elegido.estres];
+    if (sueno) partes.push(sueno);
+    if (estres) partes.push(estres);
+    const zonas = (elegido.zonas || []).map(z => z === 'fullbody' ? 'Full body' : z[0].toUpperCase() + z.slice(1));
+    if (zonas.length) partes.push(zonas.length > 2 ? `${zonas.length} zonas` : zonas.join(', '));
+    b.textContent = partes.join(' · ');
+}
+
+// ===================== ENTRENAR: TIEMPO Y SALUDO =====================
+// Los botones de minutos cambian el <select id="tiempo"> (oculto), que es lo que lee el resto
+function elegirTiempo(min) {
+    const sel = document.getElementById('tiempo');
+    sel.value = sel.value === String(min) ? '' : String(min);
+    marcarChipsTiempo();
+    if (sel.value) document.getElementById('error').style.display = 'none';
+}
+function marcarChipsTiempo() {
+    const v = (document.getElementById('tiempo') || {}).value;
+    document.querySelectorAll('#chips-tiempo button').forEach(b => b.classList.toggle('activo', b.dataset.min === v));
+}
+
+// Debajo del saludo: entrenos de esta semana y la racha
+function renderizarSaludoStats(perfil) {
+    const cont = document.getElementById('saludo-stats');
+    if (!cont) return;
+    const lunes = lunesDeSemana(0).getTime();
+    const dias = new Set(cargarSesiones().filter(x => { const d = parseFechaES(x.fecha); return d && d.getTime() >= lunes; }).map(x => x.fecha)).size;
+    const meta = parseInt((perfil || {}).diasSemana) || 0;
+    const racha = calcularStats().racha;
+    cont.innerHTML = [
+        `<span>✅ Esta semana: <b>${dias}${meta ? ' de ' + meta : ''}</b> ${dias === 1 && !meta ? 'entreno' : 'entrenos'}</span>`,
+        racha ? `<span>🔥 Racha: <b>${racha}</b> ${racha === 1 ? 'semana' : 'semanas'}</span>` : '',
+        meta && dias >= meta ? '<span>🏆 <b>¡Objetivo cumplido!</b></span>' : '',
+    ].join('');
+}
 
 // ===================== ¿QUÉ HAS HECHO ESTOS DÍAS? =====================
 // Charla corta con la IA en "Más opciones": el usuario cuenta qué hizo cada día y la
@@ -4836,7 +5172,7 @@ function textoSemanaCharlaIA() {
     if (_semanaCharla.resumen) partes.push(_semanaCharla.resumen);
     else if (_semanaCharla.mensajes.length) partes.push(_textoUsuarioSemana());
     if (pendiente) partes.push(`Hoy (${fechaDeHoy()}) añade: ${pendiente.slice(0, 600)}`);
-    if (!partes.length) return '- Lo que ha hecho estos días fuera de la app y lo que tiene previsto: no lo ha contado\n';
+    if (!partes.length) return '';
     return `- LO QUE LE HA CONTADO A SU ENTRENADOR: LO HECHO ESTOS DÍAS, LO PREVISTO Y CÓMO ESTÁ (muy importante, adáptate a esto; resumido; hoy es ${fechaDeHoy()}; júntalo con el historial de sesiones):\n${partes.join('\n').split('\n').map(l => '  ' + l).join('\n')}\n`;
 }
 
@@ -4846,6 +5182,7 @@ function elegir(tipo, valor, btn) {
     const grupo = btn.parentElement;
     grupo.querySelectorAll('.btn-op').forEach(b => b.classList.remove('activo'));
     btn.classList.add('activo');
+    actualizarResumenMasOpciones();
 }
 
 // Marca un botón de opción (nivel, objetivo…) como si el usuario lo hubiera pulsado
@@ -4855,6 +5192,7 @@ function marcarOpcion(tipo, valor) {
 }
 
 function toggleZona(zona, btn) {
+    setTimeout(actualizarResumenMasOpciones, 0); // después de cambiar la lista
     const grupo = document.getElementById('zonas-group');
     const idx = elegido.zonas.indexOf(zona);
     if (idx !== -1) {
@@ -5586,6 +5924,7 @@ INSTRUCCIONES OBLIGATORIAS:
 12. EXTRAS: un consejo de recuperación, una sugerencia de cardio para hoy y el nombre del usuario en "mensaje".
 13. EXPLICACIÓN: en "explicacion_rutina", 2-4 frases concretas sobre POR QUÉ esta rutina: qué has visto en el historial (y en los últimos meses), el volumen semanal, las molestias, lo que te ha contado de estos días y de lo que tiene previsto, y la energía de hoy. Nada genérico.
 14. CAMBIOS: en "alternativas" de cada ejercicio de la rutina principal, ${MAX_ALTERNATIVAS} ejercicios parecidos para poder cambiarlo (máquina ocupada, no le gusta...): mismo músculo principal y dificultad parecida, VARIADOS: con material distinto (peso corporal, mancuernas, máquinas distintas, polea, barra, kettlebell, gomas...), solo con el material de hoy, y al menos 2 con peso corporal; del más parecido al menos. Solo el nombre en español, diciendo el material (ej: "Remo con mancuerna", "Jalón en máquina", "Flexiones"). "alternativa" sigue siendo la opción si hay dolor.
+15. SUPERSERIES: si hay poco tiempo (45 min o menos) o busca ganar músculo, puedes juntar 1 o 2 parejas de ejercicios SEGUIDOS de músculos distintos u opuestos (pecho + espalda, bíceps + tríceps, cuádriceps + core) en superserie: pon la misma letra en "superserie" ("A", "B") a los dos, uno detrás del otro y con el mismo número de series. Se hacen sin descanso entre los dos. Nunca con bloques (AMRAP, EMOM, Tabata, circuito) ni dos ejercicios pesados del mismo músculo. Si no, "superserie": "".
 
 Responde ÚNICAMENTE con este JSON válido, sin texto antes ni después:
 {
@@ -5599,7 +5938,7 @@ Responde ÚNICAMENTE con este JSON válido, sin texto antes ni después:
     { "nombre": "", "nombre_en": "", "grupo_muscular": "", "explicacion": "", "series": 2, "reps": "30 seg", "descanso_series": "20s", "descanso_ejercicios": "15s", "peso": null, "alternativa": "", "variante_facil": "", "variante_avanzada": "", "youtube": "" }
   ],
   "ejercicios": [
-    { "nombre": "", "nombre_en": "", "grupo_muscular": "", "explicacion": "", "tipo": "normal", "series": 3, "reps": "12", "descanso_series": "60s", "descanso_ejercicios": "90s", "peso": "20 kg", "alternativa": "", "alternativas": ["", "", "", "", "", "", "", ""], "variante_facil": "", "variante_avanzada": "", "youtube": "" }
+    { "nombre": "", "nombre_en": "", "grupo_muscular": "", "explicacion": "", "tipo": "normal", "superserie": "", "series": 3, "reps": "12", "descanso_series": "60s", "descanso_ejercicios": "90s", "peso": "20 kg", "alternativa": "", "alternativas": ["", "", "", "", "", "", "", ""], "variante_facil": "", "variante_avanzada": "", "youtube": "" }
   ],
   "estiramientos": [
     { "nombre": "", "nombre_en": "", "grupo_muscular": "", "explicacion": "", "series": 1, "reps": "30 seg", "descanso_series": "10s", "descanso_ejercicios": "15s", "peso": null, "alternativa": "", "variante_facil": "", "variante_avanzada": "", "youtube": "" }
@@ -5931,6 +6270,7 @@ async function ctxAnalizarConIA() {
 
 // Empieza una sesión con una rutina (de la IA, repetida o del plan) y la muestra
 function empezarSesion(resultado, tiempo, nivel, objetivo) {
+    document.querySelectorAll('.btn-favorita').forEach(b => { b.disabled = false; b.textContent = b.id === 'fb-favorita' ? '⭐ ¿Te ha gustado? Guárdala en tus rutinas' : '⭐ Guardar en mis rutinas'; });
     resultadosBloques = {};
     registroSeries = {};
     recordsAlEmpezar = cargarRecords();
@@ -6042,11 +6382,111 @@ function empezarRutinaDelPlan() {
     }, tiempo, nivel, objetivoTipo);
 }
 
+// ===================== MIS RUTINAS GUARDADAS (favoritas) =====================
+// Se guardan en gym_favoritas (se sube a la nube). Al empezar una, los pesos los pone
+// la progresión, igual que al repetir la última rutina.
+const MAX_FAVORITAS = 30;
+function cargarFavoritas() {
+    try { const l = JSON.parse(localStorage.getItem('gym_favoritas') || '[]'); return Array.isArray(l) ? l : []; } catch { return []; }
+}
+function guardarListaFavoritas(lista) {
+    localStorage.setItem('gym_favoritas', JSON.stringify(lista.slice(0, MAX_FAVORITAS)));
+    scheduleSyncGym();
+}
+
+function guardarFavorita() {
+    const s = sesionActual;
+    if (!s || !(s.ejercicios || []).length) { avisoGuardado('No hay ninguna rutina para guardar'); return; }
+    const nombre = prompt('¿Qué nombre le ponemos?', s.tipo_entrenamiento || 'Mi rutina');
+    if (nombre === null) return;
+    const limpia = l => (l || []).map(e => limpiarEjercicio(e, false));
+    const lista = cargarFavoritas();
+    lista.unshift({
+        id: Date.now().toString(36),
+        nombre: (nombre.trim() || s.tipo_entrenamiento || 'Mi rutina').slice(0, 60),
+        guardada: fechaDeHoy(),
+        tipo_entrenamiento: s.tipo_entrenamiento || '',
+        tiempo: s.tiempo || '', lugar: s.lugar || '',
+        calentamiento: limpia(s.calentamiento), ejercicios: limpia(s.ejercicios), estiramientos: limpia(s.estiramientos),
+    });
+    guardarListaFavoritas(lista);
+    document.querySelectorAll('.btn-favorita').forEach(b => { b.textContent = '⭐ Guardada en tus rutinas'; b.disabled = true; });
+    avisoGuardado('⭐ Guardada en tus rutinas');
+}
+
+function mostrarFavoritas() {
+    ocultarTodas();
+    activarNavItem('nav-entrenar');
+    document.getElementById('pantalla-favoritas').style.display = 'block';
+    renderizarFavoritas();
+    window.scrollTo(0, 0);
+}
+
+function renderizarFavoritas() {
+    const cont = document.getElementById('favoritas-lista');
+    if (!cont) return;
+    const lista = cargarFavoritas();
+    if (!lista.length) {
+        cont.innerHTML = `<div class="card fav-vacia">Aún no has guardado ninguna.<br><br>Cuando una rutina te guste, toca <b>⭐ Guardar en mis rutinas</b> (al final de la rutina o al terminar el entreno) y la tendrás aquí para repetirla cuando quieras.</div>`;
+        return;
+    }
+    const varios = lugaresPerfil().length > 1;
+    cont.innerHTML = `<div class="empezar-rapido">${lista.map((f, i) => {
+        const n = (f.ejercicios || []).length;
+        const extra = [`${n} ${n === 1 ? 'ejercicio' : 'ejercicios'}`, f.tiempo ? `${parseInt(f.tiempo)} min` : '', varios && LUGARES[f.lugar] ? LUGARES[f.lugar] : ''].filter(Boolean).join(' · ');
+        return `<div class="fav-item">
+            <button onclick="empezarFavorita(${i})"><b>▶ ${escaparHTML(f.nombre)}</b><span>${escaparHTML(extra)}</span><span class="fav-ejs">${escaparHTML((f.ejercicios || []).map(e => e.nombre).slice(0, 6).join(', '))}${n > 6 ? '…' : ''}</span></button>
+            <div class="fav-acciones">
+                <button class="mem-btn" onclick="renombrarFavorita(${i})" aria-label="Cambiar nombre">✏️</button>
+                <button class="mem-btn" onclick="borrarFavorita(${i})" aria-label="Borrar">✕</button>
+            </div>
+        </div>`;
+    }).join('')}</div>`;
+}
+
+function renombrarFavorita(i) {
+    const lista = cargarFavoritas();
+    if (!lista[i]) return;
+    const nombre = prompt('Nuevo nombre:', lista[i].nombre);
+    if (!nombre || !nombre.trim()) return;
+    lista[i].nombre = nombre.trim().slice(0, 60);
+    guardarListaFavoritas(lista);
+    renderizarFavoritas();
+}
+
+function borrarFavorita(i) {
+    const lista = cargarFavoritas();
+    if (!lista[i] || !confirm(`¿Quitar "${lista[i].nombre}" de tus rutinas?`)) return;
+    lista.splice(i, 1);
+    guardarListaFavoritas(lista);
+    renderizarFavoritas();
+}
+
+function empezarFavorita(i) {
+    const f = cargarFavoritas()[i];
+    if (!f) return;
+    if (f.lugar && lugaresPerfil().includes(f.lugar)) elegido.lugarHoy = f.lugar;
+    const { nivel, objetivoTipo } = nivelYObjetivo();
+    empezarSesion({
+        tipo_entrenamiento: f.tipo_entrenamiento || f.nombre,
+        mensaje: `Hoy toca "${f.nombre}", una de tus rutinas guardadas. Los pesos ya vienen ajustados a cómo te fue.`,
+        calentamiento: (f.calentamiento || []).map(e => limpiarEjercicio(e, false)),
+        ejercicios: (f.ejercicios || []).map(e => limpiarEjercicio(e, true)),
+        estiramientos: (f.estiramientos || []).map(e => limpiarEjercicio(e, false)),
+        origen: 'favorita',
+    }, parseInt(f.tiempo) > 0 ? String(parseInt(f.tiempo)) : '45', nivel, objetivoTipo);
+}
+
 function renderizarEmpezarRapido() {
     const cont = document.getElementById('empezar-rapido');
     if (!cont) return;
     const s = sesionParaRepetir();
     const p = planDeHoy();
+    const badge = document.getElementById('badge-rapido');
+    if (badge) {
+        const nFav = cargarFavoritas().length;
+        badge.textContent = p ? `Hoy: ${p.tipo || 'tu plan'}` : nFav ? `⭐ ${nFav} ${nFav === 1 ? 'guardada' : 'guardadas'}` : s ? '🔁 Repetir' : '';
+    }
     if (!s && !p) { cont.innerHTML = ''; return; }
     const dia = s ? parseFechaES(s.fecha).toLocaleDateString('es-ES', { weekday: 'long' }) : '';
     cont.innerHTML = `<div class="empezar-rapido">
@@ -7964,7 +8404,7 @@ function marcarSerie(ej, i, cont) {
         const sig = r.series.findIndex(x => !x.hecho);
         const vozSig = ultima ? '¡Vamos! Al siguiente ejercicio'
             : `¡Vamos! Serie ${sig + 1} de ${r.series.length}${esDePrincipal(ej) && usaPeso(ej) ? ', ' + vozKg(r.series[sig].kg) : ''}`;
-        iniciarDescanso(segs || 90, ultima ? 'Al siguiente ejercicio' : `Descanso · ${ej.nombre}`, vozSig);
+        if (!descansoSuperserie(ej, i)) iniciarDescanso(segs || 90, ultima ? 'Al siguiente ejercicio' : `Descanso · ${ej.nombre}`, vozSig);
     }
     if (!esDePrincipal(ej)) r.hecho = r.series.every(x => x.hecho); // calentamiento y estiramientos
     renderTablaSeries(cont, ej);
@@ -8284,6 +8724,100 @@ function opcionesCatalogo(ej) {
 }
 
 // El ejercicio tal como está en la sesión (la tarjeta y el modo guiado pueden tener copias)
+// ===================== SUPERSERIES =====================
+// Dos (o más) ejercicios seguidos de la rutina principal con la misma letra en
+// "superserie" se hacen sin descanso entre ellos; el descanso va después del último.
+const enMismaSuperserie = (a, b) => !!(a && b && a.superserie && a.superserie === b.superserie
+    && tipoBloque(a) === 'normal' && tipoBloque(b) === 'normal');
+// [primero, último] de la superserie en la que está lista[i], o null
+function rangoSuperserie(lista, i) {
+    if (!lista[i] || !lista[i].superserie) return null;
+    let a = i, b = i;
+    while (a > 0 && enMismaSuperserie(lista[a - 1], lista[a])) a--;
+    while (b < lista.length - 1 && enMismaSuperserie(lista[b], lista[b + 1])) b++;
+    return b > a ? [a, b] : null;
+}
+
+// Al marcar una serie en la tarjeta: si no es el último de la superserie, sin descanso
+// y se abre el siguiente. Devuelve true si ya se ha encargado (no hay que descansar).
+function descansoSuperserie(ej, iSerie) {
+    const lista = sesionActual.ejercicios || [];
+    const i = lista.findIndex(x => x.nombre === ej.nombre);
+    const g = i >= 0 ? rangoSuperserie(lista, i) : null;
+    if (!g) return false;
+    const sig = lista.slice(i + 1, g[1] + 1).find(x => numSeries(x) > iSerie);
+    if (!sig) return false; // último de la pareja: descanso normal
+    callarVoz();
+    hablar(`Sin descanso. ${sig.nombre}`);
+    avisoRapido(`🔗 Superserie: sin descanso, ${sig.nombre}`);
+    const card = tarjetaDe(sig.nombre);
+    if (card) {
+        if (!card.classList.contains('abierta')) card.querySelector('.ej-fila').click();
+        setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+    }
+    return true;
+}
+
+// Etiqueta "Superserie A" y botón para unir con el siguiente o separar
+function marcarSuperserie(card, lista, i) {
+    const ej = lista[i];
+    if (tipoBloque(ej) !== 'normal') return;
+    const g = rangoSuperserie(lista, i);
+    if (g) {
+        card.classList.add('en-super');
+        if (i === g[0]) card.classList.add('super-primero');
+        if (i === g[1]) card.classList.add('super-ultimo');
+        card.querySelector('.ej-resumen').insertAdjacentHTML('afterbegin', `<span class="super-tag">🔗 Superserie ${escaparHTML(ej.superserie)}</span> `);
+    }
+    const sig = lista[i + 1];
+    if (!sig || tipoBloque(sig) !== 'normal') return;
+    const unidos = enMismaSuperserie(ej, sig);
+    const btn = document.createElement('button');
+    btn.className = 'btn-super';
+    btn.textContent = unidos ? '✂️ Separar del siguiente (con descanso entre los dos)' : `🔗 Hacer superserie con «${sig.nombre}»`;
+    btn.addEventListener('click', () => cambiarSuperserie(i, !unidos));
+    card.querySelector('.ej-cuerpo').appendChild(btn);
+}
+
+// Une lista[i] con el siguiente o los separa, en la sesión y en la rutina guardada
+function cambiarSuperserie(i, unir) {
+    const listas = [sesionActual.ejercicios || [], (_rutinaResultado && _rutinaResultado.ejercicios) || []];
+    const lista = listas[0];
+    if (!lista[i] || !lista[i + 1]) return;
+    let letras = {};
+    if (unir) {
+        const usadas = new Set(lista.map(e => e.superserie).filter(Boolean));
+        const letra = lista[i].superserie || lista[i + 1].superserie || 'ABCDEFGH'.split('').find(l => !usadas.has(l)) || 'Z';
+        // si el siguiente ya estaba en otra superserie, toda esa se une a esta
+        const g2 = rangoSuperserie(lista, i + 1);
+        const hasta = g2 ? g2[1] : i + 1;
+        for (let k = i; k <= hasta; k++) letras[k] = letra;
+    } else {
+        const g = rangoSuperserie(lista, i);
+        if (!g) return;
+        const usadas = new Set(lista.map(e => e.superserie).filter(Boolean));
+        const nueva = 'ABCDEFGH'.split('').find(l => !usadas.has(l)) || 'Z';
+        for (let k = g[0]; k <= g[1]; k++) {
+            const antes = k <= i;
+            const tam = antes ? i - g[0] + 1 : g[1] - i;
+            letras[k] = tam >= 2 ? (antes ? lista[k].superserie : nueva) : '';
+        }
+    }
+    const nombres = Object.keys(letras).map(k => lista[k].nombre);
+    listas.forEach(l => Object.entries(letras).forEach(([k]) => {
+        const e = l.find(x => x.nombre === lista[k].nombre);
+        if (e) e.superserie = letras[k];
+    }));
+    // Volver a pintar la rutina sin perder lo apuntado y quedarse en el mismo sitio
+    const y = window.scrollY;
+    mostrarRutinaIA(_rutinaResultado, sesionActual.tiempo, sesionActual.nivel, sesionActual.objetivo);
+    const card = tarjetaDe(nombres[0]);
+    if (card) { card.classList.add('abierta'); card.querySelector('.ej-fila').setAttribute('aria-expanded', 'true'); card.cargarTecnica(); }
+    window.scrollTo(0, y);
+    guardarRutinaEnCurso();
+    avisoRapido(unir ? '🔗 Superserie hecha: sin descanso entre los dos' : '✂️ Separados: con descanso entre los dos');
+}
+
 function ejDeSesion(nombre) {
     for (const sec of ['calentamiento', 'ejercicios', 'estiramientos']) {
         const e = (sesionActual[sec] || []).find(x => x.nombre === nombre);
@@ -8781,7 +9315,14 @@ function mostrarRutinaIA(resultado, tiempo, nivel, objetivo) {
         tit.className = 'seccion-titulo';
         tit.textContent = titulo;
         contenedor.appendChild(tit);
-        lista.forEach((ej, i) => contenedor.appendChild(crearTarjetaEjercicio(ej, i + 1, titulo)));
+        lista.forEach((ej, i) => {
+            const card = crearTarjetaEjercicio(ej, i + 1, titulo);
+            if (titulo === 'Rutina principal') marcarSuperserie(card, lista, i);
+            contenedor.appendChild(card);
+            if (titulo === 'Rutina principal' && i < lista.length - 1 && enMismaSuperserie(lista[i], lista[i + 1])) {
+                contenedor.insertAdjacentHTML('beforeend', `<div class="super-union">↓ Sin descanso: pasa directo al siguiente</div>`);
+            }
+        });
     }
 
     añadirSeccion('Calentamiento', resultado.calentamiento);
@@ -9262,6 +9803,23 @@ function evolucionEjercicios(minPuntos = 2) {
         .sort((a, b) => parseFechaES(b.puntos.at(-1).fecha) - parseFechaES(a.puntos.at(-1).fecha));
 }
 
+// ===================== ACORDEONES =====================
+// Tarjeta plegable: icono de color, título, una frase con lo que hay dentro y un dato.
+// Los que se abren se recuerdan mientras la app está abierta (al repintar siguen abiertos).
+const _acordAbiertos = new Set();
+document.addEventListener('toggle', e => {
+    const d = e.target;
+    if (!d.classList || !d.classList.contains('acord') || !d.id) return;
+    if (d.open) _acordAbiertos.add(d.id); else _acordAbiertos.delete(d.id);
+}, true);
+function crearAcordeon({ id, ico, titulo, leyenda, badge = '', color = 'ac-naranja', clase = '' }) {
+    const el = document.createElement('details');
+    el.className = `acord ${color} ${clase}`.trim();
+    if (id) { el.id = id; if (_acordAbiertos.has(id)) el.open = true; }
+    el.innerHTML = `<summary><span class="acord-ico">${ico}</span><span class="acord-txt"><span class="acord-tit"><b>${escaparHTML(titulo)}</b><span class="acord-badge">${escaparHTML(badge)}</span></span><small>${escaparHTML(leyenda)}</small></span><span class="acord-flecha" aria-hidden="true"></span></summary><div class="acord-cuerpo"></div>`;
+    return { el, cuerpo: el.querySelector('.acord-cuerpo') };
+}
+
 function mostrarProgreso() {
     ocultarTodas();
     activarNavItem('nav-progreso');
@@ -9280,16 +9838,26 @@ function mostrarProgreso() {
     resumenWrap.innerHTML = htmlResumenSemana(resumenSemana(0), '📅 Esta semana', resumenSemana(1))
         + `<div class="rs-linea rs-gris">🔥 Racha: <b>${stats.racha} ${stats.racha === 1 ? 'semana seguida' : 'semanas seguidas'}</b> · ${_txtSesiones(stats.estesMes)} este mes · ${stats.total} en total</div>`;
     contenedor.appendChild(resumenWrap);
-    contenedor.insertAdjacentHTML('beforeend', '<div id="grupo-amigos"></div>');
-    renderizarGrupo();
+    contenedor.insertAdjacentHTML('beforeend', '<div class="acord-grupo-titulo">Tu progreso en detalle</div>');
+
+    // — MAPA DE MÚSCULOS —
+    const mapa = htmlMapaMusculos();
+    const accMapa = crearAcordeon({ id: 'acord-musculos', ico: '🗺️', color: 'ac-morado', titulo: 'Músculos trabajados',
+        leyenda: 'Un dibujo de tu cuerpo con lo que has entrenado los últimos 7 días', badge: badgeMapaMusculos() });
+    accMapa.cuerpo.innerHTML = mapa || '<p class="acord-vacio">Aún no hay series en los últimos 7 días. Cuando entrenes, aquí verás qué músculos has trabajado.</p>';
+    contenedor.appendChild(accMapa.el);
 
     // — PESO CORPORAL —
     const pesoReg = cargarPesoCorporal();
     const ultimoPeso = pesoReg.length ? pesoReg[pesoReg.length - 1] : null;
+    const difPeso = pesoReg.length >= 2 ? Math.round((ultimoPeso.kg - pesoReg[0].kg) * 10) / 10 : null;
+    const accPeso = crearAcordeon({ id: 'acord-peso', ico: '⚖️', color: 'ac-azul', titulo: 'Peso corporal',
+        leyenda: 'Apunta tu peso y mira cómo cambia con el tiempo',
+        badge: ultimoPeso ? `${String(ultimoPeso.kg).replace('.', ',')} kg${difPeso ? ` (${difPeso > 0 ? '+' : ''}${String(difPeso).replace('.', ',')})` : ''}` : '' });
+    contenedor.appendChild(accPeso.el);
     const widgetPeso = document.createElement('div');
     widgetPeso.className = 'peso-corp-widget';
     widgetPeso.innerHTML = `
-        <h3>⚖️ Peso corporal</h3>
         <div class="peso-corp-row">
             <input type="number" id="input-peso-corp" step="0.1" min="20" max="300"
                 placeholder="kg" value="${ultimoPeso ? ultimoPeso.kg : ''}">
@@ -9297,7 +9865,7 @@ function mostrarProgreso() {
         </div>
         ${ultimoPeso ? `<div class="peso-corp-ultimo">Último registro: <b>${ultimoPeso.kg} kg</b> · ${ultimoPeso.fecha}</div>` : ''}
     `;
-    contenedor.appendChild(widgetPeso);
+    accPeso.cuerpo.appendChild(widgetPeso);
 
     // Gráfica de peso corporal
     if (pesoReg.length >= 2) {
@@ -9313,21 +9881,24 @@ function mostrarProgreso() {
         canvas.style.width = W + 'px'; canvas.style.height = '120px';
         canvasWrap.appendChild(canvas);
         grafWrap.appendChild(canvasWrap);
-        contenedor.appendChild(grafWrap);
+        accPeso.cuerpo.appendChild(grafWrap);
         requestAnimationFrame(() => dibujarGrafica(canvas, datos));
     }
+
+    // — MEDIDAS DEL CUERPO —
+    contenedor.appendChild(crearWidgetMedidas());
 
     // — PROGRESIÓN DE EJERCICIOS (gráficas) —
     // Solo pesos levantados de verdad. La fuerza estimada junta peso y repeticiones
     // (fórmula de Epley): sube aunque repitas peso si haces más repeticiones.
     const evolucion = evolucionEjercicios();
     if (evolucion.length > 0) {
-        const tit = document.createElement('div');
-        tit.className = 'seccion-titulo';
-        tit.textContent = 'Evolución de cada ejercicio';
-        tit.style.marginTop = '20px';
-        contenedor.appendChild(tit);
-        contenedor.insertAdjacentHTML('beforeend', `<div class="grafica-leyenda">
+        const accEvo = crearAcordeon({ id: 'acord-evolucion', ico: '📈', color: 'ac-verde', titulo: 'Cómo progresas en cada ejercicio',
+            leyenda: 'Gráficas del peso y la fuerza de cada ejercicio, con tu récord',
+            badge: `${evolucion.length} ${evolucion.length === 1 ? 'ejercicio' : 'ejercicios'}` });
+        contenedor.appendChild(accEvo.el);
+        const cuerpoEvo = accEvo.cuerpo;
+        cuerpoEvo.insertAdjacentHTML('beforeend', `<div class="grafica-leyenda">
             <span><i class="ley-peso"></i>Peso usado</span>
             <span><i class="ley-fuerza"></i>Fuerza estimada (peso + repeticiones, su propia escala)</span></div>`);
 
@@ -9358,7 +9929,7 @@ function mostrarProgreso() {
             canvas.style.height = '130px';
             canvasWrap.appendChild(canvas);
             wrap.appendChild(canvasWrap);
-            contenedor.appendChild(wrap);
+            cuerpoEvo.appendChild(wrap);
 
             requestAnimationFrame(() => dibujarGrafica(canvas, datos, {
                 segunda: 'fuerza',
@@ -9370,8 +9941,11 @@ function mostrarProgreso() {
     // — Primeras marcas: ejercicios hechos una sola vez (aún sin gráfica) —
     const unaVez = evolucionEjercicios(1).filter(g => g.puntos.length === 1);
     if (unaVez.length) {
-        contenedor.insertAdjacentHTML('beforeend', `<div class="seccion-titulo" style="margin-top:20px">Primeras marcas</div>
-            <div class="primeras-marcas">${unaVez.map(g => {
+        const accPm = crearAcordeon({ id: 'acord-marcas', ico: '🏅', color: 'ac-amarillo', titulo: 'Primeras marcas',
+            leyenda: 'Ejercicios que has hecho una vez: tu punto de partida para mejorar',
+            badge: `${unaVez.length}` });
+        contenedor.appendChild(accPm.el);
+        accPm.cuerpo.insertAdjacentHTML('beforeend', `<div class="primeras-marcas">${unaVez.map(g => {
                 const p = g.puntos[0];
                 return `<span>${escaparHTML(g.nombre)} <b>${p.kg} kg${p.reps ? ' × ' + p.reps : ''}</b></span>`;
             }).join('')}</div>`);
@@ -9380,6 +9954,13 @@ function mostrarProgreso() {
     if (!evolucion.length && !unaVez.length) {
         contenedor.insertAdjacentHTML('beforeend', '<div class="historial-vacio">Cuando apuntes los pesos que levantas, aquí verás cómo progresas en cada ejercicio.</div>');
     }
+
+    // — ENTRE AMIGOS —
+    const accAmigos = crearAcordeon({ id: 'acord-amigos', ico: '👥', color: 'ac-rosa', titulo: 'Entrena con tus amigos',
+        leyenda: 'Mira cuántas veces ha entrenado cada uno esta semana y su racha' });
+    accAmigos.cuerpo.innerHTML = '<div id="grupo-amigos"></div>';
+    contenedor.appendChild(accAmigos.el);
+    renderizarGrupo();
 
     // El historial de sesiones está en el Diario
     contenedor.insertAdjacentHTML('beforeend', `<button class="btn-ir-diario" onclick="mostrarDiario()">📅 Ver todas tus sesiones en el Historial →</button>`);
@@ -9600,7 +10181,7 @@ function mostrarDetalleDia(fechaStr, sesiones) {
                 <div class="dd-fuera-texto">${escaparHTML(a.texto || '')}</div>
                 <div class="dd-fuera-nota">${a.gps ? 'Medido con el GPS de la app' : 'Fuera de la app · se lo contaste a tu entrenador'}</div>
             </div>
-        </div>`;
+        </div>${a.gps ? htmlTarjetaRuta(datosSalida(a), `${a.fecha}-${a.hora || ''}-${a.km || 0}`) : ''}`;
     });
 
     detalle.innerHTML = html;
@@ -9715,7 +10296,8 @@ function textoActividadesIA() {
 
 // Guarda en la libreta las actividades que la IA ha sacado de "¿Qué has hecho estos días?".
 // Para cada fecha que trae, cambia lo que había de ese día (la IA rehace todo cada vez).
-function guardarActividades(lista, dueño) {
+// Con añadir = true (lo sacado del chat) solo cambia lo de esa fecha y ese tipo; lo demás de ese día se queda.
+function guardarActividades(lista, dueño, añadir = false) {
     if (!Array.isArray(lista) || !lista.length) return;
     if (_currentGymUser !== dueño || localStorage.getItem('gym_data_owner') !== dueño) return;
     const limpias = lista.map(a => ({
@@ -9731,7 +10313,9 @@ function guardarActividades(lista, dueño) {
     const fechas = new Set(limpias.map(a => a.fecha));
     const conGps = m.actividades.filter(a => a.gps);
     const otras = limpias.filter(a => !conGps.some(g => g.fecha === a.fecha && _mismoTipo(g.tipo, a.tipo)));
-    m.actividades = m.actividades.filter(a => a.gps || !fechas.has(a.fecha)).concat(otras);
+    m.actividades = m.actividades.filter(a => a.gps || (añadir
+        ? !otras.some(o => o.fecha === a.fecha && _mismoTipo(o.tipo, a.tipo))
+        : !fechas.has(a.fecha))).concat(otras);
     const n = f => { const [d, mm, a] = f.split('/').map(Number); return a * 10000 + mm * 100 + d; };
     m.actividades.sort((a, b) => n(a.fecha) - n(b.fecha));
     guardarMemoria(m);
@@ -9832,11 +10416,12 @@ REGLAS:
 - Las notas "ESCRITAS POR EL CLIENTE" no las quites ni cambies, salvo que él diga claramente lo contrario.
 - Si hay más de ${MAX_NOTAS - 5} notas, junta las parecidas.
 - Si no hay nada nuevo que merezca la pena, devuelve listas vacías. Es lo normal muchas veces.
-Responde SOLO con JSON: {"nuevas":[{"tema":"salud|gustos|funciona|vida|metas","texto":"..."}],"cambiar":[{"id":"n3","texto":"..."}],"quitar":["n5"]${tipo === 'chat' ? `,"resumen":"1-3 frases: de qué hablasteis, qué se decidió y lo que haya contado de su actividad (entrenos o deporte fuera de la app, cansancio, dolores, viajes, planes), con fechas concretas (hoy es ${fechaDeHoy()}: 'ayer' = el día anterior)"` : ''}}`;
+Responde SOLO con JSON: {"nuevas":[{"tema":"salud|gustos|funciona|vida|metas","texto":"..."}],"cambiar":[{"id":"n3","texto":"..."}],"quitar":["n5"]${tipo === 'chat' ? `,"resumen":"1-3 frases: de qué hablasteis, qué se decidió y lo que haya contado de su actividad (entrenos o deporte fuera de la app, cansancio, dolores, viajes, planes), con fechas concretas (hoy es ${fechaDeHoy()}: 'ayer' = el día anterior)","actividades":[{"fecha":"dd/mm/aaaa","tipo":"Pádel, CrossFit, Running, Bici, Natación, Fútbol, Caminar, Gimnasio fuera de la app, Descanso, Otro…","minutos":null,"detalle":"frase corta"}]` : ''}}${tipo === 'chat' ? `
+"actividades": SOLO el deporte o entreno que diga que YA ha hecho fuera de la app, con su fecha (de los últimos ${DIAS_SEMANA_CHARLA} días; nunca lo previsto ni fechas futuras). "minutos" solo si lo dice. Las costumbres ("voy en bici al trabajo a diario") NO van aquí sino en una nota de "vida". Si no ha contado nada así, lista vacía.` : ''}`;
     const titulos = { chat: 'CONVERSACIÓN NUEVA CON EL ENTRENADOR', entreno: 'ENTRENO QUE ACABA DE GUARDAR (con su valoración)', semana: 'LO QUE HA CONTADO QUE HIZO ESTOS DÍAS FUERA DE LA APP (apunta solo lo duradero: qué deportes hace, qué días suele hacerlos, cuántos minutos, cómo le cansan y sus costumbres, como ir en bici por la ciudad a diario; no cada día suelto)', entrevista: 'ENTREVISTA PARA CONOCERLE (sus respuestas: apunta todo lo útil, aquí sí pueden salir bastantes notas)' };
     const user = `LIBRETA ACTUAL:\n${notasTexto}\n\n${titulos[tipo]}:\n${contenido}`;
 
-    const respuesta = await groqChat({ messages: [{ role: 'system', content: system }, { role: 'user', content: user }], temperature: 0.2, maxTokens: tipo === 'entrevista' ? 1200 : 700, json: true });
+    const respuesta = await groqChat({ messages: [{ role: 'system', content: system }, { role: 'user', content: user }], temperature: 0.2, maxTokens: tipo === 'entrevista' ? 1200 : tipo === 'chat' ? 900 : 700, json: true });
     const r = extraerObjetoJSON(respuesta) || {};
     if (!esDeEste()) return;
 
@@ -9851,6 +10436,8 @@ Responde SOLO con JSON: {"nuevas":[{"tema":"salud|gustos|funciona|vida|metas","t
     (Array.isArray(r.nuevas) ? r.nuevas : []).slice(0, tipo === 'entrevista' ? 15 : 5).forEach(n => añadirNota(actual, n?.tema, n?.texto));
     if (tipo === 'chat' && r.resumen) actual.conversaciones.push({ fecha: fechaDeHoy(), texto: String(r.resumen).trim().slice(0, 350) });
     guardarMemoria(actual);
+    // Después de guardar la libreta, para no pisar lo que guarda esto
+    if (tipo === 'chat' && Array.isArray(r.actividades)) guardarActividades(r.actividades, dueño, true);
     if (document.getElementById('memoria-lista')) renderizarMemoria();
 }
 
@@ -10226,9 +10813,11 @@ function renderizarChatVacio() {
     contenedor.innerHTML = `
         <div class="chat-vacío">
             <div>🤖</div>
-            <div>Hola ${nombre}, soy tu entrenador personal IA.<br>Pregúntame lo que quieras.</div>
+            <div>Hola ${nombre}, soy tu entrenador personal IA.<br>Cuéntame qué has hecho estos días, qué tienes previsto o si te duele algo, y lo tendré en cuenta en tus rutinas. O pregúntame lo que quieras.</div>
             <button class="chat-entrevista-btn" onclick="empezarEntrevista()">🎙️ Deja que te conozca: 10 preguntas rápidas</button>
             <div class="chat-sugerencias">
+                <button class="chat-sug-btn" onclick="usarSugerencia('Te cuento lo que he hecho estos días: ')">🏃 Te cuento lo que he hecho estos días</button>
+                <button class="chat-sug-btn" onclick="usarSugerencia('Me molesta un poco ')">🤕 Me molesta algo</button>
                 <button class="chat-sug-btn" onclick="usarSugerencia('¿Qué músculo debería priorizar esta semana?')">¿Qué músculo priorizar esta semana?</button>
                 <button class="chat-sug-btn" onclick="usarSugerencia('¿Cómo puedo mejorar mis dominadas?')">¿Cómo mejorar mis dominadas?</button>
                 <button class="chat-sug-btn" onclick="usarSugerencia('¿Qué debo comer antes de entrenar?')">¿Qué comer antes de entrenar?</button>
@@ -10240,7 +10829,10 @@ function renderizarChatVacio() {
 }
 
 function usarSugerencia(texto) {
-    document.getElementById('chat-input').value = texto;
+    const input = document.getElementById('chat-input');
+    input.value = texto;
+    // Si acaba en espacio es el principio de una frase: que la termine él
+    if (texto.endsWith(' ')) { input.focus(); input.setSelectionRange(texto.length, texto.length); return; }
     enviarMensajeChat();
 }
 
@@ -10338,7 +10930,7 @@ ${lesiones ? `- Lesiones/limitaciones: ${lesiones}` : ''}
 ${textoPreferenciasIA(perfil)}
 - Qué busca: ${nombreObjetivo(nivelYObjetivo(perfil).objetivoTipo)}
 ${objetivo ? `- Objetivo personal: ${objetivo}` : ''}
-
+${textoMedidasIA()}
 ESTADÍSTICAS GLOBALES:
 - Total sesiones registradas: ${stats.total}
 - Sesiones este mes: ${stats.estesMes}
@@ -10356,6 +10948,7 @@ ${textoMolestias() ? `\nMOLESTIAS DE LAS ÚLTIMAS ${DIAS_MOLESTIAS / 7} SEMANAS:
 ${rutinaActivaTexto}
 INSTRUCCIONES GENERALES:
 - FOTOS: si te manda una foto (máquina, su postura, comida, báscula, pizarra...), di brevemente qué ves y responde a lo que pregunta. Si es su postura en un ejercicio, di qué está bien y qué corregir, recordando que una foto es solo un instante del movimiento. En el historial verás "[📷 foto]": esa foto ya no la puedes ver, recuerda lo que dijiste de ella.
+- ERES SU ÚNICO ENTRENADOR: aquí te cuenta lo que ha hecho estos días, lo que tiene previsto y cómo está (dolores, sueño, estrés, ánimo). Escúchale, pregunta lo justo si falta algo importante (cuánto rato, cómo acabó) y dile en una frase cómo lo tendrás en cuenta en sus próximas rutinas.
 - Ya le conoces: usa tu libreta y las conversaciones anteriores con naturalidad ("como me dijiste…"), sin recitarlas. Si algo de la libreta es antiguo y viene al caso, pregúntale si sigue igual.
 - Tienes acceso al historial completo del usuario. Úsalo para dar consejos personalizados y detectar patrones (días que entrena, ejercicios frecuentes, evolución de pesos, si suele completar las sesiones, etc.).
 - Responde de forma concisa y práctica. No des discursos largos salvo que lo pidan.
@@ -11035,6 +11628,118 @@ function apuntarPesoCorporal() {
     mostrarProgreso();
 }
 
+// ===================== MEDIDAS DEL CUERPO =====================
+// gym_medidas (se sube a la nube): [{fecha, cintura, cadera, pecho, brazo, muslo, grasa}]
+const MEDIDAS = [
+    { id: 'cintura', nombre: 'Cintura', ud: 'cm', min: 30, max: 250, ayuda: 'a la altura del ombligo' },
+    { id: 'cadera',  nombre: 'Cadera',  ud: 'cm', min: 30, max: 250, ayuda: 'por la parte más ancha' },
+    { id: 'pecho',   nombre: 'Pecho',   ud: 'cm', min: 30, max: 250, crecer: true, ayuda: 'a la altura de los pezones' },
+    { id: 'brazo',   nombre: 'Brazo',   ud: 'cm', min: 10, max: 80,  crecer: true, ayuda: 'bíceps, relajado' },
+    { id: 'muslo',   nombre: 'Muslo',   ud: 'cm', min: 20, max: 120, crecer: true, ayuda: 'por la parte más ancha' },
+    { id: 'grasa',   nombre: '% grasa', ud: '%',  min: 3,  max: 70,  ayuda: 'si tienes báscula que lo mida' },
+];
+function cargarMedidas() {
+    try { const l = JSON.parse(localStorage.getItem('gym_medidas') || '[]'); return Array.isArray(l) ? l : []; } catch { return []; }
+}
+const _fmtNum = n => String(Math.round(n * 10) / 10).replace('.', ',');
+
+function crearWidgetMedidas() {
+    const reg = cargarMedidas();
+    const ultimo = id => { for (let i = reg.length - 1; i >= 0; i--) if (reg[i][id] > 0) return reg[i]; return null; };
+    const primero = id => reg.find(r => r[id] > 0) || null;
+    const filas = MEDIDAS.map(m => {
+        const u = ultimo(m.id), p = primero(m.id);
+        if (!u) return '';
+        const dif = p && p !== u ? Math.round((u[m.id] - p[m.id]) * 10) / 10 : null;
+        return `<div class="med-fila"><span>${m.nombre}</span><b>${_fmtNum(u[m.id])} ${m.ud}</b>${dif !== null ? `<small class="${!dif ? '' : (m.crecer ? dif > 0 : dif < 0) ? 'baja' : 'sube'}">${dif > 0 ? '+' : ''}${_fmtNum(dif)} ${m.ud} desde el ${p.fecha}</small>` : `<small>${u.fecha}</small>`}</div>`;
+    }).join('');
+    const uCint = ultimo('cintura');
+    const acc = crearAcordeon({ id: 'acord-medidas', ico: '📏', color: 'ac-rosa', clase: 'medidas-widget', titulo: 'Medidas del cuerpo',
+        leyenda: 'Cintura, cadera, pecho, brazo, muslo y % de grasa, con su evolución',
+        badge: uCint ? `Cintura ${_fmtNum(uCint.cintura)} cm` : reg.length ? `${reg.length} ${reg.length === 1 ? 'registro' : 'registros'}` : '' });
+    const w = acc.el;
+    acc.cuerpo.innerHTML = `
+        ${filas ? `<div class="med-tabla">${filas}</div>` : ''}
+        <p class="med-ayuda">Mídete con una cinta métrica por la mañana, en ayunas y siempre igual. Cada 2-4 semanas es suficiente. Rellena solo lo que quieras.</p>
+        <div class="med-campos">${MEDIDAS.map(m => {
+            const u = ultimo(m.id);
+            return `<label>${m.nombre} <small>(${m.ud})</small><input type="number" inputmode="decimal" step="0.1" min="${m.min}" max="${m.max}" id="med-${m.id}" placeholder="${u ? _fmtNum(u[m.id]) : m.ud}" title="${m.ayuda}"></label>`;
+        }).join('')}</div>
+        <button class="med-guardar" onclick="apuntarMedidas()">Apuntar hoy</button>
+        <div class="med-graficas"></div>
+        ${reg.length ? `<details class="med-borrar"><summary>Ver o borrar registros</summary>${reg.map((r, i) => ({ r, i })).reverse().map(({ r, i }) =>
+            `<div class="mem-nota"><span class="mem-texto"><b>${r.fecha}</b> · ${MEDIDAS.filter(m => r[m.id] > 0).map(m => `${m.nombre} ${_fmtNum(r[m.id])}`).join(' · ')}</span><button class="mem-btn" onclick="borrarMedida(${i})" aria-label="Borrar">✕</button></div>`).join('')}</details>` : ''}`;
+    // Gráfica de cada medida con 2 o más registros
+    const graf = acc.cuerpo.querySelector('.med-graficas');
+    MEDIDAS.forEach(m => {
+        const datos = reg.filter(r => r[m.id] > 0).slice(-20).map(r => ({ fecha: r.fecha, kg: r[m.id] }));
+        if (datos.length < 2) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'grafica-wrap';
+        wrap.innerHTML = `<div class="grafica-titulo">${m.nombre}</div>`;
+        const cw = document.createElement('div');
+        cw.className = 'grafica-canvas-wrap';
+        const canvas = document.createElement('canvas');
+        const W = Math.max(280, datos.length * 60);
+        canvas.width = W; canvas.height = 120;
+        canvas.style.width = W + 'px'; canvas.style.height = '120px';
+        cw.appendChild(canvas); wrap.appendChild(cw); graf.appendChild(wrap);
+        // Se dibuja al abrir (cerrado, el canvas no tiene tamaño en pantalla)
+        requestAnimationFrame(() => dibujarGrafica(canvas, datos, { etiqueta: d => _fmtNum(d.kg) + (m.ud === '%' ? '%' : '') }));
+    });
+    return w;
+}
+
+function apuntarMedidas() {
+    const nuevo = {};
+    let mal = false;
+    MEDIDAS.forEach(m => {
+        const inp = document.getElementById('med-' + m.id);
+        if (!inp || !inp.value.trim()) return;
+        const v = parseFloat(inp.value.replace(',', '.'));
+        if (isNaN(v) || v < m.min || v > m.max) { mal = true; inp.style.borderColor = '#ef4444'; setTimeout(() => inp.style.borderColor = '', 1500); return; }
+        nuevo[m.id] = v;
+    });
+    if (mal) return;
+    if (!Object.keys(nuevo).length) { avisoRapido('Escribe al menos una medida'); return; }
+    const reg = cargarMedidas();
+    const hoy = fechaDeHoy();
+    const i = reg.findIndex(r => r.fecha === hoy);
+    if (i >= 0) Object.assign(reg[i], nuevo);
+    else reg.push({ fecha: hoy, ...nuevo });
+    if (reg.length > 200) reg.splice(0, reg.length - 200);
+    localStorage.setItem('gym_medidas', JSON.stringify(reg));
+    scheduleSyncGym();
+    avisoGuardado('📏 Medidas apuntadas');
+    _acordAbiertos.add('acord-medidas');
+    mostrarProgreso();
+    const w = document.getElementById('acord-medidas');
+    if (w) w.scrollIntoView({ block: 'start' });
+}
+
+function borrarMedida(i) {
+    const reg = cargarMedidas();
+    if (!reg[i] || !confirm(`¿Borrar las medidas del ${reg[i].fecha}?`)) return;
+    reg.splice(i, 1);
+    localStorage.setItem('gym_medidas', JSON.stringify(reg));
+    scheduleSyncGym();
+    _acordAbiertos.add('acord-medidas');
+    mostrarProgreso();
+}
+
+// Para la IA (chat y plan): la última medida de cada cosa y cuánto ha cambiado
+function textoMedidasIA() {
+    const reg = cargarMedidas();
+    if (!reg.length) return '';
+    const partes = MEDIDAS.map(m => {
+        const con = reg.filter(r => r[m.id] > 0);
+        if (!con.length) return '';
+        const u = con[con.length - 1], p = con[0];
+        return `${m.nombre} ${_fmtNum(u[m.id])} ${m.ud} (${u.fecha}${p !== u ? `; ${_fmtNum(p[m.id])} el ${p.fecha}` : ''})`;
+    }).filter(Boolean);
+    return partes.length ? `- Medidas del cuerpo: ${partes.join(', ')}\n` : '';
+}
+
 // ===================== NOMBRES FIJOS =====================
 // La IA escribía el mismo músculo de muchas formas ("Pecho", "Pectoral", "Pecho y
 // tríceps"...). Se reduce siempre a uno de esta lista para poder comparar sesiones.
@@ -11177,6 +11882,82 @@ function seriesSemanalesPorGrupo() {
         }));
     return cuenta;
 }
+
+// ===================== MAPA DE MÚSCULOS =====================
+// Dibujo del cuerpo (delante y detrás) coloreado por las series de los últimos 7 días
+// (seriesSemanalesPorGrupo). "Cuerpo completo" reparte un tercio de cada serie a todos.
+const MAPA_NIVELES = [[0, 'Sin trabajar'], [1, 'Poco (1-4)'], [5, 'Bien (5-9)'], [10, 'Muy bien (10-15)'], [16, 'Mucho (16+)']];
+const _MAPA_FORMAS = {
+    delante: [
+        ['Hombros', '<ellipse cx="37" cy="49" rx="10" ry="8"/><ellipse cx="83" cy="49" rx="10" ry="8"/>'],
+        ['Pecho', '<rect x="41" y="42" width="18.5" height="20" rx="6"/><rect x="60.5" y="42" width="18.5" height="20" rx="6"/>'],
+        ['Bíceps', '<ellipse cx="30" cy="71" rx="6.5" ry="13"/><ellipse cx="90" cy="71" rx="6.5" ry="13"/>'],
+        ['Core', '<rect x="46" y="64" width="28" height="42" rx="7"/>'],
+        ['Cuádriceps', '<ellipse cx="50" cy="143" rx="9.5" ry="25"/><ellipse cx="70" cy="143" rx="9.5" ry="25"/>'],
+    ],
+    detras: [
+        ['Hombros', '<ellipse cx="37" cy="49" rx="10" ry="8"/><ellipse cx="83" cy="49" rx="10" ry="8"/>'],
+        ['Espalda', '<path d="M45 40 L75 40 Q79 70 72 102 L48 102 Q41 70 45 40 Z"/>'],
+        ['Tríceps', '<ellipse cx="30" cy="71" rx="6.5" ry="13"/><ellipse cx="90" cy="71" rx="6.5" ry="13"/>'],
+        ['Glúteos', '<ellipse cx="51" cy="115" rx="9.5" ry="10"/><ellipse cx="69" cy="115" rx="9.5" ry="10"/>'],
+        ['Isquiotibiales', '<ellipse cx="50" cy="149" rx="8.5" ry="20"/><ellipse cx="70" cy="149" rx="8.5" ry="20"/>'],
+        ['Gemelos', '<ellipse cx="50" cy="195" rx="7" ry="17"/><ellipse cx="70" cy="195" rx="7" ry="17"/>'],
+    ],
+};
+// Silueta (cabeza, cuello, antebrazos, cadera, rodillas, pies): siempre gris
+const _MAPA_BASE = '<circle cx="60" cy="18" r="12"/><rect x="55" y="29" width="10" height="10" rx="3"/>'
+    + '<rect x="40" y="38" width="40" height="70" rx="12"/>'
+    + '<ellipse cx="27" cy="100" rx="5" ry="15"/><ellipse cx="93" cy="100" rx="5" ry="15"/>'
+    + '<rect x="42" y="102" width="36" height="20" rx="8"/>'
+    + '<ellipse cx="50" cy="145" rx="10.5" ry="28"/><ellipse cx="70" cy="145" rx="10.5" ry="28"/>'
+    + '<ellipse cx="50" cy="196" rx="7.5" ry="21"/><ellipse cx="70" cy="196" rx="7.5" ry="21"/>'
+    + '<ellipse cx="48" cy="222" rx="7" ry="4"/><ellipse cx="72" cy="222" rx="7" ry="4"/>';
+
+function nivelMapa(n) { return !(n > 0) ? 0 : n < 5 ? 1 : n < 10 ? 2 : n < 16 ? 3 : 4; }
+
+// Dato del acordeón: cuántos músculos faltan por trabajar esta semana
+function badgeMapaMusculos() {
+    const cuenta = seriesSemanalesPorGrupo();
+    if (!Object.keys(cuenta).length) return '';
+    const grupos = [...new Set(Object.values(_MAPA_FORMAS).flat().map(([g]) => g))];
+    const completo = cuenta['Cuerpo completo'] || 0;
+    const faltan = grupos.filter(g => !((cuenta[g] || 0) + completo)).length;
+    return faltan ? `${faltan} sin trabajar` : '✓ Todo trabajado';
+}
+
+function htmlMapaMusculos() {
+    const cuenta = seriesSemanalesPorGrupo();
+    const completo = cuenta['Cuerpo completo'] || 0;
+    const grupos = [...new Set(Object.values(_MAPA_FORMAS).flat().map(([g]) => g))];
+    const series = {};
+    grupos.forEach(g => series[g] = Math.round(((cuenta[g] || 0) + completo / 3) * 10) / 10);
+    if (!Object.values(series).some(n => n > 0)) return '';
+    const fig = (lado, titulo) => `<figure><svg viewBox="12 2 96 228" role="img" aria-label="Músculos ${titulo.toLowerCase()}">
+        <g class="mm-base">${_MAPA_BASE}</g>
+        ${_MAPA_FORMAS[lado].map(([g, formas]) => {
+            const n = series[g];
+            return `<g class="mm-musc mm-n${nivelMapa(n)}" data-g="${g}" data-n="${n}"><title>${g}: ${_fmtNum(n)} series</title>${formas}</g>`;
+        }).join('')}</svg><figcaption>${titulo}</figcaption></figure>`;
+    const faltan = grupos.filter(g => !series[g]);
+    return `<div class="mapa-musc">
+        <div class="mm-titulo">🗺️ Músculos trabajados <span>últimos 7 días</span></div>
+        <div class="mm-figuras">${fig('delante', 'Delante')}${fig('detras', 'Detrás')}</div>
+        <div class="mm-info" aria-live="polite">Toca un músculo para ver sus series.</div>
+        <div class="mm-leyenda">${MAPA_NIVELES.map(([, t], i) => `<span><i class="mm-n${i}"></i>${t}</span>`).join('')}</div>
+        ${faltan.length ? `<div class="mm-faltan">Sin trabajar esta semana: <b>${faltan.join(', ')}</b></div>` : ''}
+    </div>`;
+}
+
+// Tocar un músculo del mapa: dice cuántas series lleva
+document.addEventListener('click', e => {
+    const g = e.target.closest && e.target.closest('.mm-musc');
+    if (!g) return;
+    const info = g.closest('.mapa-musc').querySelector('.mm-info');
+    const n = parseFloat(g.dataset.n) || 0;
+    info.innerHTML = `<b>${escaparHTML(g.dataset.g)}</b>: ${n ? `${_fmtNum(n)} ${n === 1 ? 'serie' : 'series'} en 7 días` : 'nada en 7 días'}`;
+    document.querySelectorAll('.mm-musc.sel').forEach(x => x.classList.remove('sel'));
+    document.querySelectorAll(`.mm-musc[data-g="${g.dataset.g}"]`).forEach(x => x.classList.add('sel'));
+});
 
 function textoSeriesSemanales() {
     const cuenta = seriesSemanalesPorGrupo();
@@ -11450,6 +12231,7 @@ function renderizarResumenSemanaPasada() {
 function cerrarResumenSemana(clave) {
     try { localStorage.setItem(claveLocal('gym_resumen_visto'), clave); } catch {}
     document.getElementById('resumen-semana-pasada').innerHTML = '';
+    renderizarTiraSemana();
 }
 
 // ===================== PROGRESIÓN EN TARJETAS =====================
@@ -11724,7 +12506,12 @@ function gpsGuardar() {
     const extra = nota && nota.value.trim() ? ` · ${nota.value.trim().slice(0, 60)}` : '';
     const texto = `${t.nombre} con GPS: ${_gpsFmtKm(_gps.metros)} km en ${_gpsFmtTiempo(ms)} (${_gpsRitmo(ms, _gps.metros)} ${_gpsUnidad()})${extra}`;
     const m = cargarMemoria();
-    m.actividades.push({ fecha: fechaDeHoy(), tipo: t.nombre, texto: texto.slice(0, 160), minutos: Math.min(600, minutos), km, gps: true });
+    const ruta = _gps.ruta.length >= 2 ? codificarRuta(simplificarRuta(_gps.ruta)) : '';
+    m.actividades.push({ fecha: fechaDeHoy(), tipo: t.nombre, texto: texto.slice(0, 160), minutos: Math.min(600, minutos), km, gps: true,
+        ms, hora: _gps.inicio ? new Date(_gps.inicio).toTimeString().slice(0, 5) : '', kmsMs: _gps.kms.map(k => k.ms).slice(0, 100),
+        ...(ruta ? { ruta } : {}) });
+    // Solo las últimas salidas guardan el recorrido (para no llenar los datos de la nube)
+    m.actividades.filter(a => a.ruta).slice(0, -MAX_RUTAS_GUARDADAS).forEach(a => { delete a.ruta; });
     const n = f => { const [d, mm, a] = f.split('/').map(Number); return a * 10000 + mm * 100 + d; };
     m.actividades.sort((a, b) => n(a.fecha) - n(b.fecha));
     guardarMemoria(m);
@@ -11732,6 +12519,236 @@ function gpsGuardar() {
     _gpsGuardarEstado();
     avisoGuardado(`✓ ${t.nombre} guardado en tu historial`);
     gpsRender();
+}
+
+// ===================== MAPA DEL RECORRIDO =====================
+// Mapa gratis de OpenStreetMap (sin clave ni cuenta) con la ruta dibujada encima, los
+// datos de la salida, una imagen para compartir y un enlace para verla en Google Maps.
+// La ruta se guarda en la actividad comprimida (codificarRuta, unos 250 puntos) y solo en
+// las últimas MAX_RUTAS_GUARDADAS salidas, para que los datos de la nube no crezcan.
+const MAPA_TILES = 'https://tile.openstreetmap.org';
+const MAX_RUTAS_GUARDADAS = 40;
+const MET_GPS = { running: 9.8, bici: 7.5, caminar: 4.5 }; // para las calorías aproximadas
+
+// Ruta → texto corto (algoritmo "polyline", 5 decimales ≈ 1 m) y al revés
+function codificarRuta(pts) {
+    let out = '', pLat = 0, pLon = 0;
+    const enc = v => { v = v < 0 ? ~(v << 1) : v << 1; let s = ''; while (v >= 0x20) { s += String.fromCharCode((0x20 | (v & 0x1f)) + 63); v >>= 5; } return s + String.fromCharCode(v + 63); };
+    pts.forEach(([la, lo]) => { const a = Math.round(la * 1e5), b = Math.round(lo * 1e5); out += enc(a - pLat) + enc(b - pLon); pLat = a; pLon = b; });
+    return out;
+}
+function decodificarRuta(str) {
+    const pts = []; let i = 0, lat = 0, lon = 0;
+    const dec = () => { let r = 0, sh = 0, b; do { b = str.charCodeAt(i++) - 63; r |= (b & 0x1f) << sh; sh += 5; } while (b >= 0x20 && i < str.length + 1); return r & 1 ? ~(r >> 1) : r >> 1; };
+    try { while (i < String(str || '').length) { lat += dec(); lon += dec(); pts.push([lat / 1e5, lon / 1e5]); } } catch { return []; }
+    return pts;
+}
+// Como mucho `max` puntos, repartidos por igual (siempre el primero y el último)
+function simplificarRuta(pts, max = 250) {
+    if (pts.length <= max) return pts.slice();
+    const paso = (pts.length - 1) / (max - 1);
+    return Array.from({ length: max }, (_, k) => pts[Math.round(k * paso)]);
+}
+
+// Proyección de los mapas web (Mercator) en píxeles para el zoom z
+function _mercator(lat, lon, z) {
+    const n = 256 * 2 ** z, s = Math.sin(lat * Math.PI / 180);
+    return [(lon + 180) / 360 * n, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n];
+}
+// Zoom y esquina para que la ruta quepa en W × H con margen
+function vistaMapa(pts, W, H, margen) {
+    const lats = pts.map(p => p[0]), lons = pts.map(p => p[1]);
+    const n = Math.max(...lats), s = Math.min(...lats), e = Math.max(...lons), o = Math.min(...lons);
+    let z = 17, bw = 0, bh = 0;
+    for (; z > 2; z--) {
+        const [x1, y1] = _mercator(n, o, z), [x2, y2] = _mercator(s, e, z);
+        bw = x2 - x1; bh = y2 - y1;
+        if (bw <= W - 2 * margen && bh <= H - 2 * margen) break;
+    }
+    // Entre un zoom y el siguiente, se amplía un poco el mapa para que la ruta llene el hueco
+    const k = Math.max(1, Math.min(1.9, (W - 2 * margen) / (bw || 1), (H - 2 * margen) / (bh || 1)));
+    const [cx, cy] = _mercator((n + s) / 2, (o + e) / 2, z);
+    const ox = cx * k - W / 2, oy = cy * k - H / 2;
+    return { z, k, ts: 256 * k, ox, oy, xy: ([la, lo]) => { const [x, y] = _mercator(la, lo, z); return [x * k - ox, y * k - oy]; } };
+}
+function _teselas(v, W, H) {
+    const lista = [], n = 2 ** v.z, T = v.ts;
+    for (let tx = Math.floor(v.ox / T); tx <= Math.floor((v.ox + W) / T); tx++)
+        for (let ty = Math.floor(v.oy / T); ty <= Math.floor((v.oy + H) / T); ty++) {
+            if (ty < 0 || ty >= n) continue;
+            lista.push({ url: `${MAPA_TILES}/${v.z}/${((tx % n) + n) % n}/${ty}.png`, x: tx * T - v.ox, y: ty * T - v.oy });
+        }
+    return lista;
+}
+
+// El mapa con la ruta (SVG: se ve nítido en el móvil y se adapta al ancho)
+function htmlMapaRuta(pts, W = 720, H = 460) {
+    if (!pts || pts.length < 2) return '';
+    const v = vistaMapa(pts, W, H, 50);
+    const linea = pts.map(p => v.xy(p).map(n => n.toFixed(1)).join(',')).join(' ');
+    const [x0, y0] = v.xy(pts[0]), [x1, y1] = v.xy(pts[pts.length - 1]);
+    return `<svg class="ruta-mapa" viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapa de tu recorrido">
+        <rect width="${W}" height="${H}" fill="#ebe7df"/>
+        ${_teselas(v, W, H).map(t => `<image href="${t.url}" x="${t.x.toFixed(1)}" y="${t.y.toFixed(1)}" width="${(v.ts + 0.5).toFixed(1)}" height="${(v.ts + 0.5).toFixed(1)}"/>`).join('')}
+        <polyline points="${linea}" class="ruta-halo"/><polyline points="${linea}" class="ruta-linea"/>
+        <circle cx="${x0.toFixed(1)}" cy="${y0.toFixed(1)}" r="11" class="ruta-ini"/>
+        <circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="11" class="ruta-fin"/>
+        <text x="${W - 8}" y="${H - 8}" text-anchor="end" class="ruta-osm">© OpenStreetMap</text>
+    </svg>`;
+}
+
+// Datos de una salida: de la que acaba de terminar (_gps) o de una guardada
+function datosSalida(a) {
+    if (!a) {
+        return { tipo: _gps.tipo, fecha: fechaDeHoy(), hora: _gps.inicio ? new Date(_gps.inicio).toTimeString().slice(0, 5) : '',
+            metros: _gps.metros, ms: _gps.acumMs, pts: simplificarRuta(_gps.ruta), kms: _gps.kms.map(k => k.ms) };
+    }
+    const tipo = (Object.entries(GPS_TIPOS).find(([, t]) => t.nombre === a.tipo) || ['running'])[0];
+    return { tipo, fecha: a.fecha, hora: a.hora || '', metros: (a.km || 0) * 1000, ms: a.ms || (a.minutos || 0) * 60000,
+        pts: a.ruta ? decodificarRuta(a.ruta) : [], kms: a.kmsMs || [] };
+}
+function _txtRitmoMs(msKm, tipo) {
+    if (!(msKm > 0)) return '';
+    if (_gpsEnKmh(tipo)) return `${(3600000 / msKm).toFixed(1).replace('.', ',')} km/h`;
+    const s = Math.round(msKm / 1000);
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} min/km`;
+}
+// Todo lo que se enseña: distancia, tiempo, ritmo o velocidad media, mejor km, calorías
+function numerosSalida(d) {
+    const t = GPS_TIPOS[d.tipo] || GPS_TIPOS.running;
+    const kmh = d.ms > 0 && d.metros > 0 ? (d.metros / 1000) / (d.ms / 3600000) : 0;
+    const mejor = d.kms.length ? Math.min(...d.kms) : 0;
+    const kcal = d.ms > 0 ? Math.round((MET_GPS[d.tipo] || 6) * (pesoActual() || 70) * d.ms / 3600000) : 0;
+    return {
+        t, kmh,
+        principales: [
+            [_gpsFmtKm(d.metros), 'km'],
+            [_gpsFmtTiempo(d.ms), 'tiempo'],
+            _gpsEnKmh(d.tipo) ? [kmh.toFixed(1).replace('.', ','), 'km/h de media'] : [_gpsRitmo(d.ms, d.metros, d.tipo), 'min/km de media'],
+        ],
+        extra: [
+            !_gpsEnKmh(d.tipo) && kmh ? `🚀 ${kmh.toFixed(1).replace('.', ',')} km/h de media` : '',
+            mejor ? `⚡ Mejor km: ${_txtRitmoMs(mejor, d.tipo)}` : '',
+            kcal ? `🔥 ≈ ${kcal} kcal` : '',
+            d.hora ? `🕒 Salida a las ${d.hora}` : '',
+        ].filter(Boolean),
+    };
+}
+
+// Google Maps: la ruta aproximada (Google la rehace por las calles con hasta 8 puntos de paso)
+function enlaceGoogleMaps(d) {
+    const p = d.pts;
+    if (p.length < 2) return '';
+    const f = q => `${q[0].toFixed(5)},${q[1].toFixed(5)}`;
+    const medios = p.length > 2 ? Array.from({ length: Math.min(8, p.length - 2) }, (_, k) => p[Math.round((k + 1) * (p.length - 1) / (Math.min(8, p.length - 2) + 1))]) : [];
+    const modo = d.tipo === 'bici' ? 'bicycling' : 'walking';
+    return `https://www.google.com/maps/dir/?api=1&origin=${f(p[0])}&destination=${f(p[p.length - 1])}${medios.length ? '&waypoints=' + encodeURIComponent(medios.map(f).join('|')) : ''}&travelmode=${modo}`;
+}
+
+// Tarjeta completa: mapa + números + compartir + Google Maps
+const _rutasVista = {};
+function htmlTarjetaRuta(d, clave) {
+    _rutasVista[clave] = d;
+    const nums = numerosSalida(d);
+    const gm = enlaceGoogleMaps(d);
+    return `<div class="ruta-card">
+        ${d.pts.length >= 2 ? htmlMapaRuta(d.pts) : ''}
+        <div class="ruta-datos">${nums.principales.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+        ${nums.extra.length ? `<div class="ruta-extra">${nums.extra.map(x => `<span>${x}</span>`).join('')}</div>` : ''}
+        <div class="ruta-botones">
+            <button onclick="compartirRuta('${clave}')">📤 Compartir imagen</button>
+            ${gm ? `<a href="${gm}" target="_blank" rel="noopener">🗺️ Ver en Google Maps</a>` : ''}
+        </div>
+    </div>`;
+}
+
+// Imagen para compartir (1080 × 1350): mapa arriba y los datos abajo
+function _cargarTesela(url) {
+    return new Promise(res => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        const t = setTimeout(() => res(null), 6000);
+        img.onload = () => { clearTimeout(t); res(img); };
+        img.onerror = () => { clearTimeout(t); res(null); };
+        img.src = url;
+    });
+}
+async function dibujarImagenRuta(d, conMapa = true) {
+    const W = 1080, H = 1350, HM = 880;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d');
+    const fuente = (peso, tam) => `${peso} ${tam}px -apple-system, "Segoe UI", system-ui, sans-serif`;
+    x.fillStyle = '#ebe7df'; x.fillRect(0, 0, W, HM);
+    if (d.pts.length >= 2) {
+        const v = vistaMapa(d.pts, W, HM, 90);
+        if (conMapa) {
+            const tes = _teselas(v, W, HM);
+            const imgs = await Promise.all(tes.map(t => _cargarTesela(t.url)));
+            imgs.forEach((img, i) => { if (img) x.drawImage(img, tes[i].x, tes[i].y, v.ts + 0.5, v.ts + 0.5); });
+        }
+        const linea = (ancho, color) => {
+            x.beginPath(); d.pts.forEach((p, i) => { const [px, py] = v.xy(p); i ? x.lineTo(px, py) : x.moveTo(px, py); });
+            x.lineWidth = ancho; x.strokeStyle = color; x.lineJoin = 'round'; x.lineCap = 'round'; x.stroke();
+        };
+        linea(22, 'rgba(255,255,255,0.9)'); linea(12, '#ff5722');
+        [[d.pts[0], '#2e7d32'], [d.pts[d.pts.length - 1], '#111']].forEach(([p, col]) => {
+            const [px, py] = v.xy(p); x.beginPath(); x.arc(px, py, 20, 0, Math.PI * 2); x.fillStyle = col; x.fill();
+            x.lineWidth = 7; x.strokeStyle = 'white'; x.stroke();
+        });
+        x.fillStyle = 'rgba(255,255,255,0.8)'; x.fillRect(W - 290, HM - 46, 290, 46);
+        x.fillStyle = '#555'; x.font = fuente(500, 26); x.textAlign = 'right'; x.fillText('© OpenStreetMap', W - 16, HM - 14);
+    }
+    // Panel de datos
+    const g = x.createLinearGradient(0, HM, 0, H); g.addColorStop(0, '#151515'); g.addColorStop(1, '#262626');
+    x.fillStyle = g; x.fillRect(0, HM, W, H - HM);
+    const nums = numerosSalida(d);
+    x.textAlign = 'left'; x.fillStyle = 'white'; x.font = fuente(900, 56);
+    x.fillText(`${nums.t.ico} ${nums.t.nombre}`, 60, HM + 90);
+    x.textAlign = 'right'; x.fillStyle = '#aaaaaa'; x.font = fuente(600, 34);
+    x.fillText(`${d.fecha}${d.hora ? ' · ' + d.hora : ''}`, W - 60, HM + 88);
+    const anchoC = (W - 120 - 40) / 3;
+    nums.principales.forEach(([v, l], i) => {
+        const cx = 60 + i * (anchoC + 20);
+        x.fillStyle = 'rgba(255,255,255,0.08)'; x.beginPath();
+        x.roundRect ? x.roundRect(cx, HM + 130, anchoC, 170, 26) : x.rect(cx, HM + 130, anchoC, 170); x.fill();
+        x.textAlign = 'center'; x.fillStyle = i === 0 ? '#ff8a65' : 'white'; x.font = fuente(900, 70);
+        x.fillText(v, cx + anchoC / 2, HM + 225);
+        x.fillStyle = '#bbbbbb'; x.font = fuente(600, 30); x.fillText(l, cx + anchoC / 2, HM + 272);
+    });
+    x.textAlign = 'center'; x.fillStyle = '#dddddd'; x.font = fuente(600, 32);
+    x.fillText(nums.extra.filter(t => !t.startsWith('🕒')).join('   '), W / 2, HM + 360);
+    x.fillStyle = '#777777'; x.font = fuente(600, 28); x.fillText('HassanGym', W / 2, H - 30);
+    return c;
+}
+async function compartirRuta(clave) {
+    const d = _rutasVista[clave];
+    if (!d) return;
+    avisoRapido('🖼️ Preparando la imagen…');
+    let blob = null;
+    try { blob = await new Promise(res => dibujarImagenRuta(d).then(c => c.toBlob(res, 'image/png'))); } catch { blob = null; }
+    // Si el mapa no deja copiarse (sin internet, por ejemplo), la imagen sale solo con la ruta
+    if (!blob) blob = await new Promise(res => dibujarImagenRuta(d, false).then(c => c.toBlob(res, 'image/png')));
+    if (!blob) return;
+    const nombre = `${(GPS_TIPOS[d.tipo] || GPS_TIPOS.running).nombre.toLowerCase()}-${d.fecha.split('/').reverse().join('-')}.png`;
+    const archivo = new File([blob], nombre, { type: 'image/png' });
+    try {
+        if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
+            await navigator.share({ files: [archivo], title: 'Mi recorrido', text: `${numerosSalida(d).t.ico} ${_gpsFmtKm(d.metros)} km en ${_gpsFmtTiempo(d.ms)} — HassanGym` });
+            return;
+        }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = archivo.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    avisoRapido('📥 Imagen descargada: ya puedes enviarla.');
+}
+
+// Desde "Tus últimas salidas": abre ese día en el Historial
+function verSalidaGps(fecha) {
+    mostrarDiario();
+    mostrarDetalleDia(fecha, cargarSesiones().filter(s => s.fecha === fecha));
 }
 
 // Dibujo de la ruta (sin mapa): la línea del recorrido
@@ -11783,12 +12800,7 @@ function gpsRender(soloNumeros = false) {
         caja.innerHTML = `
             <div class="tz-reloj fin">
                 <div class="tz-fase">${t.ico} ¡TERMINADO!</div>
-                <div class="gps-numeros">
-                    <div><b>${_gpsFmtKm(_gps.metros)}</b><span>km</span></div>
-                    <div><b>${_gpsFmtTiempo(ms)}</b><span>tiempo</span></div>
-                    <div><b>${_gpsRitmo(ms, _gps.metros)}</b><span>${_gpsUnidad()}</span></div>
-                </div>
-                ${_gpsSvgRuta()}
+                ${htmlTarjetaRuta(datosSalida(), 'ahora')}
                 ${_gpsHtmlKms()}
                 ${_gps.huecoMs > 60000 ? `<div class="gps-hueco">⚠️ Durante ${Math.round(_gps.huecoMs / 60000)} min la app estuvo cerrada o con la pantalla apagada: ese rato cuenta como tiempo, pero sin km.</div>` : ''}
                 <input id="gps-nota" class="gps-nota" maxlength="60" placeholder="Nota (opcional): por el parque, series, con amigos…">
@@ -11834,7 +12846,7 @@ function _gpsHtmlUltimas() {
     const lista = cargarMemoria().actividades.filter(a => a.gps).slice(-5).reverse();
     if (!lista.length) return '';
     return `<div class="gps-ultimas"><div class="gps-ultimas-tit">Tus últimas salidas</div>${lista.map(a =>
-        `<div>${(Object.values(GPS_TIPOS).find(x => x.nombre === a.tipo) || GPS_TIPOS.running).ico} <b>${a.fecha}</b> · ${escaparHTML(a.texto.replace(/^\S+ con GPS: /, ''))}</div>`).join('')}</div>`;
+        `<button class="gps-ultima" onclick="verSalidaGps('${a.fecha}')">${(Object.values(GPS_TIPOS).find(x => x.nombre === a.tipo) || GPS_TIPOS.running).ico} <b>${a.fecha}</b> · ${escaparHTML(a.texto.replace(/^\S+ con GPS: /, ''))}${a.ruta ? ' <span>🗺️ ver mapa</span>' : ''}</button>`).join('')}</div>`;
 }
 // Al volver a la app: el rato fuera no tuvo GPS
 document.addEventListener('visibilitychange', () => {
@@ -12262,6 +13274,33 @@ function _mgRir(v, btn) {
 function _mgCompletarSerie(totalSeries, descSegs) {
     _mgPararBloque();
     _mgGuardarPeso();
+    // Superserie: al siguiente de la pareja sin descanso; tras el último, descanso y otra ronda
+    const g = _mg.lista[_mg.idx]._seccion === 'Rutina principal' ? rangoSuperserie(_mg.lista, _mg.idx) : null;
+    if (g) {
+        const serieSig = _mg.serie;
+        // siguiente de la pareja que aún tenga esta serie
+        for (let k = _mg.idx + 1; k <= g[1]; k++) {
+            if (numSeries(_mg.lista[k]) >= serieSig) {
+                _mg.idx = k;
+                avisoRapido(`🔗 Superserie: sin descanso, ${_mg.lista[k].nombre}`);
+                _mgRenderEjercicio();
+                return;
+            }
+        }
+        const maxSeries = Math.max(..._mg.lista.slice(g[0], g[1] + 1).map(numSeries));
+        if (serieSig < maxSeries) {
+            _mg.serie = serieSig + 1;
+            const desc = parsearDescanso(_mg.lista[g[0]].descanso_series) || descSegs || 90;
+            _mgMostrarTimer(desc, () => {
+                _mg.idx = g[0];
+                while (_mg.idx < g[1] && numSeries(_mg.lista[_mg.idx]) < _mg.serie) _mg.idx++;
+                _mgRenderEjercicio();
+            }, '💤 Descanso de la superserie');
+            return;
+        }
+        _mg.idx = g[1]; // pareja terminada: sigue como un ejercicio normal
+        totalSeries = _mg.serie;
+    }
     if (_mg.serie < totalSeries) {
         _mg.serie++;
         if (descSegs > 0) {
@@ -12412,7 +13451,7 @@ async function loadGymUserList() {
 }
 
 // Datos de entrenamiento de cada usuario (la clave de Groq nunca entra aquí)
-const GYM_CLAVES_DATOS = ['gym_perfil','gym_material','gym_sesiones','gym_records','gym_reto','gym_plan_semanal','gym_peso_corporal','gym_descarga','gym_memoria','gym_chat'];
+const GYM_CLAVES_DATOS = ['gym_perfil','gym_material','gym_sesiones','gym_records','gym_reto','gym_plan_semanal','gym_peso_corporal','gym_descarga','gym_memoria','gym_chat','gym_favoritas','gym_medidas'];
 
 function clearLocalGymData() {
     GYM_CLAVES_DATOS.forEach(k => localStorage.removeItem(k));
@@ -12633,6 +13672,8 @@ async function loadGymUserData(name) {
         if (d.gym_descarga)        localStorage.setItem('gym_descarga',       JSON.stringify(d.gym_descarga));
         if (d.gym_memoria)         localStorage.setItem('gym_memoria',        JSON.stringify(d.gym_memoria));
         if (d.gym_chat)            localStorage.setItem('gym_chat',           JSON.stringify(d.gym_chat));
+        if (d.gym_favoritas)       localStorage.setItem('gym_favoritas',      JSON.stringify(d.gym_favoritas));
+        if (d.gym_medidas)         localStorage.setItem('gym_medidas',        JSON.stringify(d.gym_medidas));
         _chatDe = null; // el chat en pantalla se vuelve a leer del perfil cargado
         // La API Key de Groq ya no se guarda en la nube (cualquiera con el nombre
         // de usuario podía leerla). Se queda solo en este navegador.
@@ -12675,6 +13716,8 @@ async function syncGymUser() {
             gym_descarga:       JSON.parse(localStorage.getItem('gym_descarga')       || 'null'),
             gym_memoria:        JSON.parse(localStorage.getItem('gym_memoria')        || 'null'),
             gym_chat:           JSON.parse(localStorage.getItem('gym_chat')           || 'null'),
+            gym_favoritas:      JSON.parse(localStorage.getItem('gym_favoritas')      || '[]'),
+            gym_medidas:        JSON.parse(localStorage.getItem('gym_medidas')        || '[]'),
             gym_groq_key:       undefined, // borra de la nube la clave que se subía antes
             _publico:           actividadPublica(), // solo si el usuario ha decidido compartirla
         };
