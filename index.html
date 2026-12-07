@@ -2521,15 +2521,20 @@
         .cfp-titulo  { color: white; font-weight: 800; font-size: 0.9rem; }
         .cfp-subtitulo { color: rgba(255,255,255,0.75); font-size: 0.72rem; }
         .cfp-cerrar-btn {
-            background: none;
+            background: rgba(0,0,0,0.18);
             border: none;
-            color: rgba(255,255,255,0.8);
-            font-size: 1rem;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 800;
             cursor: pointer;
-            padding: 4px 6px;
-            border-radius: 6px;
+            padding: 9px 12px;
+            border-radius: 10px;
             line-height: 1;
+            flex-shrink: 0;
         }
+        /* Fondo detrás del chat abierto: tocar fuera lo cierra (en el iPhone el teclado tapaba la ✕) */
+        #cfp-fondo { display: none; position: fixed; inset: 0; z-index: 399; background: rgba(0,0,0,0.3); }
+        body.chat-flot-abierto.en-rutina #cfp-fondo { display: block; }
         @media (hover: hover) { .cfp-cerrar-btn:hover { color: white; background: rgba(0,0,0,0.15); } }
         .cfp-mensajes {
             height: 320px;
@@ -2672,6 +2677,79 @@
         .med-graficas .grafica-wrap { margin-top: 12px; }
         .med-borrar { margin-top: 12px; font-size: 0.82rem; }
         .med-borrar summary { cursor: pointer; color: #777; }
+
+        /* Tu fuerza máxima */
+        .fz-intro { font-size: 0.84rem; color: #555; line-height: 1.45; margin: 0 0 10px; }
+        .fz-select { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1.5px solid #e0e0e0; font-size: 0.95rem; font-weight: 600; background: #fff; color: #222; margin-bottom: 12px; }
+        .fz-cabeza { display: flex; align-items: center; gap: 14px; background: linear-gradient(135deg, #ff7043, #e53935); color: #fff; border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; }
+        .fz-rm small { display: block; font-size: 0.7rem; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.04em; }
+        .fz-rm b { font-size: 1.8rem; line-height: 1.1; white-space: nowrap; }
+        .fz-dato { font-size: 0.78rem; line-height: 1.4; opacity: 0.95; }
+        .fz-ultima { font-size: 0.84rem; color: #444; background: #fff8e1; border-radius: 10px; padding: 9px 11px; margin-bottom: 10px; line-height: 1.4; }
+        .fz-tabla { width: 100%; border-collapse: separate; border-spacing: 0 4px; font-size: 0.84rem; }
+        .fz-tabla th { font-size: 0.68rem; text-transform: uppercase; color: #888; font-weight: 700; text-align: left; padding: 0 6px; }
+        .fz-tabla td { padding: 8px 6px; background: #f7f7f9; vertical-align: middle; }
+        .fz-tabla td:first-child { border-radius: 10px 0 0 10px; border-left: 4px solid var(--fz); white-space: nowrap; }
+        .fz-tabla td:last-child { border-radius: 0 10px 10px 0; }
+        .fz-tabla .fz-kg b { font-size: 0.96rem; white-space: nowrap; } .fz-tabla .fz-kg small { display: block; font-size: 0.68rem; color: #888; }
+        .fz-zona { font-size: 0.72rem; font-weight: 700; color: var(--fz); }
+        tr.fz-max { --fz: #e53935; } tr.fz-fue { --fz: #fb8c00; } tr.fz-mus { --fz: #43a047; } tr.fz-cal { --fz: #90a4ae; }
+        tr.fz-tuyo td { background: #fff3e0; } tr.fz-tuyo td:first-child::after { content: ' ← tú'; font-size: 0.68rem; font-weight: 700; color: #e65100; }
+        .fz-nota { font-size: 0.78rem; color: #777; line-height: 1.5; margin: 10px 0 0; }
+        /* Medallas */
+        .mdl-resumen { display: flex; align-items: center; gap: 12px; background: linear-gradient(135deg, #fff8e1, #ffe0b2); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+        .mdl-resumen > b { font-size: 2rem; color: #e65100; line-height: 1; }
+        .mdl-resumen span { font-size: 0.85rem; color: #5d4037; line-height: 1.4; } .mdl-resumen small { font-size: 0.72rem; opacity: 0.8; }
+        .mdl-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+        .mdl-card { display: flex; gap: 12px; align-items: center; background: #fafafa; border: 1px solid #eee; border-radius: 14px; padding: 10px 12px; }
+        .mdl-card.ganada { background: #fff; border-color: #ffe0b2; box-shadow: 0 2px 8px rgba(255,152,0,0.12); }
+        .medalla { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-size: 1.5rem; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.9), rgba(255,255,255,0) 62%), var(--mc); box-shadow: 0 0 0 3px var(--mc), inset 0 -4px 8px rgba(0,0,0,0.18), 0 3px 8px rgba(0,0,0,0.18); }
+        .medalla.bloqueada { filter: grayscale(1); opacity: 0.45; }
+        .mdl-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+        .mdl-txt > b { font-size: 0.92rem; } .mdl-txt em { font-style: normal; font-size: 0.66rem; font-weight: 800; text-transform: uppercase; color: #fff; background: var(--mc); border-radius: 6px; padding: 1px 6px; margin-left: 4px; vertical-align: 2px; }
+        .mdl-txt > span { font-size: 0.8rem; color: #555; } .mdl-txt small { font-size: 0.74rem; color: #888; line-height: 1.35; }
+        .mdl-barra { height: 6px; background: #eee; border-radius: 4px; overflow: hidden; margin-top: 4px; } .mdl-barra i { display: block; height: 100%; background: linear-gradient(90deg, #ffb300, #ff5722); border-radius: 4px; }
+        .mdl-puntos { display: flex; gap: 4px; margin-top: 4px; } .mdl-puntos i { width: 9px; height: 9px; border-radius: 50%; background: #e0e0e0; } .mdl-puntos i.si { background: var(--mc); }
+        .medalla-nueva { position: fixed; inset: 0; z-index: 3000; background: rgba(0,0,0,0.55); display: grid; place-items: center; padding: 20px; animation: mnFondo 0.25s ease; }
+        .mn-caja { background: #fff; border-radius: 22px; padding: 20px 18px 14px; max-width: 360px; width: 100%; max-height: 88vh; overflow-y: auto; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.3); animation: mnSalta 0.5s cubic-bezier(.2,1.4,.4,1); }
+        .mn-confeti { font-size: 2.6rem; } .mn-tit { font-size: 1.35rem; font-weight: 800; margin: 4px 0 14px; color: #e65100; }
+        .mn-item { display: flex; gap: 12px; align-items: center; text-align: left; background: #fff8e1; border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; }
+        .mn-item .medalla { width: 56px; height: 56px; font-size: 1.75rem; animation: mnGira 0.9s ease 0.2s both; }
+        .mn-item b { display: block; font-size: 0.95rem; } .mn-item span { font-size: 0.84rem; color: #555; }
+        .mn-ok { width: 100%; padding: 13px; border: none; border-radius: 12px; background: #ff5722; color: #fff; font-size: 1rem; font-weight: 800; margin-top: 8px; cursor: pointer; }
+        .mn-ver { width: 100%; padding: 10px; border: none; background: none; color: #e65100; font-weight: 700; font-size: 0.88rem; margin-top: 4px; cursor: pointer; }
+        @keyframes mnFondo { from { opacity: 0; } } @keyframes mnSalta { from { transform: scale(0.6); opacity: 0; } } @keyframes mnGira { from { transform: rotateY(180deg) scale(0.4); } }
+        /* Fotos de tu cambio */
+        .fc-privado { font-size: 0.8rem; color: #33691e; background: #f1f8e9; border-radius: 10px; padding: 9px 11px; line-height: 1.45; margin-bottom: 10px; }
+        .fc-anadir { display: block; text-align: center; padding: 13px; border-radius: 12px; background: #ff5722; color: #fff; font-weight: 800; font-size: 0.95rem; cursor: pointer; margin-bottom: 12px; }
+        .fc-poses { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; } .fc-poses .chip { font-size: 0.82rem; padding: 6px 12px; }
+        .fc-comp { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .fc-comp.fc-una { grid-template-columns: 1fr; max-width: 220px; margin: 0 auto; }
+        .fc-comp figure { margin: 0; position: relative; border-radius: 12px; overflow: hidden; background: #111; aspect-ratio: 3 / 4; }
+        .fc-comp img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .fc-comp figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; background: linear-gradient(transparent, rgba(0,0,0,0.75)); color: #fff; font-size: 0.75rem; font-weight: 700; }
+        .fc-centro { text-align: center; margin-top: 8px; }
+        .fc-dif { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; } .fc-dif span { background: #fff3e0; border-radius: 20px; padding: 5px 10px; font-size: 0.8rem; color: #5d4037; }
+        .fc-sel { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .fc-sel label { font-size: 0.74rem; color: #777; font-weight: 700; display: flex; flex-direction: column; gap: 3px; }
+        .fc-sel select { padding: 8px; border-radius: 10px; border: 1.5px solid #e0e0e0; font-size: 0.85rem; background: #fff; color: #222; }
+        .fc-compartir { width: 100%; margin-top: 10px; padding: 11px; border-radius: 12px; border: 1.5px solid #ff5722; background: #fff; color: #e64a19; font-weight: 800; font-size: 0.9rem; cursor: pointer; }
+        .fc-gal-tit { font-size: 0.74rem; font-weight: 800; color: #888; text-transform: uppercase; letter-spacing: 0.04em; margin: 16px 0 6px; }
+        .fc-galeria { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+        .fc-mini { position: relative; padding: 0; border: none; border-radius: 8px; overflow: hidden; aspect-ratio: 3 / 4; background: #111; cursor: pointer; }
+        .fc-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .fc-mini span { position: absolute; left: 0; right: 0; bottom: 0; font-size: 0.58rem; color: #fff; background: rgba(0,0,0,0.6); padding: 2px 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .fc-consejo { font-size: 0.78rem; color: #777; line-height: 1.45; margin: 12px 0 0; }
+        .fc-nueva { background: #fafafa; border: 1.5px dashed #ffab91; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+        .fc-nueva img { display: block; max-height: 260px; max-width: 100%; margin: 0 auto 10px; border-radius: 10px; }
+        .fc-nueva label { font-size: 0.8rem; font-weight: 700; color: #555; display: flex; flex-direction: column; gap: 4px; margin: 4px 0 10px; }
+        .fc-nueva input[type=date] { padding: 9px; border-radius: 10px; border: 1.5px solid #e0e0e0; font-size: 0.95rem; background: #fff; color: #222; }
+        .fc-botones { display: flex; gap: 8px; } .fc-botones button { flex: 1; padding: 11px; border-radius: 12px; border: none; font-weight: 800; font-size: 0.9rem; cursor: pointer; }
+        .fc-botones .fc-si { background: #ff5722; color: #fff; } .fc-botones .fc-no { background: #eee; color: #444; }
+        .fc-visor { position: fixed; inset: 0; z-index: 3000; background: rgba(0,0,0,0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; gap: 10px; }
+        .fc-visor img { max-width: 100%; max-height: 68vh; border-radius: 12px; }
+        .fc-visor p { color: #fff; margin: 0; font-weight: 700; }
+        .fc-visor .fc-botones { width: 100%; max-width: 420px; }
+        .fc-cerrar { background: none; border: none; color: #ccc; font-size: 0.95rem; padding: 8px 20px; cursor: pointer; }
 
         /* ===================== PROGRESIÓN EN TARJETA ===================== */
         .prog-hint {
@@ -3087,6 +3165,23 @@
             :root:not([data-tema="claro"]) .med-sub, :root:not([data-tema="claro"]) .med-ayuda, :root:not([data-tema="claro"]) .med-fila span, :root:not([data-tema="claro"]) .med-campos label, :root:not([data-tema="claro"]) .med-borrar summary { color: #b0b0b0; }
             :root:not([data-tema="claro"]) .med-campos input { background: #26262a; color: #ececec; border-color: #3a3a3e; }
             :root:not([data-tema="claro"]) .med-fila small.baja { color: #81c784; } :root:not([data-tema="claro"]) .med-fila small.sube { color: #ffb74d; }
+            :root:not([data-tema="claro"]) .fz-intro, :root:not([data-tema="claro"]) .fz-nota, :root:not([data-tema="claro"]) .fc-consejo, :root:not([data-tema="claro"]) .mdl-txt > span, :root:not([data-tema="claro"]) .mn-item span, :root:not([data-tema="claro"]) .fc-nueva label, :root:not([data-tema="claro"]) .fc-sel label { color: #b0b0b0; }
+            :root:not([data-tema="claro"]) .fz-select, :root:not([data-tema="claro"]) .fc-sel select, :root:not([data-tema="claro"]) .fc-nueva input[type=date] { background: #26262a; color: #ececec; border-color: #3a3a3e; }
+            :root:not([data-tema="claro"]) .fz-ultima { background: #2d2614; color: #e0d6c0; }
+            :root:not([data-tema="claro"]) .fz-tabla td { background: #222226; color: #ececec; }
+            :root:not([data-tema="claro"]) tr.fz-tuyo td { background: #3a2a1a; }
+            :root:not([data-tema="claro"]) .mdl-resumen { background: linear-gradient(135deg, #2d2614, #3a2414); }
+            :root:not([data-tema="claro"]) .mdl-resumen span { color: #e0d6c0; }
+            :root:not([data-tema="claro"]) .mdl-card { background: #1c1c1e; border-color: #2e2e32; }
+            :root:not([data-tema="claro"]) .mdl-card.ganada { background: #232326; border-color: #5a3d1a; box-shadow: none; }
+            :root:not([data-tema="claro"]) .mdl-barra, :root:not([data-tema="claro"]) .mdl-puntos i:not(.si) { background: #3a3a3e; }
+            :root:not([data-tema="claro"]) .mn-caja { background: #1c1c1e; color: #ececec; }
+            :root:not([data-tema="claro"]) .mn-item { background: #2d2614; }
+            :root:not([data-tema="claro"]) .fc-privado { background: #1c2a1a; color: #c5d6c0; }
+            :root:not([data-tema="claro"]) .fc-dif span { background: #2d2614; color: #e0d6c0; }
+            :root:not([data-tema="claro"]) .fc-compartir { background: transparent; color: #ff8a65; }
+            :root:not([data-tema="claro"]) .fc-nueva { background: #1c1c1e; border-color: #8a4a33; }
+            :root:not([data-tema="claro"]) .fc-botones .fc-no { background: #333; color: #ddd; }
             :root:not([data-tema="claro"]) .prog-hint { background: #3a2a14; }
             :root:not([data-tema="claro"]) .ctx-semana-textarea { border: 1.5px solid #34343a; color: #e6e6e6; background: #232326; }
             :root:not([data-tema="claro"]) .ctx-foto-btn { background: #3a2a14; }
@@ -3372,6 +3467,23 @@
         :root[data-tema="oscuro"] .med-sub, :root[data-tema="oscuro"] .med-ayuda, :root[data-tema="oscuro"] .med-fila span, :root[data-tema="oscuro"] .med-campos label, :root[data-tema="oscuro"] .med-borrar summary { color: #b0b0b0; }
         :root[data-tema="oscuro"] .med-campos input { background: #26262a; color: #ececec; border-color: #3a3a3e; }
         :root[data-tema="oscuro"] .med-fila small.baja { color: #81c784; } :root[data-tema="oscuro"] .med-fila small.sube { color: #ffb74d; }
+        :root[data-tema="oscuro"] .fz-intro, :root[data-tema="oscuro"] .fz-nota, :root[data-tema="oscuro"] .fc-consejo, :root[data-tema="oscuro"] .mdl-txt > span, :root[data-tema="oscuro"] .mn-item span, :root[data-tema="oscuro"] .fc-nueva label, :root[data-tema="oscuro"] .fc-sel label { color: #b0b0b0; }
+        :root[data-tema="oscuro"] .fz-select, :root[data-tema="oscuro"] .fc-sel select, :root[data-tema="oscuro"] .fc-nueva input[type=date] { background: #26262a; color: #ececec; border-color: #3a3a3e; }
+        :root[data-tema="oscuro"] .fz-ultima { background: #2d2614; color: #e0d6c0; }
+        :root[data-tema="oscuro"] .fz-tabla td { background: #222226; color: #ececec; }
+        :root[data-tema="oscuro"] tr.fz-tuyo td { background: #3a2a1a; }
+        :root[data-tema="oscuro"] .mdl-resumen { background: linear-gradient(135deg, #2d2614, #3a2414); }
+        :root[data-tema="oscuro"] .mdl-resumen span { color: #e0d6c0; }
+        :root[data-tema="oscuro"] .mdl-card { background: #1c1c1e; border-color: #2e2e32; }
+        :root[data-tema="oscuro"] .mdl-card.ganada { background: #232326; border-color: #5a3d1a; box-shadow: none; }
+        :root[data-tema="oscuro"] .mdl-barra, :root[data-tema="oscuro"] .mdl-puntos i:not(.si) { background: #3a3a3e; }
+        :root[data-tema="oscuro"] .mn-caja { background: #1c1c1e; color: #ececec; }
+        :root[data-tema="oscuro"] .mn-item { background: #2d2614; }
+        :root[data-tema="oscuro"] .fc-privado { background: #1c2a1a; color: #c5d6c0; }
+        :root[data-tema="oscuro"] .fc-dif span { background: #2d2614; color: #e0d6c0; }
+        :root[data-tema="oscuro"] .fc-compartir { background: transparent; color: #ff8a65; }
+        :root[data-tema="oscuro"] .fc-nueva { background: #1c1c1e; border-color: #8a4a33; }
+        :root[data-tema="oscuro"] .fc-botones .fc-no { background: #333; color: #ddd; }
         :root[data-tema="oscuro"] .prog-hint { background: #3a2a14; }
         :root[data-tema="oscuro"] .ctx-semana-textarea { border: 1.5px solid #34343a; color: #e6e6e6; background: #232326; }
         :root[data-tema="oscuro"] .ctx-foto-btn { background: #3a2a14; }
@@ -4581,6 +4693,7 @@ function textoPreferenciasIA(perfil = cargarPerfil()) {
 function init() {
     const perfil = cargarPerfil();
     if (perfil) {
+        try { revisarLogros(false); } catch (e) { console.warn('medallas', e); }
         if (!recuperarRutinaEnCurso()) mostrarFormulario();
     } else {
         _rutinaActiva = false; actualizarBotonRutina();
@@ -5092,6 +5205,7 @@ function renderizarSaludoStats(perfil) {
         `<span>✅ Esta semana: <b>${dias}${meta ? ' de ' + meta : ''}</b> ${dias === 1 && !meta ? 'entreno' : 'entrenos'}</span>`,
         racha ? `<span>🔥 Racha: <b>${racha}</b> ${racha === 1 ? 'semana' : 'semanas'}</span>` : '',
         meta && dias >= meta ? '<span>🏆 <b>¡Objetivo cumplido!</b></span>' : '',
+        totalMedallas() ? `<span>🎖️ <b>${totalMedallas()}</b> ${totalMedallas() === 1 ? 'medalla' : 'medallas'}</span>` : '',
     ].join('');
 }
 
@@ -6267,13 +6381,14 @@ function feGuardar() {
     let pos = sesiones.findIndex(s => _fechaAOrden(s.fecha) > orden);
     if (pos === -1) pos = sesiones.length;
     sesiones.splice(pos, 0, nueva);
-    if (sesiones.length > 100) sesiones.splice(0, sesiones.length - 100);
+    recortarSesiones(sesiones);
     guardarSesiones(sesiones);
     actualizarRecordsDesdeEjercicios(nueva.ejercicios, nueva.fecha);
     apuntarEntrenoEnMemoria(nueva);
     avisoRapido('✅ Entreno apuntado en tu historial');
     mostrarDiario();
     mostrarDetalleDia(nueva.fecha, cargarSesiones().filter(s => s.fecha === nueva.fecha));
+    setTimeout(() => revisarLogros(), 900);
 }
 
 // ===================== CONTEXTO SEMANA + FOTOS =====================
@@ -9912,11 +10027,12 @@ function guardarFeedback() {
 
     sesiones.push(nueva);
     // Guardar solo las últimas 100 sesiones
-    if (sesiones.length > 100) sesiones.splice(0, sesiones.length - 100);
+    recortarSesiones(sesiones);
     guardarSesiones(sesiones);
     apuntarEntrenoEnMemoria(nueva);
 
     resetear();
+    setTimeout(() => revisarLogros(), 700); // ¿medalla nueva?
 }
 
 // ===================== GRÁFICA =====================
@@ -10044,6 +10160,524 @@ function evolucionEjercicios(minPuntos = 2) {
         .sort((a, b) => parseFechaES(b.puntos.at(-1).fecha) - parseFechaES(a.puntos.at(-1).fecha));
 }
 
+// ===================== TU FUERZA MÁXIMA =====================
+// Lo máximo que podrías levantar una vez (1RM estimado con Epley, sin tener que probarlo)
+// y una tabla de porcentajes con el peso para cada objetivo. Con barra, cada peso se
+// redondea a lo que se puede montar con los discos del perfil.
+const PORCENTAJES_FUERZA = [100, 95, 90, 85, 80, 75, 70, 65, 60, 50];
+let _fuerzaElegida = '';
+
+// Por ejercicio: la mejor fuerza estimada de las últimas 8 semanas (si no hay, la última)
+function fuerzasMaximas() {
+    return evolucionEjercicios(1).map(g => {
+        const con = g.puntos.filter(p => p.fuerza > 0);
+        if (!con.length) return null;
+        const recientes = con.filter(p => diasDesde(p.fecha) <= 56);
+        const base = recientes.length ? recientes : [con[con.length - 1]];
+        const mejor = base.reduce((m, p) => p.fuerza > m.fuerza ? p : m, base[0]);
+        return { nombre: g.nombre, clave: claveEjercicio(g.nombre), rm: mejor.fuerza, desde: mejor, ultima: con[con.length - 1], antigua: !recientes.length };
+    }).filter(Boolean);
+}
+
+// Peso para la tabla: con barra, lo que se puede montar; si no, de 0,5 en 0,5
+function kgRedondeado(ej, kg) {
+    if (esDeBarra(ej)) return Math.max(pesoBarraDe(ej), pesoConDiscos(ej, kg, null));
+    return Math.max(0.5, _r05(kg));
+}
+const repsDePorcentaje = p => Math.max(1, Math.round(30 * (100 / p - 1))); // Epley al revés
+const _zonaFuerza = p => p >= 90 ? ['Fuerza máxima', 'fz-max'] : p >= 75 ? ['Fuerza y músculo', 'fz-fue']
+    : p >= 60 ? ['Músculo y aguante', 'fz-mus'] : ['Calentar y técnica', 'fz-cal'];
+
+function htmlFuerzaMaxima(lista) {
+    if (!lista.length) return '';
+    if (!lista.some(f => f.clave === _fuerzaElegida)) {
+        // Primero un básico con barra (sentadilla, banca, peso muerto, militar) si lo hay
+        const basico = lista.find(f => esDeBarra(f) && /sentadilla|press (de )?banca|peso muerto|press militar/.test(_sinAcentos(f.nombre)));
+        _fuerzaElegida = (basico || lista[0]).clave;
+    }
+    return `<p class="fz-intro">Es lo máximo que podrías levantar <b>una sola vez</b>, calculado con tus series (el peso y las repeticiones). No hace falta probarlo: sirve para saber qué peso usar según lo que buscas.</p>
+        <select class="fz-select" onchange="_fuerzaElegida = this.value; pintarTablaFuerza()" aria-label="Elige el ejercicio">
+            ${lista.map(f => `<option value="${escaparHTML(f.clave)}"${f.clave === _fuerzaElegida ? ' selected' : ''}>${escaparHTML(f.nombre)} · ≈ ${_fmtKg(_r05(f.rm))} kg</option>`).join('')}
+        </select>
+        <div id="fz-tabla"></div>`;
+}
+
+function pintarTablaFuerza() {
+    const cont = document.getElementById('fz-tabla');
+    if (!cont) return;
+    const f = fuerzasMaximas().find(x => x.clave === _fuerzaElegida);
+    if (!f) { cont.innerHTML = ''; return; }
+    const ej = { nombre: f.nombre };
+    const conBarra = esDeBarra(ej);
+    const { discos } = ajustesBarra();
+    const pctUlt = f.ultima.kg / f.rm * 100;
+    const masCerca = PORCENTAJES_FUERZA.reduce((m, p) => Math.abs(p - pctUlt) < Math.abs(m - pctUlt) ? p : m, 100);
+    const [zonaUlt] = _zonaFuerza(masCerca);
+    const d = f.desde;
+    const filas = PORCENTAJES_FUERZA.map(p => {
+        const kg = kgRedondeado(ej, f.rm * p / 100);
+        const [zona, cls] = _zonaFuerza(p);
+        let lado = '';
+        if (conBarra) {
+            const c = calcularDiscos(kg, pesoBarraDe(ej), discos);
+            lado = c && !c.menos ? (c.lado.length ? `${c.lado.map(_fmtKg).join(' + ')} por lado` : 'barra sola') : '';
+        }
+        return `<tr class="${cls}${p === masCerca ? ' fz-tuyo' : ''}">
+            <td><b>${p} %</b></td>
+            <td class="fz-kg"><b>${_fmtKg(kg)} kg</b>${lado ? `<small>${lado}</small>` : ''}</td>
+            <td>${p >= 60 ? '≈ ' + repsDePorcentaje(p) : '—'}</td>
+            <td><span class="fz-zona">${zona}</span></td></tr>`;
+    }).join('');
+    cont.innerHTML = `<div class="fz-cabeza">
+            <div class="fz-rm"><small>Tu máximo estimado</small><b>≈ ${_fmtKg(_r05(f.rm))} kg</b></div>
+            <div class="fz-dato">Sale de tu serie de <b>${_fmtKg(d.kg)} kg × ${d.reps}</b> del ${d.fecha}.${f.antigua ? ' Es de hace tiempo: puede haber cambiado.' : ''}</div>
+        </div>
+        <div class="fz-ultima">La última vez (${f.ultima.fecha}) usaste <b>${_fmtKg(f.ultima.kg)} kg</b>: es el <b>${Math.round(pctUlt)} %</b> de tu máximo, zona «${zonaUlt.toLowerCase()}».</div>
+        <table class="fz-tabla">
+            <thead><tr><th>%</th><th>Peso</th><th>Reps</th><th>Para qué</th></tr></thead>
+            <tbody>${filas}</tbody>
+        </table>
+        <p class="fz-nota">💡 Para ganar músculo se suele entrenar entre el 65 y el 80 %; para ganar fuerza, del 85 % para arriba con pocas repeticiones. «Reps» son las que podrías hacer como mucho con ese peso.<br>⚠️ Si algún día quieres probar tu máximo de verdad, calienta bien y hazlo con alguien que te ayude.</p>`;
+}
+
+// ===================== MEDALLAS =====================
+// Se calculan con tus datos (entrenos, racha, kilos, récords, GPS, medidas…). Las
+// conseguidas se guardan en gym_logros (se sube a la nube) con su fecha y no se pierden.
+// Como solo se guardan las 100 últimas sesiones, lo que se borra se suma en "archivado".
+const NIVELES_MEDALLA = [['Bronce', '#cd7f32'], ['Plata', '#9fb3c2'], ['Oro', '#f5b400'], ['Platino', '#26c6da'], ['Diamante', '#ab47bc'], ['Leyenda', '#ff5722'], ['Leyenda', '#ff5722']];
+const _nDe = (v, meta) => `${Math.floor(v)} de ${meta}`;
+const _logroRel = (id, ico, nombre, campo, niveles) => ({
+    id, ico, nombre, niveles, requiere: c => c.pesoCorp > 0,
+    texto: m => `${nombre} con ${m === 1 ? 'tu peso' : m === 0.75 ? 'tres cuartos de tu peso' : _fmtKg(m) + ' veces tu peso'}`,
+    valor: c => c.pesoCorp > 0 ? c[campo] / c.pesoCorp : 0,
+    progreso: (v, meta, c) => `${_fmtKg(c[campo])} de ${_fmtKg(_r05(meta * c.pesoCorp))} kg`,
+});
+const LOGROS = [
+    { id: 'entrenos', ico: '🏋️', nombre: 'Entrenos', niveles: [1, 10, 25, 50, 100, 200, 365],
+      texto: n => n === 1 ? 'Tu primer entreno' : `${n} entrenos`, valor: c => c.entrenos },
+    { id: 'racha', ico: '🔥', nombre: 'Constancia', niveles: [2, 4, 8, 12, 26, 52],
+      texto: n => `${n} semanas seguidas entrenando`, valor: c => c.mejorRacha },
+    { id: 'mes', ico: '📅', nombre: 'Mes a tope', niveles: [4, 8, 12, 16, 20],
+      texto: n => `${n} entrenos en un mismo mes`, valor: c => c.mejorMes },
+    { id: 'kilos', ico: '🏗️', nombre: 'Kilos movidos', niveles: [10000, 50000, 100000, 250000, 500000, 1000000],
+      texto: n => `${(n / 1000).toLocaleString('es-ES')} toneladas movidas`, valor: c => c.kilos,
+      progreso: (v, meta) => `${_fmtKg(Math.floor(v / 100) / 10)} de ${(meta / 1000).toLocaleString('es-ES')} t` },
+    { id: 'mejoras', ico: '📈', nombre: 'Cada vez más fuerte', niveles: [1, 5, 10, 20, 35],
+      texto: n => n === 1 ? 'Subes el peso en un ejercicio' : `Subes el peso en ${n} ejercicios`, valor: c => c.mejoras },
+    { id: 'variedad', ico: '🧩', nombre: 'Variedad', niveles: [10, 25, 50, 80],
+      texto: n => `${n} ejercicios distintos`, valor: c => c.variedad },
+    { id: 'club', ico: '🏆', nombre: 'Club de la barra', niveles: [60, 100, 140, 180],
+      texto: n => `${n} kg en un ejercicio con barra`, valor: c => c.maxBarra,
+      progreso: (v, meta) => `${_fmtKg(v)} de ${meta} kg` },
+    _logroRel('sentadilla', '🦵', 'Sentadilla', 'sentadilla', [1, 1.5, 2]),
+    _logroRel('banca', '🛋️', 'Press banca', 'banca', [0.75, 1, 1.25]),
+    _logroRel('muerto', '🏋️‍♀️', 'Peso muerto', 'muerto', [1, 1.5, 2, 2.5]),
+    { id: 'gps', ico: '🏃', nombre: 'Kilómetros con GPS', niveles: [5, 25, 50, 100, 250, 500],
+      texto: n => `${n} km con el GPS de la app`, valor: c => c.kmGps,
+      progreso: (v, meta) => `${_fmtKg(Math.floor(v * 10) / 10)} de ${meta} km` },
+    { id: 'fuera', ico: '🎾', nombre: 'Siempre en movimiento', niveles: [5, 20, 50, 100],
+      texto: n => `${n} actividades fuera de la app`, valor: c => c.fuera },
+    { id: 'medidas', ico: '📏', nombre: 'Te mides', niveles: [1, 4, 12],
+      texto: n => n === 1 ? 'Apuntas tus medidas por primera vez' : `${n} veces apuntadas tus medidas`, valor: c => c.medidas },
+];
+
+function cargarLogros() {
+    let g = null;
+    try { g = JSON.parse(localStorage.getItem('gym_logros') || 'null'); } catch { g = null; }
+    if (!g || typeof g !== 'object') g = {};
+    g.conseguidos = g.conseguidos && typeof g.conseguidos === 'object' ? g.conseguidos : {};
+    g.archivado = { entrenos: 0, kilos: 0, ...(g.archivado || {}) };
+    return g;
+}
+function guardarLogros(g) {
+    localStorage.setItem('gym_logros', JSON.stringify(g));
+    scheduleSyncGym();
+}
+const totalMedallas = (g = cargarLogros()) => Object.values(g.conseguidos).reduce((a, x) => a + (x.nivel || 0), 0);
+
+// Solo se guardan las 100 últimas sesiones: lo que sale se suma a las medallas
+function recortarSesiones(sesiones) {
+    if (sesiones.length <= 100) return;
+    const viejas = sesiones.splice(0, sesiones.length - 100);
+    const g = cargarLogros();
+    g.archivado.entrenos += viejas.filter(s => s.completada !== 'no').length;
+    g.archivado.kilos += viejas.reduce((a, s) => a + (s.volumenTotal || 0), 0);
+    guardarLogros(g);
+}
+
+function contextoLogros() {
+    const g = cargarLogros();
+    const todas = cargarSesiones();
+    const sesiones = todas.filter(s => s.completada !== 'no');
+    const fuera = actividadesFuera();
+    // Mejor racha de semanas seguidas (de lunes a domingo), también con lo hecho fuera
+    const semana = d => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay() + 6) % 7) / (7 * _DIA_MS));
+    const semanas = [...new Set([...todas, ...fuera].map(s => parseFechaES(s.fecha)).filter(d => d && !isNaN(d)).map(semana))].sort((a, b) => a - b);
+    let mejorRacha = 0, r = 0;
+    semanas.forEach((w, i) => { r = i && w === semanas[i - 1] + 1 ? r + 1 : 1; mejorRacha = Math.max(mejorRacha, r); });
+    const porMes = {};
+    sesiones.forEach(s => { const k = String(s.fecha).slice(3); porMes[k] = (porMes[k] || 0) + 1; });
+    // Lo más pesado de cada ejercicio (récords guardados + sesiones)
+    const maximos = {};
+    Object.entries(cargarRecords()).forEach(([n, x]) => { if (x && x.kg > 0) maximos[n] = Math.max(maximos[n] || 0, x.kg); });
+    sesiones.forEach(s => (s.ejercicios || []).forEach(e => { if (e.nombre && e.pesoUsado > 0) maximos[e.nombre] = Math.max(maximos[e.nombre] || 0, e.pesoUsado); }));
+    const maxDe = re => Math.max(0, ...Object.entries(maximos).filter(([n]) => esDeBarra({ nombre: n }) && re.test(_sinAcentos(n))).map(([, kg]) => kg));
+    const claves = new Set([...Object.keys(maximos), ...sesiones.flatMap(s => (s.ejercicios || []).map(e => e.nombre).filter(Boolean))].map(claveEjercicio));
+    return {
+        entrenos: sesiones.length + g.archivado.entrenos,
+        kilos: sesiones.reduce((a, s) => a + (s.volumenTotal || 0), 0) + g.archivado.kilos,
+        mejorRacha: Math.max(mejorRacha, calcularStats().racha),
+        mejorMes: Math.max(0, ...Object.values(porMes)),
+        mejoras: evolucionEjercicios(2).filter(e => Math.max(...e.puntos.map(p => p.kg)) > e.puntos[0].kg).length,
+        variedad: claves.size,
+        maxBarra: maxDe(/./),
+        sentadilla: maxDe(/sentadilla/), banca: maxDe(/press (de )?banca/), muerto: maxDe(/peso muerto/),
+        pesoCorp: parseFloat(pesoActual()) || 0,
+        kmGps: fuera.filter(a => a.gps).reduce((a, x) => a + (x.km || 0), 0),
+        fuera: fuera.length,
+        medidas: cargarMedidas().length,
+    };
+}
+
+// Comprueba si hay medallas nuevas, las guarda y (si celebrar) las enseña.
+// La primera vez solo apunta las que ya tenías, sin fiesta.
+function revisarLogros(celebrar = true) {
+    if (!_currentGymUser || localStorage.getItem('gym_data_owner') !== _currentGymUser || !cargarPerfil()) return [];
+    const primeraVez = !localStorage.getItem('gym_logros');
+    const g = cargarLogros(), c = contextoLogros(), nuevos = [];
+    LOGROS.forEach(l => {
+        if (l.requiere && !l.requiere(c)) return;
+        const v = l.valor(c);
+        const n = l.niveles.filter(x => v >= x - 1e-9).length;
+        const antes = (g.conseguidos[l.id] && g.conseguidos[l.id].nivel) || 0;
+        if (n > antes) {
+            g.conseguidos[l.id] = { nivel: n, fecha: fechaDeHoy() };
+            nuevos.push({ l, n });
+        }
+    });
+    if (nuevos.length || primeraVez) guardarLogros(g);
+    if (celebrar && !primeraVez && nuevos.length) mostrarNuevasMedallas(nuevos);
+    return nuevos;
+}
+
+const htmlMedalla = (l, n) => `<span class="medalla${n ? '' : ' bloqueada'}" style="--mc:${n ? NIVELES_MEDALLA[n - 1][1] : '#bdbdbd'}" aria-hidden="true">${l.ico}</span>`;
+
+function mostrarNuevasMedallas(nuevos) {
+    document.getElementById('medalla-nueva')?.remove();
+    const div = document.createElement('div');
+    div.id = 'medalla-nueva';
+    div.className = 'medalla-nueva';
+    div.innerHTML = `<div class="mn-caja" role="dialog" aria-label="Nueva medalla">
+        <div class="mn-confeti" aria-hidden="true">🎉</div>
+        <div class="mn-tit">${nuevos.length === 1 ? '¡Nueva medalla!' : `¡${nuevos.length} medallas nuevas!`}</div>
+        ${nuevos.map(({ l, n }) => `<div class="mn-item">${htmlMedalla(l, n)}<div><b>${escaparHTML(l.nombre)} · ${NIVELES_MEDALLA[n - 1][0]}</b><span>${escaparHTML(l.texto(l.niveles[n - 1]))}</span></div></div>`).join('')}
+        <button class="mn-ok" onclick="document.getElementById('medalla-nueva').remove()">¡Genial! 💪</button>
+        <button class="mn-ver" onclick="document.getElementById('medalla-nueva').remove(); verMedallas()">Ver todas mis medallas</button>
+    </div>`;
+    div.addEventListener('click', e => { if (e.target === div) div.remove(); });
+    document.body.appendChild(div);
+    const { l, n } = nuevos[0];
+    hablar(`¡Enhorabuena! Nueva medalla: ${l.texto(l.niveles[n - 1])}`);
+}
+
+function verMedallas() {
+    _acordAbiertos.add('acord-logros');
+    mostrarProgreso();
+    const el = document.getElementById('acord-logros');
+    if (el) el.scrollIntoView({ block: 'start' });
+}
+
+function crearWidgetMedallas() {
+    revisarLogros(true);
+    const g = cargarLogros(), c = contextoLogros();
+    let conseguidas = 0, total = 0;
+    const tarjetas = LOGROS.map(l => {
+        const n = Math.min((g.conseguidos[l.id] && g.conseguidos[l.id].nivel) || 0, l.niveles.length);
+        conseguidas += n; total += l.niveles.length;
+        const sig = l.niveles[n];
+        const sinDato = l.requiere && !l.requiere(c);
+        let pie;
+        if (!sig) pie = '<small>🏁 ¡Todos los niveles conseguidos!</small>';
+        else if (sinDato) pie = '<small>Apunta tu peso corporal (aquí, en «Peso corporal») para conseguirla.</small>';
+        else {
+            const v = l.valor(c);
+            const pct = Math.max(3, Math.min(100, Math.round(v / sig * 100)));
+            pie = `<div class="mdl-barra"><i style="width:${pct}%"></i></div>
+                <small>${n ? 'Siguiente' : 'Para conseguirla'}: ${escaparHTML(l.texto(sig))} · ${escaparHTML(l.progreso ? l.progreso(v, sig, c) : _nDe(v, sig))}</small>`;
+        }
+        return `<div class="mdl-card${n ? ' ganada' : ''}">
+            ${htmlMedalla(l, n)}
+            <div class="mdl-txt">
+                <b>${escaparHTML(l.nombre)}${n ? ` <em style="--mc:${NIVELES_MEDALLA[n - 1][1]}">${NIVELES_MEDALLA[n - 1][0]}</em>` : ''}</b>
+                ${n ? `<span>✓ ${escaparHTML(l.texto(l.niveles[n - 1]))}</span>` : ''}
+                ${pie}
+                <div class="mdl-puntos" aria-hidden="true">${l.niveles.map((_, i) => `<i class="${i < n ? 'si' : ''}" style="--mc:${NIVELES_MEDALLA[i][1]}"></i>`).join('')}</div>
+            </div>
+        </div>`;
+    });
+    // Primero las que tienen algo conseguido
+    const orden = LOGROS.map((l, i) => i).sort((a, b) => (((g.conseguidos[LOGROS[b].id] || {}).nivel ? 1 : 0) - ((g.conseguidos[LOGROS[a].id] || {}).nivel ? 1 : 0)) || a - b);
+    const acc = crearAcordeon({ id: 'acord-logros', ico: '🎖️', color: 'ac-amarillo', titulo: 'Tus medallas',
+        leyenda: 'Premios por entrenar con constancia, subir pesos y moverte', badge: `${conseguidas} de ${total}` });
+    acc.cuerpo.innerHTML = `<div class="mdl-resumen"><b>${conseguidas}</b><span>${conseguidas ? `medallas conseguidas de ${total}. ¡Sigue así!` : `Aún no tienes medallas. ¡La primera llega con tu primer entreno!`}<br><small>Bronce → Plata → Oro → Platino → Diamante</small></span></div>
+        <div class="mdl-grid">${orden.map(i => tarjetas[i]).join('')}</div>`;
+    return acc.el;
+}
+
+// ===================== FOTOS DE TU CAMBIO =====================
+// Fotos del cuerpo para comparar el antes y el después. Se guardan SOLO en este
+// dispositivo (IndexedDB "hassangym_fotos", por usuario): no se suben a la nube ni las ve la IA.
+const FOTOS_CUERPO_DB = 'hassangym_fotos';
+const POSES_FOTO = { frente: 'De frente', lado: 'De lado', espalda: 'De espaldas' };
+let _fcPose = 'frente', _fcNueva = null, _fcComparar = {}, _fcCache = [];
+
+function _fcDB() {
+    return new Promise((ok, mal) => {
+        if (!window.indexedDB) { mal(new Error('Este navegador no deja guardar fotos')); return; }
+        const r = indexedDB.open(FOTOS_CUERPO_DB, 1);
+        r.onupgradeneeded = () => {
+            const s = r.result.createObjectStore('fotos', { keyPath: 'id', autoIncrement: true });
+            s.createIndex('usuario', 'usuario');
+        };
+        r.onsuccess = () => ok(r.result);
+        r.onerror = () => mal(r.error);
+    });
+}
+async function _fcOperar(modo, fn) {
+    const db = await _fcDB();
+    return new Promise((ok, mal) => {
+        const tx = db.transaction('fotos', modo);
+        const req = fn(tx.objectStore('fotos'));
+        tx.oncomplete = () => { db.close(); ok(req ? req.result : undefined); };
+        tx.onerror = () => { db.close(); mal(tx.error); };
+        tx.onabort = () => { db.close(); mal(tx.error); };
+    });
+}
+const _fcUsuario = () => _currentGymUser || '_';
+async function cargarFotosCuerpo() {
+    try {
+        const l = await _fcOperar('readonly', s => s.index('usuario').getAll(_fcUsuario()));
+        _fcCache = (l || []).sort((a, b) => a.ts - b.ts);
+    } catch { _fcCache = []; }
+    return _fcCache;
+}
+
+function crearWidgetFotosCuerpo() {
+    const acc = crearAcordeon({ id: 'acord-fotos', ico: '📸', color: 'ac-naranja', titulo: 'Fotos de tu cambio',
+        leyenda: 'Hazte una foto de vez en cuando y compara el antes y el después' });
+    acc.cuerpo.innerHTML = '<div class="fc-cont"><p class="acord-vacio">Cargando tus fotos…</p></div>';
+    pintarFotosCuerpo(acc.el);
+    return acc.el;
+}
+
+// Dato (peso, cintura…) apuntado más cerca de una fecha (como mucho 10 días de diferencia)
+function _datoCerca(lista, ts, campo) {
+    let mejor = null, dif = 10 * _DIA_MS + 1;
+    lista.forEach(r => {
+        const d = parseFechaES(r.fecha);
+        const v = parseFloat(r[campo]);
+        if (!d || isNaN(d) || !(v > 0)) return;
+        const x = Math.abs(d.getTime() + 12 * 3600 * 1000 - ts);
+        if (x < dif) { dif = x; mejor = v; }
+    });
+    return mejor;
+}
+function _textoTiempo(ms) {
+    const dias = Math.round(ms / _DIA_MS);
+    if (dias < 14) return dias === 1 ? '1 día' : `${dias} días`;
+    if (dias < 70) return `${Math.round(dias / 7)} semanas`;
+    const meses = Math.round(dias / 30.4);
+    return meses === 1 ? '1 mes' : `${meses} meses`;
+}
+function _difFotos(a, b) {
+    const out = [`⏱️ En ${_textoTiempo(b.ts - a.ts)}`];
+    const fila = (ico, nombre, va, vb, ud) => {
+        if (!(va > 0) || !(vb > 0)) return;
+        const d = Math.round((vb - va) * 10) / 10;
+        out.push(`${ico} ${nombre}: ${_fmtKg(va)} → ${_fmtKg(vb)} ${ud}${d ? ` (${d > 0 ? '+' : '−'}${_fmtKg(Math.abs(d))})` : ''}`);
+    };
+    const pesos = cargarPesoCorporal(), med = cargarMedidas();
+    fila('⚖️', 'Peso', _datoCerca(pesos, a.ts, 'kg'), _datoCerca(pesos, b.ts, 'kg'), 'kg');
+    fila('📏', 'Cintura', _datoCerca(med, a.ts, 'cintura'), _datoCerca(med, b.ts, 'cintura'), 'cm');
+    fila('💪', 'Brazo', _datoCerca(med, a.ts, 'brazo'), _datoCerca(med, b.ts, 'brazo'), 'cm');
+    return out;
+}
+function _parComparar(ps) {
+    let a = ps.find(f => f.id === _fcComparar.a) || ps[0];
+    let b = ps.find(f => f.id === _fcComparar.b) || ps[ps.length - 1];
+    if (a.ts > b.ts) [a, b] = [b, a];
+    return [a, b];
+}
+
+async function pintarFotosCuerpo(acordeon) {
+    const fotos = await cargarFotosCuerpo();
+    const el = acordeon || document.getElementById('acord-fotos');
+    if (!el) return;
+    const badge = el.querySelector('.acord-badge');
+    if (badge) badge.textContent = fotos.length ? `${fotos.length} ${fotos.length === 1 ? 'foto' : 'fotos'}` : '';
+    const cont = el.querySelector('.fc-cont');
+    if (!cont) return;
+    const ps = fotos.filter(f => f.pose === _fcPose);
+    const nombrePose = POSES_FOTO[_fcPose].toLowerCase();
+    let comparar;
+    if (!ps.length) comparar = `<p class="acord-vacio">Aún no tienes fotos ${nombrePose}.</p>`;
+    else if (ps.length === 1) comparar = `<div class="fc-comp fc-una"><figure><img src="${ps[0].img}" alt="Foto del ${ps[0].fecha}"><figcaption>${ps[0].fecha}</figcaption></figure></div>
+        <p class="acord-vacio fc-centro">Cuando añadas otra foto ${nombrePose} (dentro de 2-4 semanas), aquí verás el antes y el después.</p>`;
+    else {
+        const [a, b] = _parComparar(ps);
+        const opciones = sel => ps.map(f => `<option value="${f.id}"${f.id === sel.id ? ' selected' : ''}>${f.fecha}</option>`).join('');
+        comparar = `<div class="fc-comp">
+                <figure><img src="${a.img}" alt="Antes"><figcaption>Antes · ${a.fecha}</figcaption></figure>
+                <figure><img src="${b.img}" alt="Después"><figcaption>Después · ${b.fecha}</figcaption></figure>
+            </div>
+            <div class="fc-dif">${_difFotos(a, b).map(t => `<span>${escaparHTML(t)}</span>`).join('')}</div>
+            <div class="fc-sel">
+                <label>Antes<select onchange="_fcComparar.a = +this.value; pintarFotosCuerpo()">${opciones(a)}</select></label>
+                <label>Después<select onchange="_fcComparar.b = +this.value; pintarFotosCuerpo()">${opciones(b)}</select></label>
+            </div>
+            <button class="fc-compartir" onclick="compartirComparacion()">📤 Compartir mi antes y después</button>`;
+    }
+    const nueva = _fcNueva ? `<div class="fc-nueva">
+            <img src="${_fcNueva.data}" alt="Foto nueva">
+            <div class="chips fc-poses">${Object.entries(POSES_FOTO).map(([k, v]) => `<button class="chip${k === _fcNueva.pose ? ' activo' : ''}" onclick="_fcNueva.pose = '${k}'; pintarFotosCuerpo()">${v}</button>`).join('')}</div>
+            <label>¿De qué día es?<input type="date" id="fc-fecha" value="${_fcNueva.fechaISO}" max="${_fcNueva.hoyISO}"></label>
+            <div class="fc-botones"><button class="fc-si" onclick="fcGuardarNueva()">💾 Guardar foto</button><button class="fc-no" onclick="_fcNueva = null; pintarFotosCuerpo()">Cancelar</button></div>
+        </div>`
+        : `<label class="fc-anadir">📷 Añadir una foto<input type="file" accept="image/*" onchange="fcElegirFoto(this)" hidden></label>`;
+    cont.innerHTML = `<div class="fc-privado">🔒 Se quedan <b>solo en este móvil</b>: no se suben a internet ni las ve la IA. Si borras los datos del navegador o cambias de móvil se pierden, así que guarda en tu galería las que quieras conservar (tócala y ⬇️).</div>
+        ${nueva}
+        <div class="chips fc-poses">${Object.entries(POSES_FOTO).map(([k, v]) => {
+            const n = fotos.filter(f => f.pose === k).length;
+            return `<button class="chip${k === _fcPose ? ' activo' : ''}" onclick="_fcPose = '${k}'; _fcComparar = {}; pintarFotosCuerpo()">${v}${n ? ` · ${n}` : ''}</button>`;
+        }).join('')}</div>
+        ${comparar}
+        ${fotos.length ? `<div class="fc-gal-tit">Todas tus fotos</div><div class="fc-galeria">${fotos.slice().reverse().map(f => `<button class="fc-mini" onclick="fcVer(${f.id})" aria-label="Ver foto del ${f.fecha}"><img src="${f.img}" alt="" loading="lazy"><span>${f.fecha.slice(0, 5)} · ${POSES_FOTO[f.pose] || ''}</span></button>`).join('')}</div>` : ''}
+        <p class="fc-consejo">💡 Para que se note el cambio: misma luz, mismo sitio, misma ropa y la misma postura, mejor por la mañana. Con una foto cada 2-4 semanas basta.</p>`;
+}
+
+const _isoLocal = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+async function fcElegirFoto(input) {
+    const file = input.files && input.files[0];
+    input.value = '';
+    if (!file) return;
+    avisoRapido('🖼️ Preparando la foto…');
+    const data = await _resizarImagen(file, 1100);
+    if (!data) { alert('No se ha podido abrir esa foto. Prueba con otra (JPG o PNG).'); return; }
+    const hoy = _isoLocal(new Date());
+    _fcNueva = { data, pose: _fcPose, fechaISO: hoy, hoyISO: hoy };
+    pintarFotosCuerpo();
+}
+
+async function fcGuardarNueva() {
+    if (!_fcNueva) return;
+    const v = (document.getElementById('fc-fecha') || {}).value || _fcNueva.fechaISO;
+    const [a, m, d] = v.split('-').map(Number);
+    const fecha = new Date(a, m - 1, d, 12);
+    if (!a || isNaN(fecha) || fecha.getTime() > Date.now() + _DIA_MS) { alert('Elige una fecha que no sea en el futuro.'); return; }
+    const reg = { usuario: _fcUsuario(), pose: _fcNueva.pose, ts: fecha.getTime(), img: _fcNueva.data, creada: Date.now(),
+        fecha: fecha.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' }) };
+    try { await _fcOperar('readwrite', s => s.add(reg)); }
+    catch { alert('No se ha podido guardar la foto. Puede que el móvil no tenga espacio libre.'); return; }
+    // Pide al navegador que no borre estas fotos para hacer sitio
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch {}
+    _fcPose = _fcNueva.pose;
+    _fcNueva = null;
+    _fcComparar = {};
+    avisoGuardado('📸 Foto guardada');
+    pintarFotosCuerpo();
+}
+
+function fcVer(id) {
+    const f = _fcCache.find(x => x.id === id);
+    if (!f) return;
+    document.getElementById('fc-visor')?.remove();
+    const div = document.createElement('div');
+    div.id = 'fc-visor';
+    div.className = 'fc-visor';
+    div.innerHTML = `<img src="${f.img}" alt="Foto del ${f.fecha}">
+        <p>${f.fecha} · ${POSES_FOTO[f.pose] || ''}</p>
+        <div class="fc-botones">
+            <button class="fc-si" onclick="fcDescargar(${f.id})">⬇️ Guardar en el móvil</button>
+            <button class="fc-no" onclick="fcBorrar(${f.id})">🗑️ Borrar</button>
+        </div>
+        <button class="fc-cerrar" onclick="document.getElementById('fc-visor').remove()">Cerrar</button>`;
+    div.addEventListener('click', e => { if (e.target === div) div.remove(); });
+    document.body.appendChild(div);
+}
+
+async function fcBorrar(id) {
+    const f = _fcCache.find(x => x.id === id);
+    if (!f || !confirm(`¿Borrar la foto del ${f.fecha}? No se puede recuperar (salvo que la hayas guardado en tu galería).`)) return;
+    try { await _fcOperar('readwrite', s => s.delete(id)); } catch { alert('No se ha podido borrar.'); return; }
+    document.getElementById('fc-visor')?.remove();
+    _fcComparar = {};
+    pintarFotosCuerpo();
+}
+
+// Comparte (o descarga) un archivo: en el móvil sale "Guardar imagen", WhatsApp…
+async function _compartirArchivo(blob, nombre, titulo) {
+    const archivo = new File([blob], nombre, { type: blob.type || 'image/jpeg' });
+    try {
+        if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
+            await navigator.share({ files: [archivo], title: titulo });
+            return;
+        }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = nombre;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    avisoRapido('📥 Imagen descargada');
+}
+
+async function fcDescargar(id) {
+    const f = _fcCache.find(x => x.id === id);
+    if (!f) return;
+    const blob = await (await fetch(f.img)).blob();
+    _compartirArchivo(blob, `mi-foto-${f.fecha.split('/').reverse().join('-')}.jpg`, 'Mi foto');
+}
+
+function _cargarImg(src) {
+    return new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = src; });
+}
+// Imagen 1080 × 1350 con las dos fotos una al lado de la otra
+async function compartirComparacion() {
+    const ps = _fcCache.filter(f => f.pose === _fcPose);
+    if (ps.length < 2) return;
+    const [a, b] = _parComparar(ps);
+    avisoRapido('🖼️ Preparando la imagen…');
+    const W = 1080, H = 1350, cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#111'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+    ctx.font = 'bold 56px -apple-system, system-ui, sans-serif';
+    ctx.fillText('Mi cambio 💪', W / 2, 90);
+    ctx.font = '34px -apple-system, system-ui, sans-serif';
+    ctx.fillStyle = '#ff8a65';
+    ctx.fillText(`En ${_textoTiempo(b.ts - a.ts)}`, W / 2, 145);
+    const [ia, ib] = await Promise.all([_cargarImg(a.img), _cargarImg(b.img)]);
+    const caja = { y: 185, w: 520, h: 990 };
+    [[ia, 13, 'ANTES', a.fecha], [ib, 547, 'DESPUÉS', b.fecha]].forEach(([img, x, txt, fecha]) => {
+        // recorte tipo "cover"
+        const k = Math.max(caja.w / img.width, caja.h / img.height);
+        const sw = caja.w / k, sh = caja.h / k;
+        ctx.save();
+        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, caja.y, caja.w, caja.h, 28) : ctx.rect(x, caja.y, caja.w, caja.h); ctx.clip();
+        ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, x, caja.y, caja.w, caja.h);
+        ctx.restore();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 38px -apple-system, system-ui, sans-serif';
+        ctx.fillText(txt, x + caja.w / 2, caja.y + caja.h + 58);
+        ctx.fillStyle = '#aaa'; ctx.font = '30px -apple-system, system-ui, sans-serif';
+        ctx.fillText(fecha, x + caja.w / 2, caja.y + caja.h + 100);
+    });
+    ctx.fillStyle = '#ff5722'; ctx.font = 'bold 30px -apple-system, system-ui, sans-serif';
+    ctx.fillText('HassanGym', W / 2, H - 22);
+    const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.9));
+    if (blob) _compartirArchivo(blob, `antes-despues-${b.fecha.split('/').reverse().join('-')}.jpg`, 'Mi antes y después');
+}
+
 // ===================== ACORDEONES =====================
 // Tarjeta plegable: icono de color, título, una frase con lo que hay dentro y un dato.
 // Los que se abren se recuerdan mientras la app está abierta (al repintar siguen abiertos).
@@ -10080,6 +10714,9 @@ function mostrarProgreso() {
         + `<div class="rs-linea rs-gris">🔥 Racha: <b>${stats.racha} ${stats.racha === 1 ? 'semana seguida' : 'semanas seguidas'}</b> · ${_txtSesiones(stats.estesMes)} este mes · ${stats.total} en total</div>`;
     contenedor.appendChild(resumenWrap);
     contenedor.insertAdjacentHTML('beforeend', '<div class="acord-grupo-titulo">Tu progreso en detalle</div>');
+
+    // — MEDALLAS —
+    contenedor.appendChild(crearWidgetMedallas());
 
     // — MAPA DE MÚSCULOS —
     const mapa = htmlMapaMusculos();
@@ -10129,6 +10766,9 @@ function mostrarProgreso() {
     // — MEDIDAS DEL CUERPO —
     contenedor.appendChild(crearWidgetMedidas());
 
+    // — FOTOS DE TU CAMBIO (solo en este móvil) —
+    contenedor.appendChild(crearWidgetFotosCuerpo());
+
     // — PROGRESIÓN DE EJERCICIOS (gráficas) —
     // Solo pesos levantados de verdad. La fuerza estimada junta peso y repeticiones
     // (fórmula de Epley): sube aunque repitas peso si haces más repeticiones.
@@ -10177,6 +10817,17 @@ function mostrarProgreso() {
                 etiqueta: d => d.kg + (d.reps ? '×' + d.reps : 'kg'),
             }));
         });
+    }
+
+    // — TU FUERZA MÁXIMA (1RM estimado y tabla de porcentajes) —
+    const fuerzas = fuerzasMaximas();
+    if (fuerzas.length) {
+        const accFz = crearAcordeon({ id: 'acord-fuerza', ico: '💪', color: 'ac-rojo', titulo: 'Tu fuerza máxima',
+            leyenda: 'Lo máximo que podrías levantar una vez y qué peso usar para cada objetivo',
+            badge: `${fuerzas.length} ${fuerzas.length === 1 ? 'ejercicio' : 'ejercicios'}` });
+        accFz.cuerpo.innerHTML = htmlFuerzaMaxima(fuerzas);
+        contenedor.appendChild(accFz.el);
+        pintarTablaFuerza();
     }
 
     // — Primeras marcas: ejercicios hechos una sola vez (aún sin gráfica) —
@@ -11489,6 +12140,7 @@ function toggleChatFlotante() {
     const ico    = document.getElementById('cfp-bubble-ico');
     const badge  = document.getElementById('cfp-badge');
 
+    document.body.classList.toggle('chat-flot-abierto', cfpAbierto); // (no 'cfp-abierto': es la clase del panel)
     if (cfpAbierto) {
         panel.classList.replace('cfp-cerrado', 'cfp-abierto');
         ico.textContent = '✕';
@@ -11505,7 +12157,8 @@ function toggleChatFlotante() {
         setTimeout(() => {
             const cont = document.getElementById('cfp-mensajes');
             cont.scrollTop = cont.scrollHeight;
-            document.getElementById('cfp-input').focus();
+            // En el móvil el teclado no sale solo: tapaba la ✕ y no se podía cerrar el chat
+            if (!matchMedia('(pointer: coarse)').matches) document.getElementById('cfp-input').focus();
         }, 220);
     } else {
         panel.classList.replace('cfp-abierto', 'cfp-cerrado');
@@ -11952,6 +12605,7 @@ function apuntarMedidas() {
     localStorage.setItem('gym_medidas', JSON.stringify(reg));
     scheduleSyncGym();
     avisoGuardado('📏 Medidas apuntadas');
+    setTimeout(() => revisarLogros(), 900);
     _acordAbiertos.add('acord-medidas');
     mostrarProgreso();
     const w = document.getElementById('acord-medidas');
@@ -12773,6 +13427,7 @@ function gpsGuardar() {
     _gpsGuardarEstado();
     avisoGuardado(`✓ ${t.nombre} guardado en tu historial`);
     gpsRender();
+    setTimeout(() => revisarLogros(), 900);
 }
 
 // ===================== MAPA DEL RECORRIDO =====================
@@ -13744,7 +14399,7 @@ async function loadGymUserList() {
 }
 
 // Datos de entrenamiento de cada usuario (la clave de Groq nunca entra aquí)
-const GYM_CLAVES_DATOS = ['gym_perfil','gym_material','gym_sesiones','gym_records','gym_reto','gym_plan_semanal','gym_peso_corporal','gym_descarga','gym_memoria','gym_chat','gym_favoritas','gym_medidas'];
+const GYM_CLAVES_DATOS = ['gym_perfil','gym_material','gym_sesiones','gym_records','gym_reto','gym_plan_semanal','gym_peso_corporal','gym_descarga','gym_memoria','gym_chat','gym_favoritas','gym_medidas','gym_logros'];
 
 function clearLocalGymData() {
     GYM_CLAVES_DATOS.forEach(k => localStorage.removeItem(k));
@@ -13967,6 +14622,7 @@ async function loadGymUserData(name) {
         if (d.gym_chat)            localStorage.setItem('gym_chat',           JSON.stringify(d.gym_chat));
         if (d.gym_favoritas)       localStorage.setItem('gym_favoritas',      JSON.stringify(d.gym_favoritas));
         if (d.gym_medidas)         localStorage.setItem('gym_medidas',        JSON.stringify(d.gym_medidas));
+        if (d.gym_logros)          localStorage.setItem('gym_logros',         JSON.stringify(d.gym_logros));
         _chatDe = null; // el chat en pantalla se vuelve a leer del perfil cargado
         // La API Key de Groq ya no se guarda en la nube (cualquiera con el nombre
         // de usuario podía leerla). Se queda solo en este navegador.
@@ -14011,6 +14667,7 @@ async function syncGymUser() {
             gym_chat:           JSON.parse(localStorage.getItem('gym_chat')           || 'null'),
             gym_favoritas:      JSON.parse(localStorage.getItem('gym_favoritas')      || '[]'),
             gym_medidas:        JSON.parse(localStorage.getItem('gym_medidas')        || '[]'),
+            gym_logros:         JSON.parse(localStorage.getItem('gym_logros')         || 'null'),
             gym_groq_key:       undefined, // borra de la nube la clave que se subía antes
             _publico:           actividadPublica(), // solo si el usuario ha decidido compartirla
         };
@@ -14268,6 +14925,7 @@ try {
 </div>
 
 <!-- ===================== CHAT FLOTANTE ===================== -->
+<div id="cfp-fondo" onclick="toggleChatFlotante()"></div>
 <div id="chat-flotante">
     <div id="cfp" class="cfp cfp-cerrado">
         <div class="cfp-header">
@@ -14278,7 +14936,7 @@ try {
                     <div class="cfp-subtitulo">Siempre disponible</div>
                 </div>
             </div>
-            <button class="cfp-cerrar-btn" onclick="toggleChatFlotante()" title="Cerrar">✕</button>
+            <button class="cfp-cerrar-btn" onclick="toggleChatFlotante()" title="Cerrar el chat">✕ Cerrar</button>
         </div>
         <div class="cfp-mensajes" id="cfp-mensajes"></div>
         <div class="cfp-input-area">
