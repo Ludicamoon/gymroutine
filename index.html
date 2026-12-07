@@ -1107,6 +1107,7 @@
         .gps-aviso { font-size: 0.85rem; line-height: 1.4; padding: 10px 12px; border-radius: 12px; margin-bottom: 14px; background: rgba(255,152,0,0.12); border: 1px solid rgba(255,152,0,0.35); }
         .gps-numeros { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; }
         .gps-numeros div { display: flex; flex-direction: column; align-items: center; }
+        .gps-distancia { font-size: 3.2rem; font-weight: 900; line-height: 1; color: #ff8a65; font-variant-numeric: tabular-nums; }
         .gps-numeros b { font-size: 2rem; font-weight: 900; font-variant-numeric: tabular-nums; }
         .gps-numeros span { font-size: 0.75rem; color: #bbb; }
         .gps-senal { font-size: 0.8rem; color: #bbb; text-align: center; }
@@ -3624,7 +3625,7 @@
         <button class="btn-generar" onclick="generarRutina()">Generar rutina →</button>
         <button class="btn-chat-entrenar" onclick="mostrarChat()">💬 Pregunta a tu entrenador</button>
         <button class="btn-chat-entrenar" onclick="mostrarFotoEntreno()">📷 Apuntar un entreno que ya hiciste</button>
-        <button class="btn-chat-entrenar" onclick="mostrarGPS()">🏃 Salir a correr o en bici (GPS)</button>
+        <button class="btn-chat-entrenar" onclick="mostrarGPS()">🏃 Correr, bici o caminar (GPS)</button>
         <div class="error" id="error">Por favor, completa todas las opciones antes de continuar.</div>
         <div class="error-ia" id="error-ia"></div>
 
@@ -3808,13 +3809,13 @@
     <!-- ===================== PANTALLA TEMPORIZADORES ===================== -->
     <div id="pantalla-gps" style="display:none">
         <button class="gps-volver" onclick="mostrarTemporizadores()">← Temporizadores</button>
-        <h2 class="tz-titulo">🛰 Running y bici con GPS</h2>
+        <h2 class="tz-titulo">🛰 Running, bici y caminar con GPS</h2>
         <div id="gps-contenido"></div>
     </div>
 
     <div id="pantalla-temporizadores" style="display:none">
         <h2 class="tz-titulo">⏱ Temporizadores</h2>
-        <button class="gps-entrada" onclick="mostrarGPS()">🏃 🚴 Running y bici con GPS<span>Tiempo, km y ritmo; se apunta en tu historial</span></button>
+        <button class="gps-entrada" onclick="mostrarGPS()">🏃 🚴 🥾 Running, bici y caminar con GPS<span>Tiempo, distancia y ritmo; se apunta en tu historial</span></button>
         <div class="tz-modos" id="tz-modos">
             <button data-modo="cronometro" class="activo">Cronómetro</button>
             <button data-modo="cuenta">Cuenta atrás</button>
@@ -11510,14 +11511,33 @@ document.addEventListener('visibilitychange', () => {
 // (se pide con mantenerPantallaEncendida('gps')). Lo que va en marcha se guarda en
 // gym_gps_en_curso para no perderlo si el móvil cierra la app.
 const GPS_KEY = 'gym_gps_en_curso';
-const GPS_PRECISION_MAX = 35;   // metros: los puntos peores no cuentan
-const GPS_VEL_MAX = { running: 9, bici: 25 };  // m/s: saltos imposibles del GPS
-const GPS_TIPOS = { running: { nombre: 'Running', ico: '🏃' }, bici: { nombre: 'Bici', ico: '🚴' } };
+const GPS_PRECISION_MAX = 50;   // metros: los puntos peores no cuentan
+const GPS_VEL_MAX = { running: 9, bici: 25, caminar: 4 };  // m/s: saltos imposibles del GPS
+const GPS_TIPOS = {
+    running: { nombre: 'Running', boton: 'Running', ico: '🏃', haciendo: 'corres', empezar: 'Empezamos. Buen ritmo.' },
+    bici: { nombre: 'Bici', boton: 'Bici', ico: '🚴', haciendo: 'pedaleas', empezar: 'Empezamos. Buena ruta.' },
+    caminar: { nombre: 'Senderismo', boton: 'Caminar / Senderismo', ico: '🥾', haciendo: 'caminas', empezar: 'Empezamos. Buena caminata.' },
+};
+// En bici y caminando se ve la velocidad (km/h); corriendo, el ritmo (min/km)
+const _gpsEnKmh = (tipo = _gps.tipo) => tipo !== 'running';
 const _gps = {
     tipo: 'running', estado: 'parado', // parado | corriendo | pausado | fin
     inicio: 0, acumMs: 0, desde: 0, metros: 0, ultimo: null, ruta: [], kms: [], precision: null,
     watch: null, reloj: null, ocultoDesde: 0, huecoMs: 0, sinSenal: false,
+    vel: 0, ultimoT: 0, mostrado: 0, // para la distancia en directo entre señales del GPS
 };
+// Distancia en pantalla: lo medido + lo que lleva recorrido desde la última señal a su
+// velocidad (como mucho 10 s). Nunca va hacia atrás; lo guardado es solo lo medido.
+function _gpsMetrosVista() {
+    let est = _gps.metros;
+    if (_gps.estado === 'corriendo' && _gps.ultimoT && _gps.vel > 0.3) {
+        est += _gps.vel * Math.min(10, (Date.now() - _gps.ultimoT) / 1000);
+    }
+    _gps.mostrado = Math.max(_gps.mostrado || 0, est);
+    return _gps.mostrado;
+}
+// "350 m" hasta el primer km; después "1,25 km"
+const _gpsFmtDist = m => m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(2).replace('.', ',')} km`;
 
 function _gpsDistancia(a, b) {
     const R = 6371000, rad = x => x * Math.PI / 180;
@@ -11533,13 +11553,13 @@ const _gpsFmtTiempo = ms => {
 const _gpsFmtKm = m => (m / 1000).toFixed(2).replace('.', ',');
 // Ritmo en min/km ("5:23") o velocidad en km/h, según el deporte
 function _gpsRitmo(ms, metros, tipo = _gps.tipo) {
-    if (metros < 50 || ms < 10000) return tipo === 'bici' ? '0,0' : '--:--';
-    if (tipo === 'bici') return ((metros / 1000) / (ms / 3600000)).toFixed(1).replace('.', ',');
+    if (metros < 50 || ms < 10000) return _gpsEnKmh(tipo) ? '0,0' : '--:--';
+    if (_gpsEnKmh(tipo)) return ((metros / 1000) / (ms / 3600000)).toFixed(1).replace('.', ',');
     const sPorKm = (ms / 1000) / (metros / 1000);
     if (sPorKm > 3600) return '--:--';
     return `${Math.floor(sPorKm / 60)}:${String(Math.round(sPorKm % 60)).padStart(2, '0')}`.replace(/:60$/, ':59');
 }
-const _gpsUnidad = (tipo = _gps.tipo) => tipo === 'bici' ? 'km/h' : 'min/km';
+const _gpsUnidad = (tipo = _gps.tipo) => _gpsEnKmh(tipo) ? 'km/h' : 'min/km';
 
 function _gpsGuardarEstado() {
     if (_gps.estado === 'parado') { try { localStorage.removeItem(GPS_KEY); } catch {} return; }
@@ -11595,7 +11615,7 @@ function _gpsPararWatch() {
 }
 function _gpsEmpezarReloj() {
     clearInterval(_gps.reloj);
-    _gps.reloj = setInterval(() => { gpsRender(true); }, 1000);
+    _gps.reloj = setInterval(() => { gpsRender(true); }, 500);
 }
 
 function _gpsPunto(pos) {
@@ -11609,11 +11629,16 @@ function _gpsPunto(pos) {
     const d = _gpsDistancia(_gps.ultimo, p);
     const dt = Math.max(1, (p.t - _gps.ultimo.t) / 1000);
     // Movimientos pequeños son "ruido" del GPS; saltos imposibles, errores
-    if (d < Math.max(4, c.accuracy / 3)) return;
+    if (d < Math.max(4, c.accuracy / 3)) {
+        if (dt > 6) _gps.vel *= 0.5; // parado: deja de sumar en pantalla
+        return;
+    }
     if (d / dt > GPS_VEL_MAX[_gps.tipo]) { _gps.ultimo = p; return; }
     const antes = _gps.metros;
     _gps.metros += d;
     _gps.ultimo = p;
+    _gps.vel = _gps.vel ? _gps.vel * 0.6 + (d / dt) * 0.4 : d / dt;
+    _gps.ultimoT = Date.now();
     _gps.ruta.push([p.lat, p.lon]);
     // Cada km: tiempo de ese km y aviso con voz
     const kmAntes = Math.floor(antes / 1000), kmAhora = Math.floor(_gps.metros / 1000);
@@ -11622,7 +11647,7 @@ function _gpsPunto(pos) {
         const previo = _gps.kms.length ? _gps.kms[_gps.kms.length - 1].total : 0;
         _gps.kms.push({ km: kmAhora, ms: total - previo, total });
         const ms = total - previo, min = Math.floor(ms / 60000), seg = Math.round((ms % 60000) / 1000);
-        hablar(_gps.tipo === 'bici'
+        hablar(_gpsEnKmh()
             ? `Kilómetro ${kmAhora}. Vas a ${_gpsRitmo(total, _gps.metros).replace(',', ' coma ')} kilómetros por hora.`
             : `Kilómetro ${kmAhora}, en ${min} minutos${seg ? ` y ${seg} segundos` : ''}.`);
     }
@@ -11642,12 +11667,12 @@ function _gpsError(e) {
 function gpsEmpezar() {
     if (!navigator.geolocation) { alert('Este navegador no tiene GPS.'); return; }
     _prepararAudio && _prepararAudio();
-    Object.assign(_gps, { estado: 'corriendo', inicio: Date.now(), acumMs: 0, desde: Date.now(), metros: 0, ultimo: null,
+    Object.assign(_gps, { estado: 'corriendo', inicio: Date.now(), acumMs: 0, desde: Date.now(), metros: 0, ultimo: null, vel: 0, ultimoT: 0, mostrado: 0,
         ruta: [], kms: [], huecoMs: 0, permisoDenegado: false });
     _gpsEmpezarWatch();
     _gpsEmpezarReloj();
     mantenerPantallaEncendida('gps');
-    hablar(_gps.tipo === 'bici' ? 'Empezamos. Buena ruta.' : 'Empezamos. Buen ritmo.');
+    hablar(GPS_TIPOS[_gps.tipo].empezar);
     _gpsGuardarEstado();
     gpsRender();
 }
@@ -11656,6 +11681,7 @@ function gpsPausar() {
         _gps.acumMs += Date.now() - _gps.desde;
         _gps.estado = 'pausado';
         _gps.ultimo = null; // al seguir no se suma el camino hecho en pausa
+        _gps.vel = 0; _gps.ultimoT = 0; _gps.mostrado = _gps.metros;
         hablar('Pausa.');
     } else if (_gps.estado === 'pausado') {
         _gps.desde = Date.now();
@@ -11733,7 +11759,7 @@ function gpsRender(soloNumeros = false) {
     const enMarcha = en === 'corriendo' || en === 'pausado';
     if (soloNumeros && enMarcha && document.getElementById('gps-tiempo')) {
         document.getElementById('gps-tiempo').textContent = _gpsFmtTiempo(ms);
-        document.getElementById('gps-km').textContent = _gpsFmtKm(_gps.metros);
+        document.getElementById('gps-km').textContent = _gpsFmtDist(_gpsMetrosVista());
         document.getElementById('gps-ritmo').textContent = _gpsRitmo(ms, _gps.metros);
         document.getElementById('gps-senal').innerHTML = _gpsTextoSenal();
         return;
@@ -11742,9 +11768,9 @@ function gpsRender(soloNumeros = false) {
     if (en === 'parado') {
         caja.innerHTML = `
             <div class="tz-modos">
-                ${Object.entries(GPS_TIPOS).map(([k, v]) => `<button class="${k === _gps.tipo ? 'activo' : ''}" onclick="gpsElegirTipo('${k}')">${v.ico} ${v.nombre}</button>`).join('')}
+                ${Object.entries(GPS_TIPOS).map(([k, v]) => `<button class="${k === _gps.tipo ? 'activo' : ''}" onclick="gpsElegirTipo('${k}')">${v.ico} ${v.boton}</button>`).join('')}
             </div>
-            <div class="gps-aviso">📱 Deja la app <b>abierta y con la pantalla encendida</b> mientras ${_gps.tipo === 'bici' ? 'pedaleas' : 'corres'} (puedes bajar el brillo). Si la bloqueas o cambias de app, el móvil deja de dar el GPS a la app y esa parte no cuenta km. La primera vez te pedirá permiso para usar tu ubicación: dale a «Permitir».</div>
+            <div class="gps-aviso">📱 Deja la app <b>abierta y con la pantalla encendida</b> mientras ${t.haciendo} (puedes bajar el brillo). Si la bloqueas o cambias de app, el móvil deja de dar el GPS a la app y esa parte no cuenta km. La primera vez te pedirá permiso para usar tu ubicación: dale a «Permitir».</div>
             <div class="tz-reloj">
                 <div class="tz-fase">${t.ico} ${t.nombre.toUpperCase()}</div>
                 <div class="tz-tiempo">00:00</div>
@@ -11777,8 +11803,8 @@ function gpsRender(soloNumeros = false) {
         <div class="tz-reloj ${en === 'pausado' ? 'prep' : 'trabajo'}">
             <div class="tz-fase">${t.ico} ${en === 'pausado' ? 'EN PAUSA' : t.nombre.toUpperCase()}</div>
             <div class="tz-tiempo" id="gps-tiempo">${_gpsFmtTiempo(ms)}</div>
+            <div class="gps-distancia" id="gps-km">${_gpsFmtDist(_gpsMetrosVista())}</div>
             <div class="gps-numeros">
-                <div><b id="gps-km">${_gpsFmtKm(_gps.metros)}</b><span>km</span></div>
                 <div><b id="gps-ritmo">${_gpsRitmo(ms, _gps.metros)}</b><span>${_gpsUnidad()} (media)</span></div>
             </div>
             <div class="gps-senal" id="gps-senal">${_gpsTextoSenal()}</div>
@@ -11801,14 +11827,14 @@ function _gpsTextoSenal() {
 function _gpsHtmlKms() {
     if (!_gps.kms.length) return '';
     return `<div class="tz-vueltas">${_gps.kms.slice().reverse().map(k =>
-        `<div><span>Km ${k.km}</span><span>${_gpsFmtTiempo(k.ms)}${_gps.tipo === 'bici' ? ` · ${(3600000 / k.ms).toFixed(1).replace('.', ',')} km/h` : ''}</span></div>`).join('')}</div>`;
+        `<div><span>Km ${k.km}</span><span>${_gpsFmtTiempo(k.ms)}${_gpsEnKmh() ? ` · ${(3600000 / k.ms).toFixed(1).replace('.', ',')} km/h` : ''}</span></div>`).join('')}</div>`;
 }
 // Las últimas salidas con GPS de este usuario
 function _gpsHtmlUltimas() {
     const lista = cargarMemoria().actividades.filter(a => a.gps).slice(-5).reverse();
     if (!lista.length) return '';
     return `<div class="gps-ultimas"><div class="gps-ultimas-tit">Tus últimas salidas</div>${lista.map(a =>
-        `<div>${a.tipo === 'Bici' ? '🚴' : '🏃'} <b>${a.fecha}</b> · ${escaparHTML(a.texto.replace(/^\S+ con GPS: /, ''))}</div>`).join('')}</div>`;
+        `<div>${(Object.values(GPS_TIPOS).find(x => x.nombre === a.tipo) || GPS_TIPOS.running).ico} <b>${a.fecha}</b> · ${escaparHTML(a.texto.replace(/^\S+ con GPS: /, ''))}</div>`).join('')}</div>`;
 }
 // Al volver a la app: el rato fuera no tuvo GPS
 document.addEventListener('visibilitychange', () => {
