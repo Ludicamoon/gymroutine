@@ -931,6 +931,27 @@
         .st-rir .chip.activo, .mg-rir .chip.activo { background: #ff5722; border-color: #ff5722; color: white; }
         .btn-hecho { padding: 10px; border-radius: 10px; border: 2px solid #ccc; background: white; font-weight: 800; cursor: pointer; }
         .btn-hecho.activo { background: #2e7d32; border-color: #2e7d32; color: white; }
+        .st-cal-tit { font-size: 0.76rem; font-weight: 800; color: #e65100; margin: 4px 2px 0; }
+        .st-cal-tit small { font-weight: 500; color: #999; }
+        .st-fila.calent { background: #fff8f2; }
+        .st-fila.calent .st-n { color: #e65100; font-size: 0.85rem; }
+        .st-cal-dato { text-align: center; font-weight: 800; color: #555; }
+        .st-fila.calent.hecha { background: #e8f5e9; }
+        .discos-linea { margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: #f4f6fa; font-size: 0.85rem; color: #333; line-height: 1.4; }
+        .discos-linea small { color: #888; }
+        .discos-etiqueta { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #888; margin-bottom: 2px; }
+        .st-fila.calent { cursor: pointer; }
+        .discos-aviso { margin-top: 4px; font-size: 0.78rem; color: #b26a00; }
+        .barra-svg { display: block; width: 100%; max-width: 320px; height: 82px; margin-top: 6px; }
+        .barra-svg .barra-num { font-size: 10px; font-weight: 800; fill: #666; }
+        .barra-svg .barra-eje { fill: #9aa0a6; } .barra-svg .barra-tope { fill: #5f6368; }
+        #mg-contenido .discos-linea { text-align: left; margin: 12px 0 14px; background: rgba(255,255,255,0.07); color: #eee; }
+        #mg-contenido .discos-linea small, #mg-contenido .discos-etiqueta { color: #aaa; }
+        #mg-contenido .barra-svg .barra-num { fill: #bbb; }
+        #mg-contenido .discos-aviso { color: #ffcc80; }
+        .discos-elegir { display: flex; flex-wrap: wrap; gap: 8px; }
+        .disco-btn { width: 54px; height: 54px; border-radius: 50%; border: 3px solid #ddd; background: #fff; font-weight: 900; font-size: 0.85rem; cursor: pointer; color: #999; font-family: inherit; }
+        .disco-btn.activo { border-color: var(--disco); background: color-mix(in srgb, var(--disco) 18%, white); color: #222; box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--disco) 45%, white); }
         .circuito-kg { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
         .circuito-kg input { width: 80px; padding: 6px; border-radius: 8px; border: 2px solid #444; text-align: center; }
         .rutina-ayuda { font-size: 0.82rem; color: #666; text-align: center; margin-bottom: 12px; }
@@ -3135,6 +3156,9 @@
             :root:not([data-tema="claro"]) .ac-amarillo { --ac: #ffd54f; --ac-bg: #3a3014; } :root:not([data-tema="claro"]) .ac-rosa { --ac: #f48fb1; --ac-bg: #3d1a29; }
             :root:not([data-tema="claro"]) .ac-gris { --ac: #c0c0c0; --ac-bg: #2c2c30; } :root:not([data-tema="claro"]) .ac-rojo { --ac: #ef9a9a; --ac-bg: #3d1c1c; }
             :root:not([data-tema="claro"]) .acord-grupo-titulo { color: #777; }
+            :root:not([data-tema="claro"]) .st-fila.calent { background: #2a1f17; } :root:not([data-tema="claro"]) .st-fila.calent.hecha { background: #1b3320; } :root:not([data-tema="claro"]) .st-cal-dato { color: #d0d0d0; }
+            :root:not([data-tema="claro"]) .st-cal-tit { color: #ffab73; } :root:not([data-tema="claro"]) .discos-linea { background: #22252b; color: #e0e0e0; } :root:not([data-tema="claro"]) .discos-aviso { color: #ffcc80; } :root:not([data-tema="claro"]) .barra-svg .barra-num { fill: #bbb; }
+            :root:not([data-tema="claro"]) .disco-btn { background: #1c1c1e; border-color: #3a3a3e; color: #777; } :root:not([data-tema="claro"]) .disco-btn.activo { background: color-mix(in srgb, var(--disco) 25%, #1c1c1e); color: #f0f0f0; box-shadow: none; border-color: var(--disco); }
             :root:not([data-tema="claro"]) .ruta-card { background: #1c1c1e; border-color: #2c2c30; color: #ececec; box-shadow: none; }
             :root:not([data-tema="claro"]) .ruta-datos div { background: #26262a; } :root:not([data-tema="claro"]) .ruta-datos span { color: #a6a6a6; } :root:not([data-tema="claro"]) .ruta-datos div:first-child b { color: #ff8a65; }
             :root:not([data-tema="claro"]) .ruta-extra span { background: #3a2219; color: #ffab91; } :root:not([data-tema="claro"]) .ruta-botones a { background: #1c1c1e; color: #8ab4f8; border-color: #2a3c5a; }
@@ -3417,6 +3441,9 @@
         :root[data-tema="oscuro"] .ac-amarillo { --ac: #ffd54f; --ac-bg: #3a3014; } :root[data-tema="oscuro"] .ac-rosa { --ac: #f48fb1; --ac-bg: #3d1a29; }
         :root[data-tema="oscuro"] .ac-gris { --ac: #c0c0c0; --ac-bg: #2c2c30; } :root[data-tema="oscuro"] .ac-rojo { --ac: #ef9a9a; --ac-bg: #3d1c1c; }
         :root[data-tema="oscuro"] .acord-grupo-titulo { color: #777; }
+        :root[data-tema="oscuro"] .st-fila.calent { background: #2a1f17; } :root[data-tema="oscuro"] .st-fila.calent.hecha { background: #1b3320; } :root[data-tema="oscuro"] .st-cal-dato { color: #d0d0d0; }
+        :root[data-tema="oscuro"] .st-cal-tit { color: #ffab73; } :root[data-tema="oscuro"] .discos-linea { background: #22252b; color: #e0e0e0; } :root[data-tema="oscuro"] .discos-aviso { color: #ffcc80; } :root[data-tema="oscuro"] .barra-svg .barra-num { fill: #bbb; }
+        :root[data-tema="oscuro"] .disco-btn { background: #1c1c1e; border-color: #3a3a3e; color: #777; } :root[data-tema="oscuro"] .disco-btn.activo { background: color-mix(in srgb, var(--disco) 25%, #1c1c1e); color: #f0f0f0; box-shadow: none; border-color: var(--disco); }
         :root[data-tema="oscuro"] .ruta-card { background: #1c1c1e; border-color: #2c2c30; color: #ececec; box-shadow: none; }
         :root[data-tema="oscuro"] .ruta-datos div { background: #26262a; } :root[data-tema="oscuro"] .ruta-datos span { color: #a6a6a6; } :root[data-tema="oscuro"] .ruta-datos div:first-child b { color: #ff8a65; }
         :root[data-tema="oscuro"] .ruta-extra span { background: #3a2219; color: #ffab91; } :root[data-tema="oscuro"] .ruta-botones a { background: #1c1c1e; color: #8ab4f8; border-color: #2a3c5a; }
@@ -3720,6 +3747,26 @@
             <div id="instalar-contenido"></div>
         </div>
 
+            </div>
+        </details>
+
+        <details class="acord ac-rojo" id="acord-p-barra">
+            <summary><span class="acord-ico">🏋️</span><span class="acord-txt"><span class="acord-tit"><b>Barra, discos y calentamiento</b><span class="acord-badge" id="badge-p-barra"></span></span><small>Para que la app te diga qué discos poner y cómo calentar antes de lo pesado</small></span><span class="acord-flecha" aria-hidden="true"></span></summary>
+            <div class="acord-cuerpo">
+                <div class="card">
+                    <div class="card-label">¿Cuánto pesa tu barra?</div>
+                    <div class="btn-group" id="barra-botones"></div>
+                    <p class="perfil-nota" style="font-size:0.8rem;margin-top:8px">La normal (olímpica) pesa 20 kg; la de mujer, 15 kg. La barra Z la reconoce sola (10 kg).</p>
+                </div>
+                <div class="card">
+                    <div class="card-label">Discos que hay <span class="opcional">(toca para quitar o poner)</span></div>
+                    <div class="discos-elegir" id="discos-botones"></div>
+                </div>
+                <div class="card">
+                    <div class="card-label">Series de calentamiento</div>
+                    <div class="btn-group" id="aprox-botones"></div>
+                    <p class="perfil-nota" style="font-size:0.8rem;margin-top:8px">Antes del primer ejercicio pesado con barra de cada músculo, unas series suaves subiendo de peso (barra sola, ~55 %, ~75 %…). No cuentan para tus marcas ni tus kilos.</p>
+                </div>
             </div>
         </details>
 
@@ -4347,6 +4394,10 @@ function guardarPerfil() {
         nivel: _perfilSel.nivel, objetivos: [..._perfilSel.objetivos], objetivoTipo: _perfilSel.objetivos[0],
         diasSemana: parseInt(_perfilSel.diasSemana) || null,
         compartirActividad: !!anterior.compartirActividad,
+        // Barra, discos y calentamiento: se cambian en su propia tarjeta (se guardan solos)
+        ...(anterior.barraKg ? { barraKg: anterior.barraKg } : {}),
+        ...(anterior.discos ? { discos: anterior.discos } : {}),
+        ...(anterior.aproximacion ? { aproximacion: anterior.aproximacion } : {}),
         lugares,
         // Compatibilidad con versiones anteriores de la app (un solo sitio)
         lugar: lugares.length > 1 ? 'mezcla' : lugares[0],
@@ -4684,9 +4735,39 @@ function mostrarPerfil() {
     if (document.getElementById('perfil-pesas-kg')) document.getElementById('perfil-pesas-kg').remove();
     if (document.getElementById('perfil-material-otro')) document.getElementById('perfil-material-otro').remove();
     renderizarMaterialPerfil();
+    renderizarAjustesBarra();
     actualizarBadgesPerfil();
 
     window.scrollTo(0, 0);
+}
+
+// Tarjeta "Barra, discos y calentamiento" del Perfil: se guarda sola al tocar
+function guardarAjusteBarra(cambios) {
+    const perfil = cargarPerfil();
+    if (!perfil) return;
+    Object.assign(perfil, cambios);
+    localStorage.setItem('gym_perfil', JSON.stringify(perfil));
+    scheduleSyncGym();
+    renderizarAjustesBarra();
+    actualizarBadgesPerfil();
+}
+function renderizarAjustesBarra() {
+    const a = ajustesBarra();
+    const b = document.getElementById('barra-botones');
+    if (!b) return;
+    b.innerHTML = [20, 15, 10].map(kg => `<button class="btn-op${a.barra === kg ? ' activo' : ''}" onclick="guardarAjusteBarra({ barraKg: ${kg} })">${kg} kg</button>`).join('');
+    document.getElementById('discos-botones').innerHTML = DISCOS_TODOS.map(d => {
+        const si = a.discos.includes(d);
+        return `<button class="disco-btn${si ? ' activo' : ''}" style="--disco:${DISCO_COLOR[d]}" onclick="cambiarDisco(${d})">${_fmtKg(d)}</button>`;
+    }).join('');
+    document.getElementById('aprox-botones').innerHTML = `<button class="btn-op${a.aproximacion ? ' activo' : ''}" onclick="guardarAjusteBarra({ aproximacion: 'si' })">🔥 Sí, ponerlas</button>
+        <button class="btn-op${a.aproximacion ? '' : ' activo'}" onclick="guardarAjusteBarra({ aproximacion: 'no' })">No, gracias</button>`;
+}
+function cambiarDisco(d) {
+    const a = ajustesBarra();
+    const lista = a.discos.includes(d) ? a.discos.filter(x => x !== d) : [...a.discos, d];
+    if (!lista.length) { avisoRapido('Deja al menos un disco'); return; }
+    guardarAjusteBarra({ discos: lista.sort((x, y) => y - x) });
 }
 
 // El dato pequeño de cada acordeón del Perfil (lo guardado, no lo que se está escribiendo)
@@ -4703,6 +4784,8 @@ function actualizarBadgesPerfil() {
     const nNotas = (cargarMemoria().notas || []).length;
     pon('badge-p-memoria', nNotas ? `${nNotas} ${nNotas === 1 ? 'nota' : 'notas'}` : '');
     pon('badge-p-cuenta', _currentGymUser || '');
+    const ab = ajustesBarra(perfil);
+    pon('badge-p-barra', `Barra ${ab.barra} kg${ab.aproximacion ? ' · 🔥' : ''}`);
 }
 
 function mostrarFormulario() {
@@ -8319,8 +8402,8 @@ function textoAnterior(ej, i) {
     const h = ultimaVezEjercicio(ej.nombre);
     if (!h) return '—';
     const sh = h.seriesHechas && (h.seriesHechas[i] || h.seriesHechas[h.seriesHechas.length - 1]);
-    if (sh) return `${sh.kg ? sh.kg + '×' : ''}${sh.reps || '?'}`;
-    return `${h.pesoUsado}×${h.repsHechas || '?'}`;
+    if (sh) return `${sh.kg ? _fmtKg(_num(sh.kg)) + '×' : ''}${sh.reps || '?'}`;
+    return `${_fmtKg(_num(h.pesoUsado))}×${h.repsHechas || '?'}`;
 }
 
 // Aviso que aparece unos segundos arriba (récords, etc.)
@@ -8350,13 +8433,159 @@ function comprobarRecord(ej, kg) {
 // Tabla de series dentro de la tarjeta: Serie · Anterior · kg · Reps · ✓
 const esDePrincipal = ej => (sesionActual.ejercicios || []).some(e => e.nombre === ej.nombre);
 
+// ===================== DISCOS Y SERIES DE CALENTAMIENTO =====================
+// Calculadora de discos: qué poner en cada lado de la barra para un peso. Y series de
+// calentamiento (aproximación) antes del primer ejercicio pesado con barra de cada músculo.
+// Se guardan aparte (registroSeries[nombre].calent) y no cuentan para nada: ni récords, ni
+// kilos movidos, ni series de la semana. Ajustes en el perfil: barraKg, discos, aproximacion.
+const DISCOS_TODOS = [25, 20, 15, 10, 5, 2.5, 1.25, 0.5];
+const DISCOS_POR_DEFECTO = [25, 20, 15, 10, 5, 2.5, 1.25];
+const DISCO_COLOR = { 25: '#d32f2f', 20: '#1565c0', 15: '#f9a825', 10: '#2e7d32', 5: '#b0bec5', 2.5: '#c62828', 1.25: '#9e9e9e', 0.5: '#bdbdbd' };
+const DESCANSO_CALENTAMIENTO = 45;
+const _fmtKg = n => String(Math.round(n * 100) / 100).replace('.', ',');
+
+function ajustesBarra(perfil = cargarPerfil() || {}) {
+    const discos = Array.isArray(perfil.discos) && perfil.discos.length ? perfil.discos.map(Number).filter(d => DISCOS_TODOS.includes(d)) : DISCOS_POR_DEFECTO;
+    return { barra: parseFloat(perfil.barraKg) > 0 ? parseFloat(perfil.barraKg) : 20, discos: discos.sort((a, b) => b - a), aproximacion: perfil.aproximacion !== 'no' };
+}
+
+// ¿Se hace con barra y discos? (no la barra de dominadas ni las máquinas)
+const _NO_BARRA = /mancuern|maquina|smith|multipower|kettlebell|goblet|polea|corporal|bulgar|goma|trx|dominad|barra fija|paralela|jalon|landmine|hack|prensa|sin peso|disco\b/;
+function esDeBarra(ej) {
+    const n = _sinAcentos(ej && ej.nombre);
+    if (!n || _NO_BARRA.test(n)) return false;
+    return /\bbarra\b|barbell/.test(n) || /press (de )?banca|sentadilla|peso muerto|press militar|remo pendlay|hip thrust|buenos dias|power clean|cargada|arrancada|envion/.test(n);
+}
+// La barra de ese ejercicio: la Z pesa menos
+function pesoBarraDe(ej) {
+    const n = _sinAcentos(ej && ej.nombre);
+    if (/barra z\b|barra ez|\bez\b/.test(n)) return 10;
+    return ajustesBarra().barra;
+}
+
+// Discos de cada lado para un peso total (de mayor a menor). Si no sale exacto, da el más cercano.
+function calcularDiscos(total, barra, discos) {
+    const porLado = (total - barra) / 2;
+    if (!(total > 0)) return null;
+    if (porLado < -0.001) return { lado: [], exacto: false, menos: true, barra };
+    let resto = Math.round(porLado * 100) / 100;
+    const lado = [];
+    discos.forEach(d => { while (resto >= d - 0.001) { lado.push(d); resto = Math.round((resto - d) * 100) / 100; } });
+    const real = barra + 2 * lado.reduce((a, b) => a + b, 0);
+    const exacto = resto < 0.01;
+    const minimo = discos[discos.length - 1] || 1.25;
+    return { lado, exacto, real, arriba: exacto ? real : real + 2 * minimo, barra };
+}
+// Peso que se puede poner con esos discos, el más cercano por debajo
+function pesoPosible(kg, barra, discos) {
+    const c = calcularDiscos(kg, barra, discos);
+    return c && !c.menos ? c.real : barra;
+}
+
+// Dibujo de la barra con los discos de un lado (el otro es igual)
+function svgBarra(lado) {
+    let x = 46, svg = '';
+    lado.forEach(d => {
+        const h = d >= 15 ? 64 : d >= 10 ? 56 : d >= 5 ? 42 : d >= 2.5 ? 32 : 24, w = d >= 15 ? 15 : d >= 5 ? 12 : 9;
+        svg += `<rect x="${x}" y="${35 - h / 2}" width="${w}" height="${h}" rx="3" fill="${DISCO_COLOR[d] || '#999'}" stroke="rgba(0,0,0,0.3)"/>`
+            + `<text x="${x + w / 2}" y="${35 + h / 2 + 11}" text-anchor="middle" class="barra-num">${_fmtKg(d)}</text>`;
+        x += w + 3;
+    });
+    const fin = Math.max(200, x + 40);
+    return `<svg class="barra-svg" viewBox="0 0 ${fin} 82" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
+        <rect x="0" y="31" width="${fin}" height="8" rx="4" class="barra-eje"/>
+        <rect x="32" y="22" width="12" height="26" rx="3" class="barra-tope"/>${svg}</svg>`;
+}
+
+// Línea "Discos por lado" para un ejercicio y un peso (HTML)
+function htmlDiscos(ej, kg, etiqueta = '') {
+    kg = _num(kg);
+    if (!esDeBarra(ej) || !(kg > 0)) return '';
+    const { discos } = ajustesBarra(), barra = pesoBarraDe(ej);
+    const c = calcularDiscos(kg, barra, discos);
+    if (!c) return '';
+    if (c.menos) return `<div class="discos-linea"><b>🏋️ ${_fmtKg(kg)} kg</b> es menos que la barra sola (${_fmtKg(barra)} kg)</div>`;
+    const texto = c.lado.length ? c.lado.map(_fmtKg).join(' + ') : 'nada, solo la barra';
+    return `<div class="discos-linea">
+        ${etiqueta ? `<div class="discos-etiqueta">${etiqueta}</div>` : ''}
+        <div><b>🏋️ ${_fmtKg(c.exacto ? kg : c.real)} kg:</b> en cada lado <b>${texto}</b> <small>(barra de ${_fmtKg(barra)} kg)</small></div>
+        ${c.lado.length ? svgBarra(c.lado) : ''}
+        ${c.exacto ? '' : `<div class="discos-aviso">Con tus discos no sale ${_fmtKg(kg)} kg exacto: pon ${_fmtKg(c.real)} o ${_fmtKg(c.arriba)} kg.</div>`}
+    </div>`;
+}
+
+// Series de calentamiento para un peso de trabajo: barra sola y subiendo hasta cerca del peso
+function seriesCalentamiento(kgTrabajo, barra, discos) {
+    const W = _num(kgTrabajo);
+    if (!(W >= barra + 20)) return [];
+    const plan = [[barra, 10]];
+    if (W >= 50) plan.push([W * 0.55, 5]);
+    if (W >= 70) plan.push([W * 0.75, 3]);
+    if (W >= 110) plan.push([W * 0.88, 1]);
+    const out = [];
+    plan.forEach(([kg, reps]) => {
+        const k = Math.max(barra, pesoPosible(kg, barra, discos));
+        if (k < W - 0.01 && !out.some(s => Math.abs(s.kg - k) < 0.01)) out.push({ kg: k, reps });
+    });
+    return out;
+}
+
+// ¿Lleva calentamiento este ejercicio? El primero con barra y peso de cada músculo
+function llevaCalentamiento(ej) {
+    if (!ajustesBarra().aproximacion || !esDePrincipal(ej) || tipoBloque(ej) !== 'normal' || !esDeBarra(ej)) return false;
+    const grupo = normalizarGrupo(ej.grupo_muscular);
+    const primero = (sesionActual.ejercicios || []).find(e => tipoBloque(e) === 'normal' && esDeBarra(e) && normalizarGrupo(e.grupo_muscular) === grupo);
+    return !!primero && primero.nombre === ej.nombre;
+}
+// Las series de calentamiento del registro (se rehacen con el peso de la 1.ª serie
+// mientras no se haya marcado ninguna)
+function calentDe(ej) {
+    const r = regEj(ej);
+    if (!llevaCalentamiento(ej)) return [];
+    if (r.calent && r.calent.some(s => s.hecho)) return r.calent;
+    if (r.series.some(s => s.hecho)) return r.calent || []; // ya ha empezado: no se añaden
+    const { discos } = ajustesBarra();
+    const nuevas = seriesCalentamiento(r.series[0] && r.series[0].kg, pesoBarraDe(ej), discos);
+    r.calent = nuevas.map(s => ({ kg: s.kg, reps: s.reps, hecho: false }));
+    return r.calent;
+}
+function marcarCalentamiento(ej, i, cont) {
+    const c = (regEj(ej).calent || [])[i];
+    if (!c) return;
+    c.hecho = !c.hecho;
+    if (c.hecho) {
+        const sig = regEj(ej).calent.find(s => !s.hecho);
+        const kgSig = sig ? sig.kg : regEj(ej).series[0].kg;
+        iniciarDescanso(DESCANSO_CALENTAMIENTO, sig ? `Calentamiento · ${ej.nombre}` : 'Ahora, las series de verdad',
+            sig ? `Siguiente calentamiento, ${vozKg(kgSig)}` : `¡Vamos! Serie 1, ${vozKg(kgSig)}`);
+    }
+    renderTablaSeries(cont, ej);
+}
+
+// Lo que se ve en la línea de discos: la próxima serie (de calentamiento o de trabajo)
+function kgParaDiscos(ej) {
+    const r = regEj(ej);
+    const ic = (r.calent || []).findIndex(x => !x.hecho);
+    if (ic >= 0 && !r.series.some(x => x.hecho)) return [r.calent[ic].kg, `Próxima: calentamiento ${ic + 1}`];
+    let i = r.series.findIndex(x => !x.hecho);
+    if (i < 0) i = r.series.length - 1;
+    return r.series[i] ? [r.series[i].kg, `Próxima: serie ${i + 1}`] : ['', ''];
+}
+
 function renderTablaSeries(cont, ej) {
     const r = regEj(ej);
     const principalT = esDePrincipal(ej);
     const rango = rangoReps(ej.reps);
     const conPeso = principalT && usaPeso(ej);
     const cls = conPeso ? '' : ' sin-peso';
+    const cal = conPeso ? calentDe(ej) : [];
     cont.innerHTML = `<div class="st-cab${cls}"><span>Serie</span><span>Anterior</span>${conPeso ? '<span>kg</span>' : ''}<span>Reps</span><span></span></div>`
+        + (cal.length ? `<div class="st-cal-tit">🔥 Calentamiento: sube poco a poco <small>(no cuenta para tus marcas)</small></div>`
+            + cal.map((c, i) => `<div class="st-fila calent${c.hecho ? ' hecha' : ''}" data-c="${i}">
+                <span class="st-n">C${i + 1}</span><span class="st-ant">${i === 0 ? 'Solo barra' : 'Calentar'}</span>
+                <span class="st-cal-dato">${_fmtKg(c.kg)}</span><span class="st-cal-dato">× ${c.reps}</span>
+                <button class="st-ok" aria-label="Marcar calentamiento ${i + 1} como hecho">✓</button></div>`).join('')
+            + `<div class="st-cal-tit">💪 Series de trabajo</div>` : '')
         + r.series.map((sr, i) => `<div class="st-fila${sr.hecho ? ' hecha' : ''}${cls}" data-i="${i}">
             <span class="st-n">${i + 1}</span>
             <span class="st-ant">${escaparHTML(textoAnterior(ej, i))}</span>
@@ -8364,10 +8593,18 @@ function renderTablaSeries(cont, ej) {
             <input class="st-reps" type="number" inputmode="numeric" min="0" value="${escaparHTML(sr.reps)}" placeholder="${rango ? rango[1] : ''}" aria-label="Repeticiones serie ${i + 1}">
             <button class="st-ok" aria-label="Marcar serie ${i + 1} como hecha">✓</button>
         </div>`).join('')
+        + (conPeso && esDeBarra(ej) ? `<div class="st-discos">${htmlDiscos(ej, ...kgParaDiscos(ej))}</div>` : '')
         + `<div class="st-rir"${principalT && r.series.every(x => x.hecho) ? '' : ' hidden'}>¿Cuántas reps más podías hacer en la última? <span>(opcional)</span>
             <div class="st-rir-ops">${[0, 1, 2, 3].map(v => `<button class="chip${r.rir === v ? ' activo' : ''}" data-rir="${v}">${v === 3 ? '3 o más' : v === 0 ? '0 · al límite' : v}</button>`).join('')}</div></div>`;
 
-    cont.querySelectorAll('.st-fila').forEach(fila => {
+    const verDiscos = (kg, etiqueta) => { const d = cont.querySelector('.st-discos'); if (d) d.innerHTML = htmlDiscos(ej, kg, etiqueta); };
+    cont.querySelectorAll('.st-fila.calent').forEach(fila => {
+        const ic = +fila.dataset.c;
+        fila.querySelector('.st-ok').addEventListener('click', () => marcarCalentamiento(ej, ic, cont));
+        // Tocar la fila enseña sus discos
+        fila.addEventListener('click', e => { if (!e.target.closest('.st-ok') && cal[ic]) verDiscos(cal[ic].kg, `Calentamiento ${ic + 1}`); });
+    });
+    cont.querySelectorAll('.st-fila:not(.calent)').forEach(fila => {
         const i = +fila.dataset.i, sr = r.series[i];
         const kgInp = fila.querySelector('.st-kg'), repsInp = fila.querySelector('.st-reps');
         if (kgInp) kgInp.addEventListener('input', () => {
@@ -8380,8 +8617,12 @@ function renderTablaSeries(cont, ej) {
                     if (inp) inp.value = kgInp.value;
                 }
             });
+            verDiscos(kgInp.value, `Serie ${i + 1}`);
         });
+        // Al cambiar el peso de la 1.ª serie se rehacen las de calentamiento (si aún no se ha empezado)
+        if (kgInp && i === 0 && cal.length && !cal.some(c => c.hecho)) kgInp.addEventListener('change', () => renderTablaSeries(cont, ej));
         repsInp.addEventListener('input', () => { sr.reps = repsInp.value; });
+        if (kgInp) kgInp.addEventListener('focus', () => verDiscos(kgInp.value, `Serie ${i + 1}`));
         fila.querySelector('.st-ok').addEventListener('click', () => marcarSerie(ej, i, cont));
     });
     cont.querySelectorAll('.st-rir .chip').forEach(b => b.addEventListener('click', () => {
@@ -11845,14 +12086,27 @@ function calcularProgresion(nombre) {
 
     if (descargaActiva()) {
         return { nombre: h.nombre, kg, reps, rir, objetivo: h.reps, fecha: h.fecha,
-                 decision: 'descarga', motivo: 'semana de descarga', siguienteKg: Math.max(0.5, _r05(kg * 0.9)) };
+                 decision: 'descarga', motivo: 'semana de descarga', siguienteKg: pesoConDiscos(h, Math.max(0.5, _r05(kg * 0.9)), null) };
     }
 
     const subida = Math.max(1, _r05(kg * 0.05));
-    const siguienteKg = decision === 'subir' ? _r05(kg + subida)
-                      : decision === 'bajar' ? Math.max(0.5, _r05(kg * 0.9))
-                      : kg;
+    let siguienteKg = decision === 'subir' ? _r05(kg + subida)
+                    : decision === 'bajar' ? Math.max(0.5, _r05(kg * 0.9))
+                    : kg;
+    if (decision !== 'mantener') siguienteKg = pesoConDiscos(h, siguienteKg, decision === 'subir' ? kg : null);
     return { nombre: h.nombre, kg, reps, rir, objetivo: h.reps, fecha: h.fecha, decision, motivo, siguienteKg };
+}
+
+// Con barra, el peso nuevo tiene que poderse montar con los discos que hay
+// (60 + 5 % = 63 kg no se puede: 62,5 o 65). Al subir, nunca se queda igual o por debajo.
+function pesoConDiscos(ej, kg, minimoSubir) {
+    if (!esDeBarra(ej)) return kg;
+    const barra = pesoBarraDe(ej);
+    const c = calcularDiscos(kg, barra, ajustesBarra().discos);
+    if (!c || c.menos || c.exacto) return kg;
+    let k = (kg - c.real) <= (c.arriba - kg) ? c.real : c.arriba;
+    if (minimoSubir != null && k <= minimoSubir) k = c.arriba;
+    return Math.round(k * 100) / 100;
 }
 
 function textoUltimaVez(p) {
@@ -13108,6 +13362,7 @@ function iniciarModoGuiado() {
     // Si se entrena con el modo guiado, la sesión empieza de verdad aquí
     if (!sesionActual.inicioGuiado) sesionActual.inicioGuiado = Date.now();
     _mg.pesoGuiado = {};
+    _mg.sinCalent = {};
     _mg.repsGuiado = {};
     _mg.rirGuiado  = {};
     clearInterval(_mg.timerRef);
@@ -13180,6 +13435,12 @@ function _mgRenderEjercicio() {
     const esPrincipal = ej._seccion === 'Rutina principal';
     const rangoMg = rangoReps(ej.reps);
 
+    // Antes de la 1.ª serie de un ejercicio pesado con barra: las series de calentamiento
+    if (esPrincipal && _mg.serie === 1 && !(_mg.sinCalent || {})[ej.nombre] && !regEj(ej).series.some(x => x.hecho)) {
+        const ic = calentDe(ej).findIndex(c => !c.hecho);
+        if (ic >= 0) { _mgRenderCalentamiento(ej, ic); return; }
+    }
+
     // Las mismas series que la tabla de la rutina (registroSeries)
     const reg = regEj(ej);
     const iSerie = Math.min(_mg.serie, reg.series.length) - 1;
@@ -13213,6 +13474,7 @@ function _mgRenderEjercicio() {
         ${ej.explicacion ? `<div class="mg-explicacion">${ej.explicacion}</div>` : ''}
         <div class="tecnica-hueco" id="mg-tecnica"></div>
         ${pesoRow}
+        ${conPeso && esDeBarra(ej) ? `<div id="mg-discos">${htmlDiscos(ej, serieAct.kg)}</div>` : ''}
         <div id="mg-cuenta"></div>
         <button class="mg-btn-serie" onclick="_mgCompletarSerie(${series}, ${descSegs})">
             ✓ Serie hecha
@@ -13222,6 +13484,8 @@ function _mgRenderEjercicio() {
         <div id="mg-cambio"></div>
         <div id="mg-timer-area"></div>
     `;
+    const kgMg = document.getElementById('mg-peso-inp'), discosMg = document.getElementById('mg-discos');
+    if (kgMg && discosMg) kgMg.addEventListener('input', () => { discosMg.innerHTML = htmlDiscos(ej, kgMg.value); });
     // Por tiempo: cronómetro que al acabar da la serie por hecha
     if (segsGuiado) {
         _mg.panelBloque = crearCuentaEjercicio(segsGuiado, () => _mgCompletarSerie(series, descSegs));
@@ -13247,6 +13511,35 @@ function _mgRenderEjercicio() {
         ? `${ej.nombre}. ${series} ${series === 1 ? 'serie' : 'series'}${reps ? ' de ' + reps : ''}${kgVoz ? ', ' + kgVoz : ''}.`
         : `Serie ${_mg.serie} de ${series}${kgVoz ? ', ' + kgVoz : ''}.`);
     document.getElementById('modo-guiado').scrollTo(0, 0);
+}
+
+// Calentamiento en el modo guiado: un paso por cada serie, con descanso corto
+function _mgRenderCalentamiento(ej, ic) {
+    const r = regEj(ej), cal = r.calent, c = cal[ic];
+    document.getElementById('mg-contenido').innerHTML = `
+        <div class="mg-seccion">🔥 Calentamiento ${ic + 1} de ${cal.length}</div>
+        <div class="mg-nombre">${escaparHTML(ej.nombre)}</div>
+        <div class="mg-tags"><span class="mg-tag">${_fmtKg(c.kg)} kg</span><span class="mg-tag">${c.reps} reps</span><span class="mg-tag">Descanso ${DESCANSO_CALENTAMIENTO} s</span></div>
+        <div class="mg-explicacion">Sube poco a poco hasta tu peso de hoy (<b>${_fmtKg(_num(r.series[0].kg))} kg</b>). Hazlas suaves, sin cansarte: no cuentan para tus marcas.</div>
+        ${ic === 0 ? htmlFotoEjercicio(ej) : ''}
+        ${htmlDiscos(ej, c.kg)}
+        <button class="mg-btn-serie" onclick="_mgCalentHecho(${ic})">✓ Hecho</button>
+        <button class="mg-btn-saltar" onclick="_mgSaltarCalent()">Saltar el calentamiento →</button>
+        <div id="mg-timer-area"></div>`;
+    hablar(ic === 0 ? `${ej.nombre}. Primero calentamos: ${c.reps} repeticiones ${vozKg(c.kg)}.`
+        : `Calentamiento ${ic + 1}: ${c.reps} ${c.reps === 1 ? 'repetición' : 'repeticiones'} ${vozKg(c.kg)}.`);
+    document.getElementById('modo-guiado').scrollTo(0, 0);
+}
+function _mgCalentHecho(ic) {
+    const ej = _mg.lista[_mg.idx], cal = regEj(ej).calent || [];
+    if (cal[ic]) cal[ic].hecho = true;
+    const quedan = cal.some(c => !c.hecho);
+    _mgMostrarTimer(DESCANSO_CALENTAMIENTO, () => _mgRenderEjercicio(), quedan ? '🔥 Descanso corto' : '💪 Ahora, las series de verdad');
+}
+function _mgSaltarCalent() {
+    _mg.sinCalent = _mg.sinCalent || {};
+    _mg.sinCalent[_mg.lista[_mg.idx].nombre] = true;
+    _mgRenderEjercicio();
 }
 
 // "✓ Serie hecha" en el modo guiado: se apunta en el mismo registro que la tabla
