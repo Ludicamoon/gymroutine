@@ -2682,6 +2682,68 @@
         .med-borrar { margin-top: 12px; font-size: 0.82rem; }
         .med-borrar summary { cursor: pointer; color: #777; }
 
+        /* Notas de cada ejercicio */
+        .nota-ej { margin: 8px 0; }
+        .nota-ej.con-nota { display: flex; align-items: flex-start; gap: 8px; background: #fff8c4; border: 1px solid #f0de6b; border-radius: 10px; padding: 8px 10px; }
+        .nota-ej-txt { flex: 1; font-size: 0.86rem; color: #5d4a00; line-height: 1.4; white-space: pre-wrap; }
+        .nota-ej-btn { background: none; border: none; color: #8a6d00; font-size: 0.78rem; font-weight: 700; cursor: pointer; padding: 2px 4px; flex-shrink: 0; }
+        .nota-ej-nueva { color: #777; font-weight: 600; padding: 4px 0; } .nota-ej-nueva small { font-weight: 400; color: #999; }
+        .nota-ej-input { width: 100%; box-sizing: border-box; padding: 9px 10px; border-radius: 10px; border: 1.5px solid #f0de6b; background: #fffdf0; font: inherit; font-size: 0.9rem; color: #222; resize: vertical; }
+        .nota-ej-acciones { display: flex; gap: 8px; margin-top: 6px; } .nota-ej-acciones button { padding: 7px 12px; border-radius: 8px; border: none; font-weight: 700; font-size: 0.82rem; cursor: pointer; background: #eee; color: #444; }
+        .nota-ej-acciones .nota-ej-ok { background: #ff5722; color: #fff; }
+        #mg-contenido .nota-ej.con-nota { background: rgba(255,235,59,0.14); border-color: rgba(255,235,59,0.4); } #mg-contenido .nota-ej-txt { color: #fff3a0; } #mg-contenido .nota-ej-btn { color: #ffe082; } #mg-contenido .nota-ej-nueva { color: #bbb; }
+        #mg-contenido .nota-ej-input { background: #222; color: #eee; border-color: #665c1e; }
+        /* Historial dentro del ejercicio */
+        .hist-ej { margin: 8px 0; border: 1px solid #e8eaf6; border-radius: 10px; background: #f8f9ff; }
+        .hist-ej summary { cursor: pointer; padding: 8px 10px; font-size: 0.84rem; font-weight: 700; color: #3949ab; list-style: none; display: flex; justify-content: space-between; gap: 8px; }
+        .hist-ej summary::-webkit-details-marker { display: none; } .hist-ej summary span { font-weight: 600; color: #777; }
+        .hist-cuerpo { padding: 0 10px 10px; }
+        .hist-fila { display: flex; align-items: center; gap: 10px; }
+        .hist-lista { flex: 1; display: flex; flex-wrap: wrap; gap: 5px; }
+        .hist-lista span { display: flex; flex-direction: column; align-items: center; background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 3px 7px; min-width: 52px; }
+        .hist-lista span.ultima { border-color: #7986cb; }
+        .hist-lista small { font-size: 0.66rem; color: #888; } .hist-lista b { font-size: 0.82rem; }
+        .hist-spark { width: 110px; height: 38px; flex-shrink: 0; } .hist-spark polyline { fill: none; stroke: #5c6bc0; stroke-width: 2; } .hist-spark circle { fill: #5c6bc0; }
+        .hist-datos { font-size: 0.78rem; color: #555; margin-top: 8px; line-height: 1.4; }
+        /* Programas */
+        .prog-hoy { position: relative; background: linear-gradient(135deg, #e8eaf6, #ede7f6); border-radius: 14px; padding: 11px 13px; margin: 14px 0 4px; }
+        .prog-hoy-cab { font-size: 0.82rem; color: #3949ab; } .prog-hoy-dia { font-size: 0.9rem; margin-top: 3px; color: #222; } .prog-hoy-dia small { color: #666; font-size: 0.75rem; }
+        .prog-barra { height: 6px; background: rgba(0,0,0,0.08); border-radius: 4px; overflow: hidden; margin: 8px 0 4px; } .prog-barra i { display: block; height: 100%; background: linear-gradient(90deg, #7986cb, #5c6bc0); border-radius: 4px; }
+        .prog-hoy-sem { font-size: 0.74rem; color: #666; }
+        .prog-hoy.fin { background: linear-gradient(135deg, #fff8e1, #ffe0b2); padding-right: 36px; } .prog-hoy.fin b { display: block; color: #e65100; } .prog-hoy.fin span { font-size: 0.82rem; color: #5d4037; }
+        .prog-hoy.fin button { position: absolute; top: 6px; right: 6px; background: none; border: none; font-size: 1rem; color: #8d6e63; cursor: pointer; padding: 6px; }
+        .prog-actual { background: #e8eaf6; border-radius: 12px; padding: 11px 13px; margin-bottom: 12px; } .prog-actual b { display: block; color: #283593; } .prog-actual span { display: block; font-size: 0.82rem; color: #444; margin: 3px 0 8px; line-height: 1.4; }
+        .prog-dejar { background: none; border: 1px solid #9fa8da; color: #3949ab; border-radius: 8px; padding: 6px 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+        .prog-card { border: 1.5px solid #eee; border-radius: 14px; padding: 12px 13px; margin-bottom: 10px; background: #fff; }
+        .prog-card.actual { border-color: #7986cb; }
+        .prog-card-cab { display: flex; gap: 10px; align-items: center; } .prog-ico { font-size: 1.6rem; } .prog-card-cab b { display: block; font-size: 0.98rem; } .prog-card-cab small { font-size: 0.74rem; color: #777; }
+        .prog-card p { font-size: 0.83rem; color: #555; line-height: 1.45; margin: 8px 0; }
+        .prog-fases, .prog-dias { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+        .prog-fases span { font-size: 0.72rem; background: #e8eaf6; color: #283593; border-radius: 6px; padding: 3px 7px; } .prog-fases span.suave { background: #e0f2f1; color: #00695c; }
+        .prog-dias span { font-size: 0.72rem; background: #f5f5f5; color: #555; border-radius: 6px; padding: 3px 7px; }
+        .prog-empezar { width: 100%; margin-top: 6px; padding: 10px; border: none; border-radius: 10px; background: #5c6bc0; color: #fff; font-weight: 800; font-size: 0.9rem; cursor: pointer; }
+        .prog-es-tuyo { margin-top: 6px; font-size: 0.85rem; font-weight: 800; color: #3949ab; text-align: center; }
+        /* Pruebas de forma */
+        .pr-tabla { display: flex; flex-direction: column; gap: 6px; }
+        .pr-fila { display: flex; align-items: center; gap: 10px; background: #f7f7f9; border-radius: 12px; padding: 9px 11px; }
+        .pr-ico { font-size: 1.4rem; } .pr-nom { flex: 1; min-width: 0; } .pr-nom b { display: block; font-size: 0.88rem; } .pr-nom small { font-size: 0.72rem; color: #888; }
+        .pr-val { text-align: right; } .pr-val b { display: block; font-size: 1rem; white-space: nowrap; }
+        .pr-dif { font-size: 0.72rem; font-weight: 800; } .pr-dif.mejor { color: #2e7d32; } .pr-dif.peor { color: #c62828; }
+        .pr-ult { font-size: 0.75rem; color: #888; margin: 6px 0 0; }
+        .pr-hacer { width: 100%; margin-top: 12px; padding: 12px; border-radius: 12px; border: 1.5px solid #43a047; background: #fff; color: #2e7d32; font-weight: 800; font-size: 0.92rem; cursor: pointer; }
+        .pr-hacer.toca { background: #43a047; color: #fff; }
+        .pr-form { margin-top: 12px; } .pr-aviso { font-size: 0.8rem; color: #33691e; background: #f1f8e9; border-radius: 10px; padding: 9px 11px; line-height: 1.4; margin: 0 0 10px; }
+        .pr-prueba { border: 1px solid #eee; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+        .pr-prueba-cab { font-size: 0.92rem; } .pr-prueba p { font-size: 0.78rem; color: #666; margin: 4px 0 8px; line-height: 1.4; }
+        .pr-entrada { display: flex; gap: 8px; } .pr-entrada input { flex: 1; min-width: 0; padding: 9px; border-radius: 10px; border: 1.5px solid #e0e0e0; font-size: 0.95rem; text-align: center; background: #fff; color: #222; }
+        .pr-crono { flex-shrink: 0; padding: 9px 12px; border-radius: 10px; border: none; background: #263238; color: #fff; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+        /* Código para recuperar el PIN */
+        .cod-rec { z-index: 6000; }
+        .cod-codigo { font-family: ui-monospace, Menlo, monospace; font-size: 1.45rem; font-weight: 800; letter-spacing: 0.06em; background: #fff3e0; border: 2px dashed #ff9800; border-radius: 12px; padding: 12px 8px; margin: 4px 0 12px; color: #222; user-select: all; -webkit-user-select: all; }
+        .cod-texto, .cod-intro { font-size: 0.84rem; color: #555; line-height: 1.45; margin: 0 0 8px; text-align: left; }
+        .cod-intro { font-weight: 700; color: #2e7d32; }
+        .gym-pin-olvido { background: none; border: none; color: #e64a19; font-weight: 700; font-size: 0.85rem; cursor: pointer; text-decoration: underline; padding: 2px; }
+
         /* Tu fuerza máxima */
         .fz-intro { font-size: 0.84rem; color: #555; line-height: 1.45; margin: 0 0 10px; }
         .fz-select { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1.5px solid #e0e0e0; font-size: 0.95rem; font-weight: 600; background: #fff; color: #222; margin-bottom: 12px; }
@@ -3169,6 +3231,40 @@
             :root:not([data-tema="claro"]) .med-sub, :root:not([data-tema="claro"]) .med-ayuda, :root:not([data-tema="claro"]) .med-fila span, :root:not([data-tema="claro"]) .med-campos label, :root:not([data-tema="claro"]) .med-borrar summary { color: #b0b0b0; }
             :root:not([data-tema="claro"]) .med-campos input { background: #26262a; color: #ececec; border-color: #3a3a3e; }
             :root:not([data-tema="claro"]) .med-fila small.baja { color: #81c784; } :root:not([data-tema="claro"]) .med-fila small.sube { color: #ffb74d; }
+            :root:not([data-tema="claro"]) .nota-ej.con-nota { background: rgba(255,235,59,0.12); border-color: rgba(255,235,59,0.35); }
+            :root:not([data-tema="claro"]) .nota-ej-txt { color: #fff3a0; }
+            :root:not([data-tema="claro"]) .nota-ej-btn { color: #ffe082; }
+            :root:not([data-tema="claro"]) .nota-ej-nueva { color: #aaa; }
+            :root:not([data-tema="claro"]) .nota-ej-input, :root:not([data-tema="claro"]) .pr-entrada input { background: #26262a; color: #ececec; border-color: #3a3a3e; }
+            :root:not([data-tema="claro"]) .nota-ej-acciones button { background: #333; color: #ddd; }
+            :root:not([data-tema="claro"]) .hist-ej { background: #1e2030; border-color: #2f3350; }
+            :root:not([data-tema="claro"]) .hist-ej summary { color: #9fa8da; }
+            :root:not([data-tema="claro"]) .hist-lista span { background: #26262a; border-color: #3a3a3e; }
+            :root:not([data-tema="claro"]) .hist-datos, :root:not([data-tema="claro"]) .hist-ej summary span { color: #b0b0b0; }
+            :root:not([data-tema="claro"]) .prog-hoy { background: linear-gradient(135deg, #23253a, #2a2440); }
+            :root:not([data-tema="claro"]) .prog-hoy-cab { color: #9fa8da; }
+            :root:not([data-tema="claro"]) .prog-hoy-dia { color: #ececec; }
+            :root:not([data-tema="claro"]) .prog-hoy-dia small, :root:not([data-tema="claro"]) .prog-hoy-sem, :root:not([data-tema="claro"]) .prog-card p, :root:not([data-tema="claro"]) .prog-card-cab small, :root:not([data-tema="claro"]) .pr-prueba p { color: #b0b0b0; }
+            :root:not([data-tema="claro"]) .prog-hoy.fin { background: linear-gradient(135deg, #2d2614, #3a2414); }
+            :root:not([data-tema="claro"]) .prog-hoy.fin span { color: #e0d6c0; }
+            :root:not([data-tema="claro"]) .prog-actual { background: #23253a; }
+            :root:not([data-tema="claro"]) .prog-actual b { color: #c5cae9; }
+            :root:not([data-tema="claro"]) .prog-actual span { color: #ccc; }
+            :root:not([data-tema="claro"]) .prog-card { background: #1c1c1e; border-color: #2e2e32; }
+            :root:not([data-tema="claro"]) .prog-card.actual { border-color: #5c6bc0; }
+            :root:not([data-tema="claro"]) .prog-fases span { background: #23253a; color: #c5cae9; }
+            :root:not([data-tema="claro"]) .prog-fases span.suave { background: #14302c; color: #80cbc4; }
+            :root:not([data-tema="claro"]) .prog-dias span { background: #26262a; color: #ccc; }
+            :root:not([data-tema="claro"]) .prog-es-tuyo, :root:not([data-tema="claro"]) .prog-dejar { color: #9fa8da; }
+            :root:not([data-tema="claro"]) .pr-fila { background: #222226; }
+            :root:not([data-tema="claro"]) .pr-hacer { background: transparent; color: #81c784; }
+            :root:not([data-tema="claro"]) .pr-hacer.toca { background: #2e7d32; color: #fff; }
+            :root:not([data-tema="claro"]) .pr-aviso { background: #1c2a1a; color: #c5d6c0; }
+            :root:not([data-tema="claro"]) .pr-prueba { border-color: #2e2e32; }
+            :root:not([data-tema="claro"]) .pr-dif.mejor { color: #81c784; }
+            :root:not([data-tema="claro"]) .pr-dif.peor { color: #ef9a9a; }
+            :root:not([data-tema="claro"]) .cod-codigo { background: #2d2614; color: #ffe0b2; }
+            :root:not([data-tema="claro"]) .cod-texto { color: #c8c8c8; }
             :root:not([data-tema="claro"]) .fz-intro, :root:not([data-tema="claro"]) .fz-nota, :root:not([data-tema="claro"]) .fc-consejo, :root:not([data-tema="claro"]) .mdl-txt > span, :root:not([data-tema="claro"]) .mn-item span, :root:not([data-tema="claro"]) .fc-nueva label, :root:not([data-tema="claro"]) .fc-sel label { color: #b0b0b0; }
             :root:not([data-tema="claro"]) .fz-select, :root:not([data-tema="claro"]) .fc-sel select, :root:not([data-tema="claro"]) .fc-nueva input[type=date] { background: #26262a; color: #ececec; border-color: #3a3a3e; }
             :root:not([data-tema="claro"]) .fz-ultima { background: #2d2614; color: #e0d6c0; }
@@ -3471,6 +3567,40 @@
         :root[data-tema="oscuro"] .med-sub, :root[data-tema="oscuro"] .med-ayuda, :root[data-tema="oscuro"] .med-fila span, :root[data-tema="oscuro"] .med-campos label, :root[data-tema="oscuro"] .med-borrar summary { color: #b0b0b0; }
         :root[data-tema="oscuro"] .med-campos input { background: #26262a; color: #ececec; border-color: #3a3a3e; }
         :root[data-tema="oscuro"] .med-fila small.baja { color: #81c784; } :root[data-tema="oscuro"] .med-fila small.sube { color: #ffb74d; }
+        :root[data-tema="oscuro"] .nota-ej.con-nota { background: rgba(255,235,59,0.12); border-color: rgba(255,235,59,0.35); }
+        :root[data-tema="oscuro"] .nota-ej-txt { color: #fff3a0; }
+        :root[data-tema="oscuro"] .nota-ej-btn { color: #ffe082; }
+        :root[data-tema="oscuro"] .nota-ej-nueva { color: #aaa; }
+        :root[data-tema="oscuro"] .nota-ej-input, :root[data-tema="oscuro"] .pr-entrada input { background: #26262a; color: #ececec; border-color: #3a3a3e; }
+        :root[data-tema="oscuro"] .nota-ej-acciones button { background: #333; color: #ddd; }
+        :root[data-tema="oscuro"] .hist-ej { background: #1e2030; border-color: #2f3350; }
+        :root[data-tema="oscuro"] .hist-ej summary { color: #9fa8da; }
+        :root[data-tema="oscuro"] .hist-lista span { background: #26262a; border-color: #3a3a3e; }
+        :root[data-tema="oscuro"] .hist-datos, :root[data-tema="oscuro"] .hist-ej summary span { color: #b0b0b0; }
+        :root[data-tema="oscuro"] .prog-hoy { background: linear-gradient(135deg, #23253a, #2a2440); }
+        :root[data-tema="oscuro"] .prog-hoy-cab { color: #9fa8da; }
+        :root[data-tema="oscuro"] .prog-hoy-dia { color: #ececec; }
+        :root[data-tema="oscuro"] .prog-hoy-dia small, :root[data-tema="oscuro"] .prog-hoy-sem, :root[data-tema="oscuro"] .prog-card p, :root[data-tema="oscuro"] .prog-card-cab small, :root[data-tema="oscuro"] .pr-prueba p { color: #b0b0b0; }
+        :root[data-tema="oscuro"] .prog-hoy.fin { background: linear-gradient(135deg, #2d2614, #3a2414); }
+        :root[data-tema="oscuro"] .prog-hoy.fin span { color: #e0d6c0; }
+        :root[data-tema="oscuro"] .prog-actual { background: #23253a; }
+        :root[data-tema="oscuro"] .prog-actual b { color: #c5cae9; }
+        :root[data-tema="oscuro"] .prog-actual span { color: #ccc; }
+        :root[data-tema="oscuro"] .prog-card { background: #1c1c1e; border-color: #2e2e32; }
+        :root[data-tema="oscuro"] .prog-card.actual { border-color: #5c6bc0; }
+        :root[data-tema="oscuro"] .prog-fases span { background: #23253a; color: #c5cae9; }
+        :root[data-tema="oscuro"] .prog-fases span.suave { background: #14302c; color: #80cbc4; }
+        :root[data-tema="oscuro"] .prog-dias span { background: #26262a; color: #ccc; }
+        :root[data-tema="oscuro"] .prog-es-tuyo, :root[data-tema="oscuro"] .prog-dejar { color: #9fa8da; }
+        :root[data-tema="oscuro"] .pr-fila { background: #222226; }
+        :root[data-tema="oscuro"] .pr-hacer { background: transparent; color: #81c784; }
+        :root[data-tema="oscuro"] .pr-hacer.toca { background: #2e7d32; color: #fff; }
+        :root[data-tema="oscuro"] .pr-aviso { background: #1c2a1a; color: #c5d6c0; }
+        :root[data-tema="oscuro"] .pr-prueba { border-color: #2e2e32; }
+        :root[data-tema="oscuro"] .pr-dif.mejor { color: #81c784; }
+        :root[data-tema="oscuro"] .pr-dif.peor { color: #ef9a9a; }
+        :root[data-tema="oscuro"] .cod-codigo { background: #2d2614; color: #ffe0b2; }
+        :root[data-tema="oscuro"] .cod-texto { color: #c8c8c8; }
         :root[data-tema="oscuro"] .fz-intro, :root[data-tema="oscuro"] .fz-nota, :root[data-tema="oscuro"] .fc-consejo, :root[data-tema="oscuro"] .mdl-txt > span, :root[data-tema="oscuro"] .mn-item span, :root[data-tema="oscuro"] .fc-nueva label, :root[data-tema="oscuro"] .fc-sel label { color: #b0b0b0; }
         :root[data-tema="oscuro"] .fz-select, :root[data-tema="oscuro"] .fc-sel select, :root[data-tema="oscuro"] .fc-nueva input[type=date] { background: #26262a; color: #ececec; border-color: #3a3a3e; }
         :root[data-tema="oscuro"] .fz-ultima { background: #2d2614; color: #e0d6c0; }
@@ -3620,13 +3750,14 @@
     <h2 id="gym-pin-titulo">Tu PIN</h2>
     <p id="gym-pin-texto"></p>
     <div class="gym-user-input-row">
+      <input type="text" id="gym-pin-codigo" class="gym-user-input" style="display:none" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código (XXXX-XXXX-XXXX)">
       <input type="password" id="gym-pin-1" class="gym-user-input gym-pin-input" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6 cifras">
       <input type="password" id="gym-pin-2" class="gym-user-input gym-pin-input" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Repite el PIN">
       <div class="gym-pin-error" id="gym-pin-error"></div>
       <button class="gym-user-enter" id="gym-pin-ok">Entrar →</button>
       <button class="gym-pin-volver" id="gym-pin-volver">← Volver</button>
     </div>
-    <p class="gym-user-note" id="gym-pin-nota">¿Lo has olvidado? Pide a quien gestiona la app que borre tu perfil para empezar de nuevo.</p>
+    <p class="gym-user-note" id="gym-pin-nota">¿Lo has olvidado? <button class="gym-pin-olvido" id="gym-pin-olvido">Recupéralo con tu código</button></p>
    </div>
   </div>
 </div>
@@ -3906,6 +4037,9 @@
             <p style="font-size:0.83rem;color:#666;margin-bottom:14px">Tus datos en la nube están protegidos con tu PIN de 6 cifras. Cada móvil lo pide una sola vez.</p>
             <button class="btn-copia" onclick="cambiarMiPin()">Cambiar mi PIN</button>
             <div id="pin-estado" style="display:none;font-size:0.82rem;margin-top:10px"></div>
+            <p style="font-size:0.83rem;color:#666;margin:16px 0 10px">Si olvidas el PIN, con un <b>código de recuperación</b> pones uno nuevo tú mismo. Créalo y guárdalo en un sitio seguro.</p>
+            <button class="btn-copia" onclick="botonCodigoRecuperacion()">🔑 Crear mi código para recuperar el PIN</button>
+            <div id="codigo-estado" style="display:none;font-size:0.82rem;margin-top:10px"></div>
         </div>
 
         <div class="card">
@@ -3984,6 +4118,7 @@
                 <div class="card-label">¿Dónde entrenas hoy?</div>
                 <div class="btn-group" id="lugar-hoy-botones"></div>
             </div>
+            <div id="prog-hoy"></div>
             <button class="btn-generar" onclick="generarRutina()">Crear mi rutina →</button>
         </div>
         <div class="error" id="error">Por favor, completa todas las opciones antes de continuar.</div>
@@ -4033,6 +4168,11 @@
                 <div id="empezar-rapido"></div>
                 <button class="btn-chat-entrenar" onclick="mostrarFavoritas()">⭐ Mis rutinas guardadas</button>
             </div>
+        </details>
+
+        <details class="acord ac-azul" id="acord-programas">
+            <summary><span class="acord-ico">📘</span><span class="acord-txt"><span class="acord-tit"><b>Programas de varias semanas</b><span class="acord-badge" id="badge-programas"></span></span><small>Un plan con principio y fin: fuerza, músculo, quemar grasa o empezar desde cero</small></span><span class="acord-flecha" aria-hidden="true"></span></summary>
+            <div class="acord-cuerpo"><div id="programas-lista"></div></div>
         </details>
 
         <!-- Un solo sitio para hablar con el entrenador (el chat) -->
@@ -4953,6 +5093,8 @@ function mostrarFormulario() {
     if (!selTiempo.value && [...selTiempo.options].some(o => o.value === tiempoPrevio)) selTiempo.value = tiempoPrevio;
     marcarChipsTiempo();
     renderizarSaludoStats(perfil);
+    renderizarProgramaHoy();
+    renderizarProgramas();
     document.getElementById('error').style.display = 'none';
 
     // Deporte de la semana: se recuerda hasta el domingo (si no, los habituales del perfil)
@@ -6097,7 +6239,7 @@ ${avisoReciente}
 SERIES DE LA RUTINA PRINCIPAL EN LOS ÚLTIMOS 7 DÍAS (por músculo):
 ${textoSeriesSemanales()}
 ${molestiasText}
-${progresionText}(En el historial, "HECHO" es el peso que el usuario levantó de verdad, con las repeticiones de la última serie y las que le sobraban. "sugerido, sin confirmar" es solo lo que se le propuso: no lo uses como referencia de su fuerza.)
+${progresionText}${textoProgramaIA()}(En el historial, "HECHO" es el peso que el usuario levantó de verdad, con las repeticiones de la última serie y las que le sobraban. "sugerido, sin confirmar" es solo lo que se le propuso: no lo uses como referencia de su fuerza.)
 ${planHoyText}
 
 ${descargaActiva() ? `🧘 SEMANA DE DESCARGA ACTIVA: mismos tipos de ejercicio pero unas 40 % menos series (2 por ejercicio), pesos ~10 % más bajos (los de la progresión ya vienen bajados), dejar 3-4 repeticiones en reserva, nada de fallo y sin bloques intensos (tabata, amrap, emom). Explícalo en "mensaje".\n` : ''}
@@ -6188,7 +6330,8 @@ async function llamarIA(prompt) {
         // En casa, las mancuernas tienen un máximo: no pedir más peso del que hay
         const maxKg = parseFloat(perfilIA.pesasKg);
         const enCasa = lugarDeHoy(perfilIA) === 'casa'; // el tope de mancuernas es el de casa
-        const kg = enCasa && maxKg > 0 && /mancuern/i.test(nombre) ? Math.min(p.siguienteKg, maxKg) : p.siguienteKg;
+        const kgProg = pesoParaPrograma(nombre, p.siguienteKg); // programa: otro rango de reps o semana suave
+        const kg = enCasa && maxKg > 0 && /mancuern/i.test(nombre) ? Math.min(kgProg, maxKg) : kgProg;
         return { ...ej, nombre, peso: `${kg} kg` };
     });
 
@@ -9573,6 +9716,8 @@ function crearTarjetaEjercicio(ej, numero, seccion = 'Rutina principal') {
             ${ej.grupo_muscular ? `<div class="ej-grupo">${escaparHTML(ej.grupo_muscular)}</div>` : ''}
             ${info ? `<div class="tipo-explicacion">${info.desc}</div>` : ''}
             ${principal && !esEspecial ? hintProgresion(ej.nombre) : ''}
+            <div class="nota-ej-hueco"></div>
+            ${principal && !esEspecial ? htmlHistorialEjercicio(ej) : ''}
             ${ej.explicacion ? `<p class="ej-explicacion">${ej.explicacion}</p>` : ''}
             <div class="tecnica-hueco"></div>
             <div class="ej-acciones">
@@ -9583,6 +9728,7 @@ function crearTarjetaEjercicio(ej, numero, seccion = 'Rutina principal') {
         </div>`;
     const cuerpo = card.querySelector('.ej-cuerpo');
     const fila = card.querySelector('.ej-fila');
+    pintarNotaEjercicio(card.querySelector('.nota-ej-hueco'), ej);
     // La técnica se prepara la primera vez que se abre el ejercicio
     card.cargarTecnica = () => {
         if (card._tecnica) return;
@@ -9989,6 +10135,7 @@ function guardarFeedback() {
     const sesiones = cargarSesiones();
     const hoy = new Date();
     const fecha = hoy.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    const _phGuardar = programaHoy(); // si sigue un programa, el entreno cuenta como el día que tocaba
 
     // Duración real: desde que empezó (modo guiado o rutina creada) hasta guardar.
     // Fuera de 5 min - 3 h no se guarda (la rutina se dejó abierta o no se hizo).
@@ -10021,6 +10168,7 @@ function guardarFeedback() {
         lugar: sesionActual.lugar || undefined,
         descarga: descargaActiva() || undefined,
         duracionReal,
+        programa: _phGuardar ? { id: _phGuardar.id, inicio: _phGuardar.inicio, semana: _phGuardar.semana, dia: _phGuardar.diaIdx + 1 } : undefined,
         deporteHecho:     sesionActual.deporteHecho     || [],
         deportePrevisto:  sesionActual.deportePrevisto  || [],
     };
@@ -10281,6 +10429,10 @@ const LOGROS = [
       progreso: (v, meta) => `${_fmtKg(Math.floor(v * 10) / 10)} de ${meta} km` },
     { id: 'fuera', ico: '🎾', nombre: 'Siempre en movimiento', niveles: [5, 20, 50, 100],
       texto: n => `${n} actividades fuera de la app`, valor: c => c.fuera },
+    { id: 'programas', ico: '📘', nombre: 'Programas terminados', niveles: [1, 2, 4, 8],
+      texto: n => n === 1 ? 'Terminas tu primer programa' : `${n} programas terminados`, valor: c => c.programas },
+    { id: 'pruebas', ico: '🧪', nombre: 'Te pones a prueba', niveles: [1, 3, 6, 12],
+      texto: n => n === 1 ? 'Haces tus primeras pruebas de forma' : `${n} pruebas de forma hechas`, valor: c => c.pruebas },
     { id: 'medidas', ico: '📏', nombre: 'Te mides', niveles: [1, 4, 12],
       texto: n => n === 1 ? 'Apuntas tus medidas por primera vez' : `${n} veces apuntadas tus medidas`, valor: c => c.medidas },
 ];
@@ -10340,6 +10492,8 @@ function contextoLogros() {
         kmGps: fuera.filter(a => a.gps).reduce((a, x) => a + (x.km || 0), 0),
         fuera: fuera.length,
         medidas: cargarMedidas().length,
+        programas: programasCompletos().length,
+        pruebas: cargarPruebas().length,
     };
 }
 
@@ -10682,6 +10836,593 @@ async function compartirComparacion() {
     if (blob) _compartirArchivo(blob, `antes-despues-${b.fecha.split('/').reverse().join('-')}.jpg`, 'Mi antes y después');
 }
 
+// ===================== NOTAS DE CADA EJERCICIO =====================
+// "Máquina 3, asiento en el 4", "agarre estrecho"…: se escriben una vez y salen siempre que
+// toca ese ejercicio (tarjeta y modo guiado). gym_notas_ej (se sube a la nube):
+// { claveEjercicio: {texto, nombre, fecha} }, máximo 300.
+const MAX_NOTAS_EJ = 300;
+function cargarNotasEj() {
+    try { const o = JSON.parse(localStorage.getItem('gym_notas_ej') || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch { return {}; }
+}
+function notaDeEjercicio(nombre) {
+    const n = cargarNotasEj()[claveEjercicio(nombre)];
+    return n && n.texto ? n.texto : '';
+}
+function guardarNotaEjercicio(nombre, texto) {
+    const o = cargarNotasEj();
+    const k = claveEjercicio(nombre);
+    texto = String(texto || '').trim().slice(0, 200);
+    if (texto) o[k] = { texto, nombre, fecha: fechaDeHoy() };
+    else delete o[k];
+    const claves = Object.keys(o);
+    if (claves.length > MAX_NOTAS_EJ) claves.sort((a, b) => _fechaAOrden(o[a].fecha) - _fechaAOrden(o[b].fecha))
+        .slice(0, claves.length - MAX_NOTAS_EJ).forEach(c => delete o[c]);
+    localStorage.setItem('gym_notas_ej', JSON.stringify(o));
+    scheduleSyncGym();
+}
+function pintarNotaEjercicio(hueco, ej) {
+    if (!hueco) return;
+    const texto = notaDeEjercicio(ej.nombre);
+    hueco.className = 'nota-ej' + (texto ? ' con-nota' : '');
+    hueco.innerHTML = texto
+        ? `<div class="nota-ej-txt">📝 <span>${escaparHTML(texto)}</span></div><button class="nota-ej-btn">✏️ Cambiar</button>`
+        : `<button class="nota-ej-btn nota-ej-nueva">📝 Añadir una nota <small>(máquina, asiento, agarre…)</small></button>`;
+    hueco.querySelector('.nota-ej-btn').addEventListener('click', e => { e.stopPropagation(); editarNotaEjercicio(hueco, ej); });
+}
+function editarNotaEjercicio(hueco, ej) {
+    const texto = notaDeEjercicio(ej.nombre);
+    hueco.className = 'nota-ej editando';
+    hueco.innerHTML = `<textarea class="nota-ej-input" maxlength="200" rows="2" placeholder="Ej.: máquina 3, asiento en el 4, agarre estrecho">${escaparHTML(texto)}</textarea>
+        <div class="nota-ej-acciones"><button class="nota-ej-ok">💾 Guardar</button>${texto ? '<button class="nota-ej-borrar">Borrar</button>' : ''}<button class="nota-ej-no">Cancelar</button></div>`;
+    const inp = hueco.querySelector('textarea');
+    inp.focus();
+    hueco.querySelector('.nota-ej-ok').onclick = () => { guardarNotaEjercicio(ej.nombre, inp.value); pintarNotaEjercicio(hueco, ej); avisoRapido('📝 Nota guardada'); };
+    hueco.querySelector('.nota-ej-no').onclick = () => pintarNotaEjercicio(hueco, ej);
+    const b = hueco.querySelector('.nota-ej-borrar');
+    if (b) b.onclick = () => { guardarNotaEjercicio(ej.nombre, ''); pintarNotaEjercicio(hueco, ej); };
+}
+
+// ===================== TU HISTORIAL DENTRO DEL EJERCICIO =====================
+// En la tarjeta de cada ejercicio de la rutina principal: las últimas veces (peso × reps),
+// una mini gráfica, el récord y el máximo estimado, sin tener que ir a Progreso.
+function puntosEjercicio(nombre) {
+    const clave = claveEjercicio(nombre);
+    const puntos = [];
+    cargarSesiones().filter(s => !s.descarga).forEach(s => (s.ejercicios || []).forEach(e => {
+        if (!(e.pesoUsado > 0) || !e.nombre || claveEjercicio(e.nombre) !== clave) return;
+        const n = { fecha: s.fecha, kg: e.pesoUsado, reps: e.repsHechas || null, fuerza: fuerzaEstimada(e.pesoUsado, e.repsHechas, e.rir) };
+        const p = puntos.find(x => x.fecha === s.fecha);
+        if (!p) puntos.push(n);
+        else if ((n.fuerza || n.kg) > (p.fuerza || p.kg)) Object.assign(p, n);
+    }));
+    return puntos;
+}
+function _sparkline(vals, w = 130, h = 38) {
+    if (vals.length < 2) return '';
+    const min = Math.min(...vals), max = Math.max(...vals), r = (max - min) || 1;
+    const pts = vals.map((v, i) => [4 + i * (w - 8) / (vals.length - 1), h - 5 - (v - min) / r * (h - 10)]);
+    return `<svg class="hist-spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')}"/>${pts.map((p, i) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i === pts.length - 1 ? 3.5 : 2.5}"/>`).join('')}</svg>`;
+}
+function htmlHistorialEjercicio(ej) {
+    const puntos = puntosEjercicio(ej.nombre);
+    if (!puntos.length) return '';
+    const record = puntos.reduce((m, p) => p.kg > m.kg ? p : m, puntos[0]);
+    const rm = Math.max(0, ...puntos.slice(-6).map(p => p.fuerza || 0));
+    const ult = puntos.slice(-5).reverse();
+    const corta = f => f.slice(0, 5);
+    return `<details class="hist-ej"><summary>📈 Tus últimas veces <span>🏆 ${_fmtKg(record.kg)} kg</span></summary>
+        <div class="hist-cuerpo">
+            <div class="hist-fila">
+                <div class="hist-lista">${ult.map((p, i) => `<span class="${i === 0 ? 'ultima' : ''}"><small>${corta(p.fecha)}</small><b>${_fmtKg(p.kg)}${p.reps ? '×' + p.reps : ' kg'}</b></span>`).join('')}</div>
+                ${_sparkline(puntos.slice(-8).map(p => p.kg))}
+            </div>
+            <div class="hist-datos">🏆 Récord: <b>${_fmtKg(record.kg)} kg</b> (${record.fecha})${rm ? ` · 💪 Máximo estimado: <b>≈ ${_fmtKg(_r05(rm))} kg</b>` : ''}</div>
+        </div></details>`;
+}
+
+// ===================== PROGRAMAS DE VARIAS SEMANAS =====================
+// Un plan con principio y fin: cada semana tiene su fase (series, repeticiones y reserva) y
+// cada entreno su día (los días van rotando). La IA crea la rutina de cada día siguiendo
+// el programa (textoProgramaIA) y la app ajusta el peso al cambiar de repeticiones
+// (pesoParaPrograma). gym_programa (se sube a la nube): {activo: {id, inicio}, terminados: [{id, inicio, fin, entrenos}], recien}.
+// Las sesiones guardadas con un programa activo llevan programa: {id, inicio, semana, dia}.
+const PROGRAMAS = {
+    empezar: {
+        nombre: 'Empezar desde cero', ico: '🌱', semanas: 6, dias: 3, nivel: 'Principiante',
+        desc: 'Para aprender bien los ejercicios básicos y coger el hábito. Cuerpo completo 3 días por semana, subiendo poco a poco.',
+        diasNombres: [
+            ['Cuerpo completo A', 'cuerpo completo: sentadilla o prensa, un press (empuje horizontal), un remo y core'],
+            ['Cuerpo completo B', 'cuerpo completo: peso muerto rumano o puente de glúteo, press de hombro, jalón o dominada asistida y core'],
+            ['Cuerpo completo C', 'cuerpo completo: zancadas, flexiones o press inclinado, otro remo, core y 5-10 min de cardio suave'],
+        ],
+        fases: [
+            { hasta: 2, nombre: 'Aprender la técnica', series: '2-3', reps: '12-15', rir: 3, texto: 'pesos cómodos, técnica perfecta y ritmo controlado' },
+            { hasta: 4, nombre: 'Coger fuerza', series: '3', reps: '10-12', rir: 2 },
+            { hasta: 5, nombre: 'Apretar un poco', series: '3', reps: '8-10', rir: 1 },
+            { hasta: 6, nombre: 'Semana suave', series: '2', reps: '10', rir: 3, descarga: true },
+        ],
+    },
+    fuerza: {
+        nombre: 'Fuerza 8 semanas', ico: '🏋️', semanas: 8, dias: 3, nivel: 'Medio o avanzado',
+        desc: 'Para levantar más en los básicos: sentadilla, press banca, peso muerto y press militar. Menos repeticiones y más peso en cada bloque.',
+        diasNombres: [
+            ['Sentadilla y empuje', 'sentadilla con barra como ejercicio principal, press banca, y accesorios de pierna y tríceps'],
+            ['Peso muerto y tirón', 'peso muerto como ejercicio principal, dominadas o remo pesado, y accesorios de espalda, isquiotibiales y bíceps'],
+            ['Press y pierna', 'press militar como ejercicio principal, una variante de sentadilla (frontal o búlgara), y accesorios de hombro y core'],
+        ],
+        fases: [
+            { hasta: 3, nombre: 'Base', series: '4', reps: '6-8', rir: 2 },
+            { hasta: 6, nombre: 'Más fuerza', series: '4-5', reps: '4-6', rir: 2 },
+            { hasta: 7, nombre: 'Pico', series: '5', reps: '3', rir: 1, texto: 'el ejercicio principal del día en series de 3 pesadas; los accesorios, 3 × 8' },
+            { hasta: 8, nombre: 'Semana suave', series: '2-3', reps: '5', rir: 4, descarga: true },
+        ],
+    },
+    musculo: {
+        nombre: 'Ganar músculo 8 semanas', ico: '💪', semanas: 8, dias: 4, nivel: 'Medio',
+        desc: 'Torso y pierna 4 días por semana, con más trabajo en cada bloque para ganar músculo.',
+        diasNombres: [
+            ['Torso A', 'pecho y espalda pesados, luego hombro y brazos'],
+            ['Pierna A', 'cuádriceps (sentadilla o prensa), isquiotibiales, gemelos y core'],
+            ['Torso B', 'espalda y hombro con más series, pecho inclinado y brazos'],
+            ['Pierna B', 'glúteos e isquiotibiales (peso muerto rumano, hip thrust), cuádriceps a una pierna y core'],
+        ],
+        fases: [
+            { hasta: 3, nombre: 'Base', series: '3', reps: '10-12', rir: 2 },
+            { hasta: 6, nombre: 'Más volumen', series: '4', reps: '8-12', rir: 1 },
+            { hasta: 7, nombre: 'A tope', series: '4', reps: '8-10', rir: 1, texto: 'la última serie de los accesorios, cerca del fallo' },
+            { hasta: 8, nombre: 'Semana suave', series: '2', reps: '10', rir: 3, descarga: true },
+        ],
+    },
+    quemar: {
+        nombre: 'Quemar grasa 6 semanas', ico: '🔥', semanas: 6, dias: 3, nivel: 'Todos',
+        desc: 'Fuerza para no perder músculo y un final con circuito o intervalos para gastar más. 3 días por semana.',
+        diasNombres: [
+            ['Fuerza + circuito', 'cuerpo completo de fuerza (sentadilla, press, remo) y al final un circuito o AMRAP de 8-10 min'],
+            ['Fuerza + intervalos', 'cuerpo completo de fuerza (peso muerto o hip thrust, press de hombro, jalón) y al final un Tabata o EMOM'],
+            ['Circuito metabólico', 'superseries de cuerpo completo con poco descanso y un final de 10 min de cardio'],
+        ],
+        fases: [
+            { hasta: 2, nombre: 'Arranque', series: '3', reps: '10-12', rir: 2 },
+            { hasta: 4, nombre: 'Más ritmo', series: '3-4', reps: '10-12', rir: 2, texto: 'descansos más cortos (60-75 s) y superseries' },
+            { hasta: 5, nombre: 'A tope', series: '4', reps: '8-12', rir: 1 },
+            { hasta: 6, nombre: 'Semana suave', series: '2', reps: '12', rir: 3, descarga: true },
+        ],
+    },
+};
+
+function cargarPrograma() {
+    let p = null;
+    try { p = JSON.parse(localStorage.getItem('gym_programa') || 'null'); } catch { p = null; }
+    if (!p || typeof p !== 'object') p = {};
+    if (!p.activo || !PROGRAMAS[p.activo.id]) p.activo = null;
+    p.terminados = Array.isArray(p.terminados) ? p.terminados : [];
+    return p;
+}
+function guardarPrograma(p) {
+    localStorage.setItem('gym_programa', JSON.stringify(p));
+    scheduleSyncGym();
+}
+const _sesionesDelPrograma = a => cargarSesiones().filter(s => s.programa && s.programa.id === a.id && s.programa.inicio === a.inicio && s.completada !== 'no');
+
+// El programa de hoy: semana, fase y día que toca. Si ya ha pasado la última semana, lo da
+// por terminado (lo guarda en "terminados" y lo celebra en Entrenar).
+function programaHoy() {
+    const p = cargarPrograma();
+    const a = p.activo;
+    if (!a) return null;
+    const prog = PROGRAMAS[a.id];
+    const semana = Math.floor(diasDesde(a.inicio) / 7) + 1;
+    const hechas = _sesionesDelPrograma(a);
+    if (semana > prog.semanas) {
+        if (_currentGymUser && localStorage.getItem('gym_data_owner') === _currentGymUser) {
+            // Cuenta como terminado (y da medalla) solo si hizo al menos el 60 % de los entrenos
+            const completo = hechas.length >= Math.ceil(prog.semanas * prog.dias * 0.6);
+            p.terminados.push({ id: a.id, inicio: a.inicio, fin: fechaDeHoy(), entrenos: hechas.length, completo });
+            p.terminados = p.terminados.slice(-20);
+            p.activo = null;
+            p.recien = a.id;
+            guardarPrograma(p);
+            setTimeout(() => revisarLogros(), 500);
+        }
+        return null;
+    }
+    const fase = prog.fases.find(f => semana <= f.hasta) || prog.fases[prog.fases.length - 1];
+    const diaIdx = hechas.length % prog.dias;
+    const hechasSemana = hechas.filter(s => s.programa.semana === semana).length;
+    return { id: a.id, inicio: a.inicio, prog, semana, fase, diaIdx, dia: prog.diasNombres[diaIdx], hechasSemana, total: hechas.length };
+}
+
+// Programas acabados de verdad (los antiguos sin la marca cuentan si tenían entrenos)
+function programasCompletos(p = cargarPrograma()) {
+    return p.terminados.filter(t => t.completo === true || (t.completo === undefined && t.entrenos > 0));
+}
+
+function textoProgramaIA() {
+    const ph = programaHoy();
+    if (!ph) return '';
+    const f = ph.fase;
+    const yaCumplio = ph.hechasSemana >= ph.prog.dias;
+    return `\n📘 PROGRAMA EN CURSO: «${ph.prog.nombre}», semana ${ph.semana} de ${ph.prog.semanas} (fase «${f.nombre}»).
+HOY TOCA el día ${ph.diaIdx + 1} de ${ph.prog.dias}: «${ph.dia[0]}» → ${ph.dia[1]}.
+En la rutina principal: ${f.series} series de ${f.reps} repeticiones dejando unas ${f.rir} en reserva${f.texto ? `; ${f.texto}` : ''}.${f.descarga ? ' Es la SEMANA SUAVE del programa: menos series, pesos más bajos y nada al fallo.' : ''}
+${yaCumplio ? `(Esta semana ya ha hecho los ${ph.prog.dias} días del programa: hoy es un extra, mejor algo más ligero.)\n` : ''}Sigue el programa salvo que choque con sus molestias, su energía de hoy o las zonas que pida. Di en "mensaje" en qué semana y día del programa está.\n`;
+}
+
+// Al cambiar de repeticiones (p. ej. de 6-8 a 4-6) el peso se calcula con su máximo
+// estimado; en la semana suave, un 15 % menos. Si el rango es el mismo, manda la progresión.
+function pesoParaPrograma(nombre, kg) {
+    const ph = programaHoy();
+    if (!ph) return kg;
+    const h = ultimaVezEjercicio(nombre);
+    if (!h) return kg;
+    const ej = { nombre };
+    const redondea = k => esDeBarra(ej) ? Math.max(pesoBarraDe(ej), pesoConDiscos(ej, k, null)) : Math.max(0.5, _r05(k));
+    if (ph.fase.descarga) return descargaActiva() ? kg : redondea(kg * 0.85);
+    const rango = rangoReps(ph.fase.reps), antes = rangoReps(h.reps);
+    if (!rango || !antes) return kg;
+    const obj = (rango[0] + rango[1]) / 2, prev = (antes[0] + antes[1]) / 2;
+    if (Math.abs(obj - prev) < 2) return kg;
+    const f = fuerzaEstimada(h.pesoUsado, h.repsHechas || prev, h.rir);
+    if (!f) return kg;
+    return redondea(f / (1 + (obj + (ph.fase.rir || 2)) / 30));
+}
+
+function empezarPrograma(id) {
+    const prog = PROGRAMAS[id];
+    if (!prog) return;
+    const p = cargarPrograma();
+    if (p.activo && !confirm(`Ya sigues «${PROGRAMAS[p.activo.id].nombre}». ¿Lo dejas y empiezas «${prog.nombre}»?`)) return;
+    p.activo = { id, inicio: fechaDeHoy() };
+    p.recien = null;
+    guardarPrograma(p);
+    avisoGuardado(`${prog.ico} ¡Empiezas «${prog.nombre}»!`);
+    _acordAbiertos.delete('acord-programas');
+    mostrarFormulario();
+    window.scrollTo(0, 0);
+}
+function dejarPrograma() {
+    const p = cargarPrograma();
+    if (!p.activo || !confirm(`¿Dejar el programa «${PROGRAMAS[p.activo.id].nombre}»? Tus entrenos se quedan en el historial.`)) return;
+    p.activo = null;
+    guardarPrograma(p);
+    renderizarProgramaHoy();
+    renderizarProgramas();
+}
+function cerrarProgramaTerminado() {
+    const p = cargarPrograma();
+    p.recien = null;
+    guardarPrograma(p);
+    renderizarProgramaHoy();
+}
+
+// Dentro de "Tu entreno de hoy": qué toca del programa
+function renderizarProgramaHoy() {
+    const cont = document.getElementById('prog-hoy');
+    if (!cont) return;
+    const ph = programaHoy();
+    const p = cargarPrograma();
+    if (!ph) {
+        const ult = p.terminados[p.terminados.length - 1];
+        const pr = p.recien && PROGRAMAS[p.recien];
+        const completo = !ult || ult.id !== p.recien || programasCompletos({ terminados: [ult] }).length > 0;
+        cont.innerHTML = !pr ? '' : completo
+            ? `<div class="prog-hoy fin"><b>🎉 ¡Has terminado «${escaparHTML(pr.nombre)}»!</b><span>Enhorabuena por llegar al final. Puedes empezar otro en «📘 Programas de varias semanas».</span><button onclick="cerrarProgramaTerminado()" aria-label="Cerrar">✕</button></div>`
+            : `<div class="prog-hoy fin"><b>⏰ Se ha acabado el tiempo de «${escaparHTML(pr.nombre)}»</b><span>Hiciste ${ult.entrenos} de ${pr.semanas * pr.dias} entrenos. Puedes volver a empezarlo o elegir otro en «📘 Programas de varias semanas».</span><button onclick="cerrarProgramaTerminado()" aria-label="Cerrar">✕</button></div>`;
+        return;
+    }
+    const pct = Math.round(((ph.semana - 1) + Math.min(1, ph.hechasSemana / ph.prog.dias)) / ph.prog.semanas * 100);
+    cont.innerHTML = `<div class="prog-hoy">
+        <div class="prog-hoy-cab">${ph.prog.ico} <b>${escaparHTML(ph.prog.nombre)}</b> · Semana ${ph.semana} de ${ph.prog.semanas}</div>
+        <div class="prog-hoy-dia">Hoy toca: <b>${escaparHTML(ph.dia[0])}</b> <small>(día ${ph.diaIdx + 1} de ${ph.prog.dias} · ${escaparHTML(ph.fase.nombre)}: ${ph.fase.series} × ${ph.fase.reps})</small></div>
+        <div class="prog-barra"><i style="width:${Math.max(3, pct)}%"></i></div>
+        <small class="prog-hoy-sem">${ph.hechasSemana >= ph.prog.dias ? `✅ Ya has hecho los ${ph.prog.dias} días de esta semana` : `Esta semana: ${ph.hechasSemana} de ${ph.prog.dias} entrenos`}</small>
+    </div>`;
+}
+
+// El acordeón "Programas de varias semanas" de Entrenar
+function renderizarProgramas() {
+    const cont = document.getElementById('programas-lista');
+    if (!cont) return;
+    const p = cargarPrograma();
+    const ph = programaHoy();
+    const badge = document.getElementById('badge-programas');
+    const completos = programasCompletos(p);
+    if (badge) badge.textContent = ph ? `Semana ${ph.semana}/${ph.prog.semanas}` : completos.length ? `✓ ${completos.length} ${completos.length === 1 ? 'terminado' : 'terminados'}` : '';
+    const veces = id => completos.filter(t => t.id === id).length;
+    cont.innerHTML = (ph ? `<div class="prog-actual">
+            <b>${ph.prog.ico} Sigues «${escaparHTML(ph.prog.nombre)}»</b>
+            <span>Empezaste el ${p.activo.inicio}. Llevas ${ph.total} ${ph.total === 1 ? 'entreno' : 'entrenos'}. Semana ${ph.semana} de ${ph.prog.semanas}: ${escaparHTML(ph.fase.nombre)}.</span>
+            <button class="prog-dejar" onclick="dejarPrograma()">Dejar el programa</button>
+        </div>` : `<p class="acord-vacio">Elige un plan con principio y fin. Cada vez que crees tu rutina, tu entrenador seguirá el programa: qué día toca, cuántas series y repeticiones, y una semana suave al final.</p>`)
+        + Object.entries(PROGRAMAS).map(([id, g]) => `<div class="prog-card${ph && ph.id === id ? ' actual' : ''}">
+            <div class="prog-card-cab"><span class="prog-ico">${g.ico}</span><div><b>${escaparHTML(g.nombre)}</b><small>${g.semanas} semanas · ${g.dias} días por semana · ${escaparHTML(g.nivel)}${veces(id) ? ` · ✓ terminado ${veces(id) === 1 ? '' : veces(id) + ' veces'}` : ''}</small></div></div>
+            <p>${escaparHTML(g.desc)}</p>
+            <div class="prog-fases">${g.fases.map((f, i) => {
+                const desde = i ? g.fases[i - 1].hasta + 1 : 1;
+                return `<span${f.descarga ? ' class="suave"' : ''}><b>Sem. ${desde}${f.hasta > desde ? '-' + f.hasta : ''}</b> ${escaparHTML(f.nombre)}</span>`;
+            }).join('')}</div>
+            <div class="prog-dias">${g.diasNombres.map((d, i) => `<span>Día ${i + 1}: ${escaparHTML(d[0])}</span>`).join('')}</div>
+            ${ph && ph.id === id ? '<div class="prog-es-tuyo">✓ Es tu programa ahora</div>' : `<button class="prog-empezar" onclick="empezarPrograma('${id}')">Empezar este programa</button>`}
+        </div>`).join('');
+}
+
+// ===================== PRUEBAS DE FORMA (cada mes) =====================
+// Flexiones, plancha, sentadillas en 1 minuto y 1 km corriendo, para comparar mes a mes.
+// gym_pruebas (se sube a la nube): [{fecha, flexiones, plancha, sentadillas, km1}] (km1 en
+// segundos), máximo 60. Progreso → "Pruebas de forma" (acord-pruebas).
+const PRUEBAS = [
+    { id: 'flexiones', ico: '💪', nombre: 'Flexiones', ud: 'reps', como: 'Todas las que puedas seguidas, con el cuerpo recto y bajando hasta casi tocar el suelo. Si aún no puedes, hazlas con las rodillas apoyadas (y hazlas siempre igual).' },
+    { id: 'plancha', ico: '🧱', nombre: 'Plancha', ud: 'seg', crono: 'subir', como: 'Apoyado en los antebrazos y las puntas de los pies, con el cuerpo recto. Aguanta hasta que no puedas mantener la postura.' },
+    { id: 'sentadillas', ico: '🦵', nombre: 'Sentadillas en 1 minuto', ud: 'reps', crono: 60, como: 'Sin peso, bajando hasta que los muslos queden paralelos al suelo. Todas las que puedas en 60 segundos.' },
+    { id: 'km1', ico: '🏃', nombre: '1 km corriendo', ud: 'tiempo', menosMejor: true, como: 'Lo más rápido que puedas aguantar. Puedes medirlo con el GPS de la app y apuntar aquí el tiempo (minutos:segundos).' },
+];
+const DIAS_ENTRE_PRUEBAS = 28;
+let _prAbierto = false, _prTimer = null;
+
+function cargarPruebas() {
+    try { const l = JSON.parse(localStorage.getItem('gym_pruebas') || '[]'); return Array.isArray(l) ? l : []; } catch { return []; }
+}
+const _fmtPrueba = (t, v) => v == null || v === '' ? '—' : t.ud === 'tiempo' ? `${Math.floor(v / 60)}:${String(Math.round(v % 60)).padStart(2, '0')}` : `${v} ${t.ud}`;
+function _leerPrueba(t, txt) {
+    txt = String(txt || '').trim();
+    if (!txt) return null;
+    if (t.ud === 'tiempo') {
+        const m = txt.match(/^(\d{1,2})[:.,'´ ](\d{1,2})$/);
+        const s = m ? parseInt(m[1]) * 60 + parseInt(m[2]) : (/^\d+$/.test(txt) ? (parseInt(txt) < 30 ? parseInt(txt) * 60 : parseInt(txt)) : NaN);
+        return s >= 120 && s <= 1800 ? s : NaN;
+    }
+    if (t.ud === 'seg') { // segundos ("90") o minutos:segundos ("1:30")
+        const m = txt.match(/^(\d{1,2})[:.,'´ ](\d{1,2})$/);
+        const s = m ? parseInt(m[1]) * 60 + parseInt(m[2]) : (/^\d+$/.test(txt) ? parseInt(txt) : NaN);
+        return s >= 0 && s <= 1200 ? s : NaN;
+    }
+    const n = /^\d+$/.test(txt) ? parseInt(txt) : NaN;
+    return n >= 0 && n <= 300 ? n : NaN;
+}
+function estadoPruebas() {
+    const l = cargarPruebas();
+    const ult = l[l.length - 1];
+    const dias = ult ? diasDesde(ult.fecha) : null;
+    return { lista: l, ult, dias, toca: !ult || dias >= DIAS_ENTRE_PRUEBAS };
+}
+
+function crearWidgetPruebas() {
+    const e = estadoPruebas();
+    const acc = crearAcordeon({ id: 'acord-pruebas', ico: '🧪', color: 'ac-verde', titulo: 'Pruebas de forma',
+        leyenda: 'Una vez al mes: flexiones, plancha, sentadillas y 1 km. Mira cuánto mejoras',
+        badge: !e.ult ? '¡Haz la primera!' : e.toca ? '⏰ Toca hacerlas' : `Próximas en ${DIAS_ENTRE_PRUEBAS - e.dias} días` });
+    acc.cuerpo.innerHTML = '<div class="pr-cont"></div>';
+    pintarPruebas(acc.cuerpo.querySelector('.pr-cont'));
+    return acc.el;
+}
+
+function pintarPruebas(cont = document.querySelector('#acord-pruebas .pr-cont')) {
+    if (!cont) return;
+    const { lista, ult, toca } = estadoPruebas();
+    let html = '';
+    if (lista.length) {
+        const prev = lista.length > 1 ? lista[lista.length - 2] : null;
+        html += `<div class="pr-tabla">${PRUEBAS.map(t => {
+            const v = ult[t.id], a = prev ? prev[t.id] : null;
+            const valores = lista.map(x => x[t.id]).filter(x => x > 0);
+            const mejor = valores.length ? (t.menosMejor ? Math.min(...valores) : Math.max(...valores)) : null;
+            let dif = '';
+            if (v > 0 && a > 0 && v !== a) {
+                const mejora = t.menosMejor ? v < a : v > a;
+                const d = Math.abs(v - a);
+                dif = `<span class="pr-dif ${mejora ? 'mejor' : 'peor'}">${mejora ? '▲' : '▼'} ${t.ud === 'tiempo' ? _fmtPrueba(t, d).replace(/^0:/, '') + ' s' : d}</span>`;
+            }
+            return `<div class="pr-fila"><span class="pr-ico">${t.ico}</span><div class="pr-nom"><b>${escaparHTML(t.nombre)}</b><small>${mejor ? `🏆 Mejor: ${_fmtPrueba(t, mejor)}` : 'Aún sin hacer'}</small></div>
+                <div class="pr-val"><b>${_fmtPrueba(t, v)}</b>${dif}</div></div>`;
+        }).join('')}</div>
+        <p class="pr-ult">Últimas: ${ult.fecha}${lista.length > 1 ? ` · comparadas con las del ${lista[lista.length - 2].fecha}` : ''}</p>`;
+    } else {
+        html += `<p class="acord-vacio">Son 4 pruebas sencillas, sin material, para saber cómo estás de forma. Repítelas cada mes y verás lo que mejoras.</p>`;
+    }
+    if (_prAbierto) {
+        html += `<div class="pr-form">
+            <p class="pr-aviso">Hazlas descansado (no después de entrenar) y calienta 5 minutos antes. No hace falta hacerlas todas el mismo día: apunta las que hagas.</p>
+            ${PRUEBAS.map(t => `<div class="pr-prueba">
+                <div class="pr-prueba-cab">${t.ico} <b>${escaparHTML(t.nombre)}</b></div>
+                <p>${escaparHTML(t.como)}</p>
+                <div class="pr-entrada">
+                    <input id="pr-${t.id}" ${t.ud === 'tiempo' ? 'type="text" inputmode="numeric" placeholder="min:seg (ej. 5:30)"' : t.ud === 'seg' ? 'type="text" inputmode="numeric" placeholder="segundos o min:seg"' : 'type="number" inputmode="numeric" min="0" placeholder="repeticiones"'}>
+                    ${t.crono ? `<button class="pr-crono" id="pr-crono-${t.id}" onclick="cronoPrueba('${t.id}')">${t.crono === 'subir' ? '⏱ Cronometrar' : '⏱ Empezar 1 minuto'}</button>` : ''}
+                </div>
+            </div>`).join('')}
+            <div class="fc-botones"><button class="fc-si" onclick="guardarPruebas()">💾 Guardar resultados</button><button class="fc-no" onclick="_prAbierto = false; pararCronoPrueba(); pintarPruebas()">Cancelar</button></div>
+        </div>`;
+    } else {
+        html += `<button class="pr-hacer${toca ? ' toca' : ''}" onclick="_prAbierto = true; pintarPruebas()">${!lista.length ? '🧪 Hacer mis primeras pruebas' : lista[lista.length - 1].fecha === fechaDeHoy() ? '✏️ Apuntar o corregir las de hoy' : '🧪 Hacer las pruebas de este mes'}</button>`;
+    }
+    cont.innerHTML = html;
+}
+
+function pararCronoPrueba() {
+    if (_prTimer) { clearInterval(_prTimer.int); _prTimer = null; }
+    soltarPantalla('temporizador');
+}
+// Plancha: cuenta hacia arriba y al parar apunta los segundos. Sentadillas: 1 minuto hacia atrás.
+function cronoPrueba(id) {
+    const t = PRUEBAS.find(x => x.id === id);
+    const btn = document.getElementById('pr-crono-' + id), inp = document.getElementById('pr-' + id);
+    if (!t || !btn) return;
+    _prepararAudio && _prepararAudio();
+    if (_prTimer && _prTimer.id === id) {
+        const s = Math.round((Date.now() - _prTimer.t0) / 1000);
+        pararCronoPrueba();
+        if (t.crono === 'subir') { inp.value = s; hablar(`${s} segundos`); }
+        btn.textContent = t.crono === 'subir' ? '⏱ Cronometrar' : '⏱ Empezar 1 minuto';
+        return;
+    }
+    pararCronoPrueba();
+    document.querySelectorAll('.pr-crono').forEach(b => { const x = PRUEBAS.find(p => 'pr-crono-' + p.id === b.id); b.textContent = x && x.crono === 'subir' ? '⏱ Cronometrar' : '⏱ Empezar 1 minuto'; });
+    mantenerPantallaEncendida('temporizador');
+    _prTimer = { id, t0: Date.now(), int: null };
+    hablar(t.crono === 'subir' ? '¡Ya!' : 'Un minuto. ¡Ya!');
+    const tick = () => {
+        const s = Math.floor((Date.now() - _prTimer.t0) / 1000);
+        if (t.crono === 'subir') { btn.textContent = `⏹ Parar · ${s} s`; return; }
+        const quedan = t.crono - s;
+        btn.textContent = `⏹ Parar · ${Math.max(0, quedan)} s`;
+        if (quedan > 0 && quedan <= 10) avisoSegundo(quedan, t.crono);
+        if (quedan <= 0) {
+            pararCronoPrueba();
+            btn.textContent = '⏱ Empezar 1 minuto';
+            hablar('¡Tiempo! Apunta cuántas has hecho.');
+            if (navigator.vibrate) navigator.vibrate([300, 100, 300]);
+            inp.focus();
+        }
+    };
+    _prTimer.int = setInterval(tick, 250);
+    tick();
+}
+
+function guardarPruebas() {
+    const nuevo = {};
+    let mal = false;
+    PRUEBAS.forEach(t => {
+        const inp = document.getElementById('pr-' + t.id);
+        const v = _leerPrueba(t, inp && inp.value);
+        if (v === null) return;
+        if (isNaN(v)) { mal = true; inp.style.borderColor = '#ef4444'; setTimeout(() => inp.style.borderColor = '', 1800); return; }
+        nuevo[t.id] = v;
+    });
+    if (mal) { avisoRapido('Revisa el dato marcado en rojo'); return; }
+    if (!Object.keys(nuevo).length) { avisoRapido('Apunta al menos una prueba'); return; }
+    pararCronoPrueba();
+    const lista = cargarPruebas();
+    const hoy = fechaDeHoy();
+    const i = lista.findIndex(x => x.fecha === hoy);
+    if (i >= 0) Object.assign(lista[i], nuevo); else lista.push({ fecha: hoy, ...nuevo });
+    localStorage.setItem('gym_pruebas', JSON.stringify(lista.slice(-60)));
+    scheduleSyncGym();
+    _prAbierto = false;
+    avisoGuardado('🧪 Pruebas guardadas');
+    _acordAbiertos.add('acord-pruebas');
+    mostrarProgreso();
+    const el = document.getElementById('acord-pruebas');
+    if (el) el.scrollIntoView({ block: 'start' });
+    setTimeout(() => revisarLogros(), 900);
+}
+
+// Para la IA del chat: las dos últimas pruebas
+function textoPruebasIA() {
+    const l = cargarPruebas();
+    if (!l.length) return '';
+    const linea = x => PRUEBAS.filter(t => x[t.id] > 0).map(t => `${t.nombre} ${_fmtPrueba(t, x[t.id])}`).join(', ');
+    return `\nPRUEBAS DE FORMA: ${l.slice(-2).map(x => `${x.fecha}: ${linea(x)}`).join(' | ')}\n`;
+}
+
+// ===================== RECUPERAR EL PIN CON UN CÓDIGO =====================
+// Al crear el PIN (o desde el Perfil) se crea un código de 12 letras y números que el usuario
+// guarda. El servidor solo guarda su huella (POST /codigo). Si olvida el PIN: código + PIN
+// nuevo (POST /recuperar). El código vale una vez: al usarlo se crea otro.
+const _ALFA_COD = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function generarCodigoRecuperacion() {
+    const b = crypto.getRandomValues(new Uint8Array(12));
+    return [...b].map(x => _ALFA_COD[x % 32]).join('').match(/.{4}/g).join('-');
+}
+const normalizarCodigo = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+async function crearCodigoRecuperacion(name = _currentGymUser) {
+    const codigo = generarCodigoRecuperacion();
+    const r = await fetch(`${GYM_WORKER}/codigo?name=${encodeURIComponent(name)}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', ...cabecerasPin(name) },
+        body: JSON.stringify({ codigo: normalizarCodigo(codigo) }),
+    });
+    const d = await r.json().catch(() => null);
+    if (r.ok && d && d.ok) return codigo;
+    throw new Error(!d ? 'servidor_antiguo' : (d.error || 'error'));
+}
+
+function mostrarCodigoRecuperacion(codigo, intro = '') {
+    return new Promise(resolve => {
+        document.getElementById('codigo-recuperacion')?.remove();
+        const div = document.createElement('div');
+        div.id = 'codigo-recuperacion';
+        div.className = 'medalla-nueva cod-rec';
+        div.innerHTML = `<div class="mn-caja" role="dialog" aria-label="Código para recuperar el PIN">
+            <div class="mn-confeti" aria-hidden="true">🔑</div>
+            <div class="mn-tit">Tu código para recuperar el PIN</div>
+            ${intro ? `<p class="cod-intro">${intro}</p>` : ''}
+            <div class="cod-codigo">${codigo}</div>
+            <p class="cod-texto">Apúntalo en un sitio seguro (en las notas del móvil o haz una captura de pantalla). <b>Si algún día olvidas el PIN</b>, con este código podrás poner uno nuevo. Solo vale una vez y no se lo des a nadie.</p>
+            <button class="mn-ver cod-copiar">📋 Copiar el código</button>
+            <button class="mn-ok cod-ok">Ya lo he guardado</button>
+        </div>`;
+        document.body.appendChild(div);
+        div.querySelector('.cod-copiar').onclick = async e => {
+            try { await navigator.clipboard.writeText(codigo); e.target.textContent = '✓ Copiado'; } catch { e.target.textContent = 'Cópialo a mano'; }
+        };
+        div.querySelector('.cod-ok').onclick = () => { div.remove(); resolve(); };
+    });
+}
+
+const _textoErrorCodigo = e => e === 'servidor_antiguo'
+    ? 'El servidor aún no tiene esta función: hay que copiar el nuevo servidor/worker.js en Cloudflare.'
+    : e === 'sin_pin' ? 'Tu perfil aún no tiene PIN.'
+    : e === 'pin_incorrecto' || e === 'pin_requerido' ? 'El PIN guardado ya no vale: sal y vuelve a entrar con tu PIN.'
+    : e === 'bloqueado' ? 'Demasiados intentos: espera 15 minutos.'
+    : 'No se ha podido. Inténtalo con conexión.';
+
+// Perfil → "🔑 Código para recuperar el PIN"
+async function botonCodigoRecuperacion() {
+    const name = _currentGymUser;
+    if (!name) return;
+    const estado = document.getElementById('codigo-estado');
+    const est = await consultarEstado(name);
+    if (est.tieneCodigo && !confirm('Ya tienes un código. Si creas uno nuevo, el anterior dejará de valer. ¿Crear uno nuevo?')) return;
+    try {
+        const codigo = await crearCodigoRecuperacion(name);
+        await mostrarCodigoRecuperacion(codigo);
+        estado.textContent = '✅ Código creado. Guárdalo bien: es la única forma de recuperar tu PIN.';
+    } catch (e) {
+        estado.textContent = '❌ ' + _textoErrorCodigo(e.message);
+    }
+    estado.style.display = 'block';
+}
+
+// "¿Has olvidado el PIN?": código + PIN nuevo. Devuelve el PIN nuevo o null (Volver).
+async function recuperarPinFlujo(name) {
+    let error = '';
+    while (true) {
+        const d = await pedirPin(name, 'recuperar', error);
+        if (!d) return null;
+        try {
+            const r = await fetch(`${GYM_WORKER}/recuperar?name=${encodeURIComponent(name)}`, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ codigo: d.codigo, nuevo: d.pin }),
+            });
+            const j = await r.json().catch(() => null);
+            if (r.ok && j && j.ok) {
+                guardarPin(name, d.pin);
+                // El código ya se ha usado: se crea otro y se enseña
+                try {
+                    const nuevo = await crearCodigoRecuperacion(name);
+                    await mostrarCodigoRecuperacion(nuevo, '✅ PIN cambiado. Tu código anterior ya no vale: este es el nuevo.');
+                } catch {}
+                return d.pin;
+            }
+            error = !j ? 'El servidor aún no tiene esta función. Pide a quien gestiona la app que la active.'
+                : j.error === 'sin_codigo' ? 'Este perfil no tiene código de recuperación. Pide a quien gestiona la app que borre tu perfil para empezar de nuevo.'
+                : j.error === 'bloqueado' ? `Demasiados intentos. Espera ${j.minutos || 15} minutos.`
+                : j.error === 'codigo_incorrecto' ? `Ese código no es correcto.${j.intentosRestantes ? ` Te quedan ${j.intentosRestantes} intentos.` : ''}`
+                : 'No se ha podido. Inténtalo otra vez.';
+        } catch { error = 'Sin conexión. Inténtalo más tarde.'; }
+    }
+}
+// Pedir el PIN para entrar, con la opción de recuperarlo
+async function pedirPinEntrar(name, aviso = '') {
+    while (true) {
+        const r = await pedirPin(name, 'entrar', aviso);
+        if (r !== '__recuperar') return r;
+        const nuevo = await recuperarPinFlujo(name);
+        if (nuevo) return nuevo;
+        aviso = '';
+    }
+}
+
 // ===================== ACORDEONES =====================
 // Tarjeta plegable: icono de color, título, una frase con lo que hay dentro y un dato.
 // Los que se abren se recuerdan mientras la app está abierta (al repintar siguen abiertos).
@@ -10772,6 +11513,9 @@ function mostrarProgreso() {
 
     // — FOTOS DE TU CAMBIO (solo en este móvil) —
     contenedor.appendChild(crearWidgetFotosCuerpo());
+
+    // — PRUEBAS DE FORMA (cada mes) —
+    contenedor.appendChild(crearWidgetPruebas());
 
     // — PROGRESIÓN DE EJERCICIOS (gráficas) —
     // Solo pesos levantados de verdad. La fuerza estimada junta peso y repeticiones
@@ -11826,7 +12570,7 @@ ${lesiones ? `- Lesiones/limitaciones: ${lesiones}` : ''}
 ${textoPreferenciasIA(perfil)}
 - Qué busca: ${nombreObjetivo(nivelYObjetivo(perfil).objetivoTipo)}
 ${objetivo ? `- Objetivo personal: ${objetivo}` : ''}
-${textoMedidasIA()}
+${textoMedidasIA()}${textoPruebasIA()}
 ESTADÍSTICAS GLOBALES:
 - Total sesiones registradas: ${stats.total}
 - Sesiones este mes: ${stats.estesMes}
@@ -14202,6 +14946,7 @@ function _mgRenderEjercicio() {
             ${ej.descanso_series ? `<span class="mg-tag">Descanso: ${ej.descanso_series}</span>` : ''}
         </div>
         <div class="mg-serie-info">Serie ${_mg.serie} de ${series}</div>
+        <div id="mg-nota"></div>
         ${_mg.serie === 1 ? htmlFotoEjercicio(ej) : ''}
         ${progHtml}
         ${ej.explicacion ? `<div class="mg-explicacion">${ej.explicacion}</div>` : ''}
@@ -14217,6 +14962,7 @@ function _mgRenderEjercicio() {
         <div id="mg-cambio"></div>
         <div id="mg-timer-area"></div>
     `;
+    pintarNotaEjercicio(document.getElementById('mg-nota'), ej);
     const kgMg = document.getElementById('mg-peso-inp'), discosMg = document.getElementById('mg-discos');
     if (kgMg && discosMg) kgMg.addEventListener('input', () => { discosMg.innerHTML = htmlDiscos(ej, kgMg.value); });
     // Por tiempo: cronómetro que al acabar da la serie por hecha
@@ -14254,11 +15000,13 @@ function _mgRenderCalentamiento(ej, ic) {
         <div class="mg-nombre">${escaparHTML(ej.nombre)}</div>
         <div class="mg-tags"><span class="mg-tag">${_fmtKg(c.kg)} kg</span><span class="mg-tag">${c.reps} reps</span><span class="mg-tag">Descanso ${DESCANSO_CALENTAMIENTO} s</span></div>
         <div class="mg-explicacion">Sube poco a poco hasta tu peso de hoy (<b>${_fmtKg(_num(r.series[0].kg))} kg</b>). Hazlas suaves, sin cansarte: no cuentan para tus marcas.</div>
+        <div id="mg-nota"></div>
         ${ic === 0 ? htmlFotoEjercicio(ej) : ''}
         ${htmlDiscos(ej, c.kg)}
         <button class="mg-btn-serie" onclick="_mgCalentHecho(${ic})">✓ Hecho</button>
         <button class="mg-btn-saltar" onclick="_mgSaltarCalent()">Saltar el calentamiento →</button>
         <div id="mg-timer-area"></div>`;
+    pintarNotaEjercicio(document.getElementById('mg-nota'), ej);
     hablar(ic === 0 ? `${ej.nombre}. Primero calentamos: ${c.reps} repeticiones ${vozKg(c.kg)}.`
         : `Calentamiento ${ic + 1}: ${c.reps} ${c.reps === 1 ? 'repetición' : 'repeticiones'} ${vozKg(c.kg)}.`);
     document.getElementById('modo-guiado').scrollTo(0, 0);
@@ -14477,7 +15225,7 @@ async function loadGymUserList() {
 }
 
 // Datos de entrenamiento de cada usuario (la clave de Groq nunca entra aquí)
-const GYM_CLAVES_DATOS = ['gym_perfil','gym_material','gym_sesiones','gym_records','gym_reto','gym_plan_semanal','gym_peso_corporal','gym_descarga','gym_memoria','gym_chat','gym_favoritas','gym_medidas','gym_logros'];
+const GYM_CLAVES_DATOS = ['gym_perfil','gym_material','gym_sesiones','gym_records','gym_reto','gym_plan_semanal','gym_peso_corporal','gym_descarga','gym_memoria','gym_chat','gym_favoritas','gym_medidas','gym_logros','gym_notas_ej','gym_programa','gym_pruebas'];
 
 function clearLocalGymData() {
     GYM_CLAVES_DATOS.forEach(k => localStorage.removeItem(k));
@@ -14593,7 +15341,7 @@ async function consultarEstado(name) {
         const r = await fetch(`${GYM_WORKER}/estado?name=${encodeURIComponent(name)}`, { signal: ctrl.signal });
         if (!r.ok) return { servidorConPin: false };
         const d = await r.json();
-        return { servidorConPin: true, existe: !!d.existe, tienePin: !!d.tienePin };
+        return { servidorConPin: true, existe: !!d.existe, tienePin: !!d.tienePin, tieneCodigo: !!d.tieneCodigo };
     } catch {
         return { sinConexion: true };
     }
@@ -14608,6 +15356,7 @@ function pedirPin(name, modo, error = '') {
             crear:   ['Elige tu PIN', `Protege el perfil de <b>${escaparHTML(name)}</b> con un PIN de 6 cifras. Sin él, nadie podrá ver ni cambiar tus datos. Este móvil lo recordará.`, 'Guardar PIN y entrar →'],
             entrar:  ['Escribe tu PIN', `El perfil de <b>${escaparHTML(name)}</b> está protegido. Escribe tu PIN de 6 cifras (solo una vez en este móvil).<br><br>¿No eres ${escaparHTML(name)}? Pulsa «Volver» y escribe tu nombre para crear tu propio perfil.`, 'Entrar →'],
             cambiar: ['Nuevo PIN', 'Elige tu nuevo PIN de 6 cifras.', 'Cambiar PIN'],
+            recuperar: ['Recuperar tu PIN', `Escribe el <b>código de recuperación</b> de <b>${escaparHTML(name)}</b> (el que guardaste al crear el PIN) y elige un PIN nuevo.<br><br><small>¿No tienes código? Pide a quien gestiona la app que borre tu perfil para empezar de nuevo.</small>`, 'Poner el PIN nuevo →'],
         }[modo];
         document.getElementById('gym-user-modal').classList.remove('hidden');
         $('gym-paso-nombre').style.display = 'none';
@@ -14617,12 +15366,14 @@ function pedirPin(name, modo, error = '') {
         $('gym-pin-ok').textContent = textos[2];
         $('gym-pin-2').style.display = modo === 'entrar' ? 'none' : '';
         $('gym-pin-nota').style.display = modo === 'entrar' ? '' : 'none';
-        $('gym-pin-1').value = ''; $('gym-pin-2').value = '';
+        $('gym-pin-codigo').style.display = modo === 'recuperar' ? '' : 'none';
+        $('gym-pin-1').placeholder = modo === 'recuperar' ? 'PIN nuevo (6 cifras)' : '6 cifras';
+        $('gym-pin-1').value = ''; $('gym-pin-2').value = ''; $('gym-pin-codigo').value = '';
         $('gym-pin-error').textContent = error;
-        setTimeout(() => $('gym-pin-1').focus(), 50);
+        setTimeout(() => $(modo === 'recuperar' ? 'gym-pin-codigo' : 'gym-pin-1').focus(), 50);
 
         const terminar = valor => {
-            $('gym-pin-ok').onclick = $('gym-pin-volver').onclick = null;
+            $('gym-pin-ok').onclick = $('gym-pin-volver').onclick = $('gym-pin-olvido').onclick = null;
             $('gym-pin-1').onkeydown = $('gym-pin-2').onkeydown = null;
             $('gym-paso-pin').style.display = 'none';
             $('gym-paso-nombre').style.display = '';
@@ -14632,9 +15383,16 @@ function pedirPin(name, modo, error = '') {
             const p1 = $('gym-pin-1').value.trim(), p2 = $('gym-pin-2').value.trim();
             if (!/^\d{6}$/.test(p1)) { $('gym-pin-error').textContent = 'El PIN son 6 cifras.'; return; }
             if (modo !== 'entrar' && p1 !== p2) { $('gym-pin-error').textContent = 'Los dos PIN no coinciden.'; return; }
+            if (modo === 'recuperar') {
+                const codigo = normalizarCodigo($('gym-pin-codigo').value);
+                if (codigo.length !== 12) { $('gym-pin-error').textContent = 'El código tiene 12 letras y números.'; return; }
+                terminar({ codigo, pin: p1 });
+                return;
+            }
             terminar(p1);
         };
         $('gym-pin-ok').onclick = aceptar;
+        $('gym-pin-olvido').onclick = () => terminar('__recuperar');
         $('gym-pin-volver').onclick = () => terminar(null);
         $('gym-pin-1').onkeydown = $('gym-pin-2').onkeydown = e => { if (e.key === 'Enter') aceptar(); };
     });
@@ -14701,6 +15459,9 @@ async function loadGymUserData(name) {
         if (d.gym_favoritas)       localStorage.setItem('gym_favoritas',      JSON.stringify(d.gym_favoritas));
         if (d.gym_medidas)         localStorage.setItem('gym_medidas',        JSON.stringify(d.gym_medidas));
         if (d.gym_logros)          localStorage.setItem('gym_logros',         JSON.stringify(d.gym_logros));
+        if (d.gym_notas_ej)        localStorage.setItem('gym_notas_ej',       JSON.stringify(d.gym_notas_ej));
+        if (d.gym_programa)        localStorage.setItem('gym_programa',       JSON.stringify(d.gym_programa));
+        if (d.gym_pruebas)         localStorage.setItem('gym_pruebas',        JSON.stringify(d.gym_pruebas));
         _chatDe = null; // el chat en pantalla se vuelve a leer del perfil cargado
         // La API Key de Groq ya no se guarda en la nube (cualquiera con el nombre
         // de usuario podía leerla). Se queda solo en este navegador.
@@ -14746,6 +15507,9 @@ async function syncGymUser() {
             gym_favoritas:      JSON.parse(localStorage.getItem('gym_favoritas')      || '[]'),
             gym_medidas:        JSON.parse(localStorage.getItem('gym_medidas')        || '[]'),
             gym_logros:         JSON.parse(localStorage.getItem('gym_logros')         || 'null'),
+            gym_notas_ej:       JSON.parse(localStorage.getItem('gym_notas_ej')       || '{}'),
+            gym_programa:       JSON.parse(localStorage.getItem('gym_programa')       || 'null'),
+            gym_pruebas:        JSON.parse(localStorage.getItem('gym_pruebas')        || '[]'),
             gym_groq_key:       undefined, // borra de la nube la clave que se subía antes
             _publico:           actividadPublica(), // solo si el usuario ha decidido compartirla
         };
@@ -14826,7 +15590,7 @@ async function selectGymUser(name) {
             guardarPin(name, pin);
             nuevoPin = true;
         } else if (!pinGuardado(name)) {
-            const pin = await pedirPin(name, 'entrar');
+            const pin = await pedirPinEntrar(name);
             if (!pin) { openGymUserModal(); return; }
             guardarPin(name, pin);
         }
@@ -14839,7 +15603,7 @@ async function selectGymUser(name) {
         const aviso = res.error === 'bloqueado'
             ? `Demasiados intentos. Perfil bloqueado ${res.minutos || 15} minutos.`
             : (res.intentosRestantes ? `PIN incorrecto. Te quedan ${res.intentosRestantes} intentos.` : 'Escribe tu PIN.');
-        const pin = await pedirPin(name, 'entrar', aviso);
+        const pin = await pedirPinEntrar(name, aviso);
         if (!pin) { openGymUserModal(); return; }
         guardarPin(name, pin);
         res = await loadGymUserData(name);
@@ -14852,6 +15616,10 @@ async function selectGymUser(name) {
     document.getElementById('sidebar-switch-user').style.display = 'block';
     // Perfil recién protegido: se guarda ya en la nube para dejar el PIN puesto
     if (nuevoPin && _gymDatosListos && localStorage.getItem('gym_data_owner') === name) await syncGymUser();
+    // PIN nuevo: código para recuperarlo si algún día se olvida
+    if (nuevoPin) {
+        try { await mostrarCodigoRecuperacion(await crearCodigoRecuperacion(name)); } catch (e) { console.warn('código de recuperación', e.message); }
+    }
     // Reiniciar la app con los datos del nuevo usuario
     materialSeleccionado = cargarMaterial();
     init();
