@@ -1215,6 +1215,10 @@
         .gps-entrada span { display: block; font-size: 0.8rem; font-weight: 600; opacity: 0.9; margin-top: 2px; }
         .gps-volver, .gps-descartar { background: none; border: none; color: #888; font-size: 0.9rem; font-weight: 700; cursor: pointer; padding: 6px 0; }
         .gps-descartar { display: block; margin: 12px auto 0; }
+        .gps-pantalla { display: block; width: 100%; text-align: left; margin: 12px 0; padding: 12px 14px; border-radius: 14px; cursor: pointer; font: inherit; color: inherit; }
+        .gps-pantalla b { display: block; font-size: 0.95rem; } .gps-pantalla span { display: block; font-size: 0.78rem; opacity: 0.85; margin-top: 3px; line-height: 1.35; }
+        .gps-pantalla.si { background: rgba(139,195,74,0.16); border: 1.5px solid #8bc34a; }
+        .gps-pantalla.no { background: rgba(255,152,0,0.14); border: 1.5px solid #ff9800; }
         .gps-aviso { font-size: 0.85rem; line-height: 1.4; padding: 10px 12px; border-radius: 12px; margin-bottom: 14px; background: rgba(255,152,0,0.12); border: 1px solid rgba(255,152,0,0.35); }
         .gps-numeros { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; }
         .gps-numeros div { display: flex; flex-direction: column; align-items: center; }
@@ -13160,11 +13164,41 @@ let _wakeLock = null;
 const _wakeMotivos = new Set();   // 'guiado', 'temporizador'
 const _AVISOS_PANTALLA = { guiado: 'mg-pantalla', temporizador: 'tz-pantalla' };
 
+// Plan B (iPhone con la app instalada en la pantalla de inicio, donde el "Wake Lock" no
+// siempre funciona, y navegadores sin él): un vídeo negro de 3 s, mudo y en bucle (1 KB).
+// Mientras se reproduce, el móvil no apaga la pantalla.
+const _VIDEO_DESPIERTO = 'data:video/mp4;base64,AAAAHGZ0eXBtcDQyAAAAAWlzb21tcDQxbXA0MgAAAAFtZGF0AAAAAAAAAPcAAAA7BgUyR1ZK3FxMQz+U78URPNFDqAEAAAMAAQMAAAMAAQIAAAfQCwAAAwAAAwAAAwEiDAOJJAEN/////4AAAABTJbggAIP//+HooD7xW+/w//w8EhfvvvvvvvqExWuuuoSrrrrrrrqE6666hKuuuuuuuoTrrrqEq666666+P//D0X777666666666666666666668AAAAAoIeEEB78Dp+hHzZ/n7P54Un/0FVZ/PCk/zwrn8/n88KT/zKov+dVF/AAAACEh4ggHOM/1Vn+bP/qrP54Wn+eF8/n8/nhaf+ZVF/zqov4AAALMbW9vdgAAAGxtdmhkAAAAAOc9evHnPXrxAAACWAAABwgAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAlh0cmFrAAAAXHRraGQAAAAB5z168ec9evEAAAABAAAAAAAABwgAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAEAAAABAAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAcIAAAAAAABAAAAAAHQbWRpYQAAACBtZGhkAAAAAOc9evHnPXrxAAACWAAABwhVxAAAAAAAMWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABDb3JlIE1lZGlhIFZpZGVvAAAAAXdtaW5mAAAAFHZtaGQAAAABAAAAAAAAAAAAAAAkZGluZgAAABxkcmVmAAAAAAAAAAEAAAAMdXJsIAAAAAEAAAE3c3RibAAAAJxzdHNkAAAAAAAAAAEAAACMYXZjMQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAABAAEAASAAAAEgAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABj//wAAACJhdmNDAUIAC//hAAsnQgALq0GG8CDCKAEABCjOPIAAAAAKZmllbAEAAAAACmNocm0AAAAAABhzdHRzAAAAAAAAAAEAAAADAAACWAAAABRzdHNzAAAAAAAAAAEAAAABAAAAD3NkdHAAAAAAIBAQAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAABAAAAAQAAACBzdHN6AAAAAAAAAAAAAAADAAAAlgAAACwAAAAlAAAAHHN0Y28AAAAAAAAAAwAAACwAAADCAAAA7g==';
+const _esIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let _videoDespierto = null;
+function _videoDespiertoPlay() {
+    try {
+        if (!_videoDespierto) {
+            const v = document.createElement('video');
+            v.muted = true; v.loop = true; v.playsInline = true;
+            v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+            v.src = _VIDEO_DESPIERTO;
+            v.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1';
+            v.addEventListener('playing', _actualizarAvisosPantalla);
+            v.addEventListener('pause', _actualizarAvisosPantalla);
+            document.body.appendChild(v);
+            _videoDespierto = v;
+        }
+        const pr = _videoDespierto.play();
+        if (pr && pr.catch) pr.catch(() => _actualizarAvisosPantalla());
+    } catch (e) { console.warn('Vídeo para la pantalla encendida:', e); }
+}
+function _videoDespiertoPausa() {
+    if (_videoDespierto) { try { _videoDespierto.pause(); } catch {} }
+}
+const pantallaEncendida = () => !!_wakeLock || !!(_videoDespierto && !_videoDespierto.paused);
+
 function _actualizarAvisosPantalla() {
     Object.entries(_AVISOS_PANTALLA).forEach(([motivo, id]) => {
         const el = document.getElementById(id);
-        if (el) el.style.display = (_wakeLock && _wakeMotivos.has(motivo)) ? 'block' : 'none';
+        if (el) el.style.display = (pantallaEncendida() && _wakeMotivos.has(motivo)) ? 'block' : 'none';
     });
+    const b = document.getElementById('gps-pantalla-btn');
+    if (b) b.outerHTML = _gpsHtmlPantalla();
 }
 async function _pedirWakeLock() {
     try {
@@ -13174,23 +13208,27 @@ async function _pedirWakeLock() {
     } catch (e) {
         _wakeLock = null;
         console.warn('No se puede mantener la pantalla encendida:', e.message);
+        if (_wakeMotivos.size) _videoDespiertoPlay(); // plan B
     }
     _actualizarAvisosPantalla();
 }
 async function mantenerPantallaEncendida(motivo = 'guiado') {
     _wakeMotivos.add(motivo);
+    if (_esIOS) _videoDespiertoPlay(); // en el iPhone, siempre también el plan B (antes de esperar nada)
     if (_wakeLock) { _actualizarAvisosPantalla(); return; }
     await _pedirWakeLock();
 }
 function soltarPantalla(motivo = 'guiado') {
     _wakeMotivos.delete(motivo);
     if (!_wakeMotivos.size && _wakeLock) _wakeLock.release().catch(() => {});
-    if (!_wakeMotivos.size) _wakeLock = null;
+    if (!_wakeMotivos.size) { _wakeLock = null; _videoDespiertoPausa(); }
     _actualizarAvisosPantalla();
 }
 // Al volver a la app (el móvil lo suelta al cambiar de app o bloquear), se pide otra vez
 document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && _wakeMotivos.size && !_wakeLock) _pedirWakeLock();
+    if (document.visibilityState !== 'visible' || !_wakeMotivos.size) return;
+    if (_esIOS || (!_wakeLock && _videoDespierto)) _videoDespiertoPlay();
+    if (!_wakeLock) _pedirWakeLock();
 });
 
 // ===================== RUNNING Y BICI CON GPS =====================
@@ -13273,7 +13311,7 @@ function _gpsRecuperar() {
         _gps.ultimo = null;
         _gpsEmpezarWatch();
         _gpsEmpezarReloj();
-        mantenerPantallaEncendida('gps');
+        if (_gpsQuierePantalla()) mantenerPantallaEncendida('gps');
     }
 }
 
@@ -13361,7 +13399,7 @@ function gpsEmpezar() {
         ruta: [], kms: [], huecoMs: 0, permisoDenegado: false });
     _gpsEmpezarWatch();
     _gpsEmpezarReloj();
-    mantenerPantallaEncendida('gps');
+    if (_gpsQuierePantalla()) mantenerPantallaEncendida('gps');
     hablar(GPS_TIPOS[_gps.tipo].empezar);
     _gpsGuardarEstado();
     gpsRender();
@@ -13678,6 +13716,45 @@ function _gpsSvgRuta() {
     </svg>`;
 }
 
+// Botón "Pantalla siempre encendida" (GPS). Se puede quitar; la elección se guarda solo en
+// este móvil (gym_gps_pantalla = 'no'). Con la pantalla apagada el móvil no da el GPS a la app.
+const _gpsQuierePantalla = () => localStorage.getItem('gym_gps_pantalla') !== 'no';
+function _gpsHtmlPantalla() {
+    const marcha = _gps.estado === 'corriendo' || _gps.estado === 'pausado';
+    const quiere = _gpsQuierePantalla();
+    const on = marcha ? (_wakeMotivos.has('gps') && pantallaEncendida()) : quiere;
+    let txt, sub;
+    if (on) {
+        txt = '🔆 Pantalla siempre encendida: SÍ';
+        sub = marcha ? `No se apagará mientras ${GPS_TIPOS[_gps.tipo].haciendo}, así cuenta todos los km. Puedes bajar el brillo. Toca para quitarlo.`
+            : 'Al empezar, la pantalla no se apagará y contará todos los km. Toca para quitarlo.';
+    } else if (marcha && quiere) {
+        txt = '⚠️ La pantalla se puede apagar';
+        sub = 'Toca aquí para dejarla siempre encendida (si se apaga, ese rato no cuenta km).';
+    } else {
+        txt = '🌙 Pantalla siempre encendida: NO';
+        sub = 'Si la pantalla se apaga, ese rato no cuenta km. Toca para dejarla encendida.';
+    }
+    return `<button class="gps-pantalla ${on ? 'si' : 'no'}" id="gps-pantalla-btn" onclick="gpsCambiarPantalla()"><b>${txt}</b><span>${sub}</span></button>`;
+}
+function gpsCambiarPantalla() {
+    const marcha = _gps.estado === 'corriendo' || _gps.estado === 'pausado';
+    const on = marcha ? (_wakeMotivos.has('gps') && pantallaEncendida()) : _gpsQuierePantalla();
+    if (on) {
+        localStorage.setItem('gym_gps_pantalla', 'no');
+        if (marcha) soltarPantalla('gps');
+        avisoRapido('🌙 La pantalla se podrá apagar: ese rato no cuenta km');
+    } else {
+        localStorage.removeItem('gym_gps_pantalla');
+        if (marcha) {
+            _videoDespiertoPlay(); // dentro del toque: el iPhone lo deja
+            mantenerPantallaEncendida('gps');
+        }
+        avisoRapido('🔆 La pantalla se queda encendida');
+    }
+    _actualizarAvisosPantalla();
+}
+
 function gpsRender(soloNumeros = false) {
     const caja = document.getElementById('gps-contenido');
     if (!caja || document.getElementById('pantalla-gps').style.display === 'none') return;
@@ -13702,6 +13779,7 @@ function gpsRender(soloNumeros = false) {
                 <div class="tz-tiempo">00:00</div>
                 <div class="tz-controles"><button class="tz-btn-principal" onclick="gpsEmpezar()">▶ Empezar</button></div>
             </div>
+            ${_gpsHtmlPantalla()}
             ${_gpsHtmlUltimas()}`;
         return;
     }
@@ -13733,9 +13811,9 @@ function gpsRender(soloNumeros = false) {
                 <button class="tz-btn-principal" onclick="gpsPausar()">${en === 'pausado' ? '▶ Seguir' : '⏸ Pausa'}</button>
                 <button class="tz-btn" onclick="gpsTerminar()">⏹ Terminar</button>
             </div>
-            <div class="tz-pantalla">🔆 Pantalla siempre encendida</div>
             ${_gpsHtmlKms()}
         </div>
+        ${_gpsHtmlPantalla()}
         <button class="gps-descartar" onclick="gpsDescartar()">Parar sin guardar</button>`;
 }
 function _gpsTextoSenal() {
